@@ -8,6 +8,8 @@
   audioset  data/raw_public/audioset/cry_windows.csv (+ config meta.audioset_*)
   cryceleb  data/raw_public/cryceleb/windows.csv (있으면)
   fsd50k    data/raw_public/fsd50k/windows.csv (있으면)
+  old       data/old_doorbell/windows.csv (예전 휴대폰 녹음 앱 초인종, old_doorbell.py, 11/28)
+  mix       data/mixed/doorbell/windows.csv (초인종 섞기, mix_doorbell.py, 11/28)
 
 출력
   data/meta.csv  칸: file, class, subclass, source, orig_source, group_id, split, place, background, phone_state, device,
@@ -22,6 +24,8 @@
   - 소리 하나에 창 하나: 2초보다 길면 가장 큰 2초, 짧으면 소리를 가운데 두고 앞뒤는 같은 녹음 그대로
   - other: other 구간을 겹치지 않게 2초씩. 소리 끝 1초·시작 0.3초 근처는 쓰지 않는다(울림 꼬리가 섞이지 않게)
   - split은 sessions.csv의 split 칸(비어 있으면 'unassigned')
+  - split이 test_real(진짜 벨 시험, 11/26 s01)이면 벨 창만 넣고 '그 외'는 넣지 않는다(11/28 사용자 결정: 벨 10번만 채점)
+분할 이름: train / val / test, 그리고 따로 채점하는 test_real(진짜 벨, 크롬 경로), test_aux(진짜 벨 보조, 예전 녹음 앱 d2_bed)
 학습 상한(설계서 4절: other 2,400, siren·horn 각 600): 직접 녹음·재녹음·ESC-50은 모두 넣고,
 남은 자리를 나머지 공개 데이터에서 출처·묶음을 돌아가며 채운다.
 
@@ -89,6 +93,9 @@ def own_rows():
             out.append(row(file=str(wav.relative_to(DATA)).replace("\\", "/"), **{"class": s["class"]}, subclass=s["class"], note="",
                            win_start=round(st, 3), **base))
             n_cls += 1
+        if split == "test_real":    # 진짜 벨 시험은 벨만 채점 (11/28)
+            print(f"  [own] {s['file']}: {s['class']} {n_cls}개, other 0개(test_real은 벨만), split {split}")
+            continue
         # other: 소리 앞뒤 보호 구간을 뺀 other 구간을 2초씩
         bad = [(a - M["own_other_guard_before_sec"], b + M["own_other_guard_after_sec"]) for a, b in cls_ev]
         n_oth = 0
@@ -173,7 +180,28 @@ def generic_rows(name):
     return out
 
 
-FIRST = ("own", "rerecord", "esc50")   # 상한을 채울 때 먼저 모두 넣는 출처 (휴대폰 경로, 작은 공개 데이터)
+def old_rows():
+    """예전 휴대폰 녹음 앱 초인종 (old_doorbell.py). 2주차 데이터 예외 (11/28 사용자 결정)"""
+    p = DATA / "old_doorbell" / "windows.csv"
+    if not p.exists():
+        return []
+    return [row(file=f"old_doorbell/wav16k/{r['file']}", **{"class": r["cls"]}, subclass=r["subclass"], source="old",
+                orig_source=r["orig_source"], group_id=r["group_id"], split=r["split"], device="phone_app", license="own",
+                note=r["note"], win_start=0.0) for r in rows_csv(p)]
+
+
+def mix_rows():
+    """초인종 섞기 (mix_doorbell.py): 진짜 벨 + 같은 분할 직접 녹음 회차 배경. group_id = 배경 회차"""
+    p = DATA / "mixed" / "doorbell" / "windows.csv"
+    if not p.exists():
+        return []
+    return [row(file=f"mixed/doorbell/wav16k/{r['file']}", **{"class": r["cls"]}, subclass=r["subclass"], source="mix",
+                orig_source=r["orig_source"], group_id=r["group_id"], split=r["split"], place=r["place"],
+                background=r["background"], phone_state=r["phone_state"], device="phone+mix", license="own",
+                note=r["note"], win_start=0.0) for r in rows_csv(p)]
+
+
+FIRST = ("own", "rerecord", "esc50", "old")   # 상한을 채울 때 먼저 모두 넣는 출처 (휴대폰 경로, 작은 공개 데이터)
 
 
 def cap_train(rows, cls, cap):
@@ -211,7 +239,8 @@ def cap_train(rows, cls, cap):
 
 def main():
     parts = {"own": own_rows(), "esc50": esc50_rows(), "aihub": aihub_rows(), "audioset": audioset_rows(),
-             "cryceleb": generic_rows("cryceleb"), "fsd50k": generic_rows("fsd50k")}
+             "cryceleb": generic_rows("cryceleb"), "fsd50k": generic_rows("fsd50k"),
+             "old": old_rows(), "mix": mix_rows()}
     parts["rerecord"] = rerecord_rows([r for k, p in parts.items() if k != "own" for r in p])
     rows = [r for p in parts.values() for r in p]
     for k, p in parts.items():

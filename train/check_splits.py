@@ -2,7 +2,9 @@
 
   1) 모든 묶음(group_id)이 한 분할에만 있는가
   2) 클래스 × 분할 × 출처 개수 표
-  3) 시험 A(휴대폰 경로: 직접 녹음 + 재녹음)가 6종을 모두 담는가
+  3) 시험 A(휴대폰 경로: 직접 녹음 + 재녹음 + 초인종 섞기)가 6종을 모두 담는가
+     초인종 시험 A는 섞기(진짜 벨 녹음 + 시험 회차 배경)로 만든 것 (11/28 초인종 고장)
+  3-1) 따로 채점하는 진짜 벨 시험: test_real(11/26 s01, 크롬 경로), test_aux(d2_bed, 예전 녹음 앱)
   4) 부족한 칸을 빨간색으로 표시한 그림 docs/figures/data_counts_<MMDD>.png
 
 사용법: python train/check_splits.py [--date 1127]
@@ -23,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "train" / "config.json").read_text(encoding="utf-8"))
 CLASSES = CFG["classes"]
 SPLITS = ["train", "val", "test"]
+EXTRA = ["test_real", "test_aux"]   # 따로 채점하는 진짜 벨 시험 (11/28)
 T = CFG["meta"]["targets"]
 
 
@@ -41,19 +44,19 @@ def main():
     # 1) 묶음 검사
     gs = collections.defaultdict(set)
     for r in rows:
-        if r["split"] in SPLITS:
+        if r["split"] in SPLITS + EXTRA:
             gs[r["group_id"]].add(r["split"])
     multi = {g: s for g, s in gs.items() if len(s) > 1}
     print(f"\n== 1) 묶음 검사: 묶음 {len(gs)}개, 여러 분할에 걸친 묶음 {len(multi)}개 ==")
     for g, s in list(multi.items())[:20]:
         print(f"  [실패] {g}: {sorted(s)}")
     ok &= not multi
-    un = collections.Counter(r["class"] for r in rows if r["split"] not in SPLITS)
+    un = collections.Counter(r["class"] for r in rows if r["split"] not in SPLITS + EXTRA)
     if un:
         print(f"  [알림] 분할이 정해지지 않은 줄(unassigned): {dict(un)}")
 
     # 2) 개수 표
-    srcs = ["own", "rerecord", "esc50", "aihub", "audioset", "cryceleb", "fsd50k"]
+    srcs = ["own", "rerecord", "mix", "old", "esc50", "aihub", "audioset", "cryceleb", "fsd50k"]
     cnt = collections.Counter((r["class"], r["split"], src_group(r["source"])) for r in rows)
     print("\n== 2) 클래스 × 분할 × 출처 ==")
     print(f"{'':10s}{'분할':6s}" + "".join(f"{s:>10s}" for s in srcs) + f"{'합계':>8s}")
@@ -76,11 +79,20 @@ def main():
         print(f"  {sp:5s} " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
 
     # 3) 시험 A
-    a = collections.Counter(r["class"] for r in rows if r["split"] == "test" and src_group(r["source"]) in ("own", "rerecord"))
+    a = collections.Counter(r["class"] for r in rows if r["split"] == "test" and src_group(r["source"]) in ("own", "rerecord", "mix"))
     missing = [c for c in CLASSES if a[c] == 0]
-    print(f"\n== 3) 시험 A(직접 녹음 + 재녹음, test): {dict(a)} ==")
+    print(f"\n== 3) 시험 A(직접 녹음 + 재녹음 + 초인종 섞기, test): {dict(a)} ==")
     print(f"  [{'통과' if not missing else '부족'}] 6종 모두 있음" + ("" if not missing else f" — 없는 클래스: {missing}"))
     ok &= not missing
+
+    print("\n== 3-1) 따로 채점하는 진짜 벨 시험 ==")
+    for sp in EXTRA:
+        c = collections.Counter(r["class"] for r in rows if r["split"] == sp)
+        print(f"  {sp:9s} {dict(c)}")
+    print("== 3-2) 초인종 출처별 (분할 × 출처) ==")
+    for sp in SPLITS + EXTRA:
+        c = collections.Counter(src_group(r["source"]) for r in rows if r["class"] == "doorbell" and r["split"] == sp)
+        print(f"  {sp:9s} " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
 
     # 부족한 칸
     short = []

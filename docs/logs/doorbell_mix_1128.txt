@@ -1,0 +1,20 @@
+# 초인종 섞기 (벨 = 예전 녹음 앱 진짜 벨 + 크롬 모양 필터, 배경 = 같은 분할 직접 녹음 회차 빈 구간)
+
+[train] 벨 원본 9개: d0_door_quiet_phone_01#1, d0_door_quiet_phone_02#1, d0_door_quiet_phone_03#1, d1_desk_quiet_phone_01#1, d1_desk_quiet_phone_01#2, d1_desk_quiet_phone_01#3, d1_desk_quiet_phone_01#4, d1_desk_quiet_phone_01#5, d1_desk_quiet_phone_01#6
+  배경 phone_1126_s02 (desk+fan): 2초 조각 42개
+  배경 phone_1128_s08 (entrance+quiet): 2초 조각 30개
+  배경 phone_1128_s09 (desk+speech): 2초 조각 38개
+  만든 수 70: phone_1126_s02 24, phone_1128_s08 23, phone_1128_s09 23
+
+[val] 벨 원본 1개: d0_door_quiet_phone_04#1
+  배경 phone_1128_s12 (bath+quiet): 2초 조각 32개
+  만든 수 20: phone_1128_s12 20
+
+[test] 벨 원본 1개: d0_door_quiet_phone_05#1
+  배경 phone_1128_s16 (bed+music): 2초 조각 42개
+  배경 phone_1128_s17 (entrance+vent): 2초 조각 36개
+  배경 phone_1128_s18 (entrance+music): 2초 조각 34개
+  만든 수 30: phone_1128_s16 10, phone_1128_s17 10, phone_1128_s18 10
+
+[저장] data\mixed\doorbell\windows.csv (120줄)
+[저장] 그림 docs\figures\doorbell_mix_1128.png
