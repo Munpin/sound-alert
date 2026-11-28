@@ -9,9 +9,12 @@
      PyTorch 출력 확률을 web/test/fixtures.json에 저장
 
 사용법
-  python train/export_onnx.py
+  python train/export_onnx.py                       (1단계 임시 모델 → web/models/temp_model.onnx, web/test/fixtures.json)
+  python train/export_onnx.py --ckpt results/v1/E1_s2/best.pt --name v1
+        (3단계, 11/28: 학습한 가중치 → web/models/v1.onnx, web/test/fixtures_v1.json)
 """
 
+import argparse
 import base64
 import json
 import sys
@@ -21,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from model import build_model, load_config
+from model import SoundClassifier, build_model, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 ONNX_PATH = ROOT / "web" / "models" / "temp_model.onnx"
@@ -64,12 +67,26 @@ def check_frontend(model, x):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", default="")
+    ap.add_argument("--name", default="temp_model")
+    args = ap.parse_args()
+    global ONNX_PATH, FIXTURE_PATH
+    if args.name != "temp_model":
+        ONNX_PATH = ROOT / "web" / "models" / f"{args.name}.onnx"
+        FIXTURE_PATH = ROOT / "web" / "test" / f"fixtures_{args.name}.json"
     cfg = load_config()
     sr = cfg["sample_rate"]
     n = int(sr * cfg["clip_seconds"])
     print(f"torch {torch.__version__}, 클래스 {cfg['classes']}")
 
-    model = build_model(pretrained=True, seed=0)
+    if args.ckpt:
+        model = SoundClassifier(cfg, pretrained=False)
+        model.load_state_dict(torch.load(ROOT / args.ckpt, map_location="cpu"))
+        model.eval()
+        print(f"[모델] 학습한 가중치 {args.ckpt}, 정규화 값 평균 {cfg['log_mel']['norm_mean']} 표준편차 {cfg['log_mel']['norm_std']}")
+    else:
+        model = build_model(pretrained=True, seed=0)
     n_params = sum(p.numel() for p in model.parameters())
 
     # 1) 전처리 확인
@@ -112,7 +129,7 @@ def main():
     sess = ort.InferenceSession(str(ONNX_PATH), providers=["CPUExecutionProvider"])
     print(f"[onnxruntime] Python onnxruntime {ort.__version__}")
     out = {"classes": cfg["classes"], "sample_rate": sr, "num_samples": n,
-           "encoding": "base64 of little-endian float32", "model": "web/models/temp_model.onnx",
+           "encoding": "base64 of little-endian float32", "model": f"web/models/{ONNX_PATH.name}",
            "torch_version": torch.__version__, "fixtures": []}
     worst = 0.0
     for name, sig in fixtures.items():

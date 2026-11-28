@@ -1,0 +1,16 @@
+torch 2.15.0+cu132, 클래스 ['doorbell', 'knock', 'baby_cry', 'siren', 'horn', 'other']
+[모델] 학습한 가중치 results/v1/E1_s2/best.pt, 정규화 값 평균 -13.5658 표준편차 18.2491
+[전처리] 파워 스펙트럼 모양 (1, 201, 201), torch.stft와 최대 상대 차이 1.68e-06
+[전처리] 로그 멜 모양 (1, 1, 64, 201) → 멜 64개 × 시간 프레임 201개
+[모델] 파라미터 1,524,006개
+[내보내기] web\models\v1.onnx (TorchScript 방식 (dynamo=False), opset 17, 0.9초)
+[내보내기] 파일 크기 6,812,310 바이트 (6.81 MB)
+[ONNX] opset ['ai.onnx:17'], 입력 [('waveform', [1, 32000])], 출력 [('probs', [0, 6])]
+[ONNX] 쓰인 연산 30종: Add, Cast, Clip, Concat, Constant, ConstantOfShape, Conv, Div, Equal, Expand, Flatten, Gemm, GlobalAveragePool, HardSigmoid, HardSwish, Log, MatMul, Mul, Pad, Pow, ReduceMean, Relu, Reshape, Slice, Softmax, Sqrt, Sub, Transpose, Unsqueeze, Where
+[onnxruntime] Python onnxruntime 1.31.0
+  silence                PyTorch [0. 0. 0. 0. 0. 1.]  최대 차이 1.19e-07
+  sine_1khz              PyTorch [0.000e+00 2.000e-04 0.000e+00 0.000e+00 0.000e+00 9.998e-01]  최대 차이 1.19e-07
+  white_noise_seed1234   PyTorch [0. 0. 0. 0. 0. 1.]  최대 차이 1.19e-07
+  chirp_200_6000         PyTorch [0.     0.     0.     0.0049 0.     0.9951]  최대 차이 1.25e-05
+[onnxruntime] 고정 입력 4개 최대 절대 차이 1.25e-05
+[저장] web\test\fixtures_v1.json (683,977 바이트)

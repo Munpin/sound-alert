@@ -85,7 +85,10 @@ import { ScreenWakeLock } from './recorder.js';
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const EP = 'wasm';   // WebGPU는 2026-11-26 비교 후 뺌 (결과 불일치, 속도 이점 없음)
-const MODEL_URL = './models/temp_model.onnx';
+// 3단계(11/28): 기본은 학습한 v1. 1단계 임시 모델은 ?model=temp_model
+const MODEL_NAME = new URLSearchParams(location.search).get('model') || 'v1';
+const MODEL_URL = `./models/${MODEL_NAME}.onnx`;
+const FIXTURE_URL = MODEL_NAME === 'temp_model' ? './test/fixtures.json' : `./test/fixtures_${MODEL_NAME}.json`;
 const N = 32000;
 
 const result = {
@@ -130,7 +133,7 @@ async function init() {
     ort = await import('./vendor/ort.wasm.min.mjs');
     ort.env.wasm.wasmPaths = new URL('./vendor/', location.href).href;
 
-    const fx = await fetch('./test/fixtures.json'); fixtures = await fx.json();
+    const fx = await fetch(FIXTURE_URL); fixtures = await fx.json();
     classes = fixtures.classes;
 
     const t0 = performance.now();

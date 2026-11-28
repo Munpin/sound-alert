@@ -1,0 +1,32 @@
+{
+ "exp": "E3",
+ "frac": 0.25,
+ "seed": 2,
+ "n_train": 1222,
+ "train_counts": {
+  "doorbell": 23,
+  "knock": 48,
+  "baby_cry": 151,
+  "siren": 245,
+  "horn": 155,
+  "other": 600
+ },
+ "trainable_params": 1524006,
+ "best_epoch": 22,
+ "best_val_f1": 0.8239,
+ "best_val_phone_f1": 0.6761,
+ "best_train_f1": 0.9993,
+ "total_sec": 118.2,
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "settings": {
+  "lr_last": 0.001,
+  "lr_rest": 0.0001,
+  "weight_decay": 0.01,
+  "batch": 32,
+  "epochs": 30,
+  "scheduler": null,
+  "loss_weight": "1/sqrt(n), mean 1",
+  "bn_frozen": false,
+  "subset_seed": 0
+ }
+}
