@@ -4,7 +4,7 @@
 크롬 웹앱으로 녹음한 파일을 넣으면, 벨 크기를 11/26 s01(진짜 벨, 같은 책상 자리)과 비교한다.
   벨 크기 = 400~3000 Hz 대역의 50 ms 조각 크기 중 벨 구간 최댓값 (dBFS)
   11/26 s01 벨 구간은 data/segments/doorbell_1126_s01_desk_phone.csv의 doorbell 줄
-  맞추기 녹음의 벨 구간은 대역 크기가 파일 중앙값보다 15 dB 넘게 큰 구간(0.5초 안은 하나로, 1초 미만 버림)
+  맞추기 녹음의 벨 구간은 대역 크기가 파일 중앙값보다 15 dB 넘게 큰 구간(1.5초 안은 하나로, 1초 미만 버림)
 
 사용법: python train/check_doorbell_level.py data/raw/self_record/<맞추기 녹음>.wav
 """
@@ -54,7 +54,7 @@ def find(e):
             j = i
             while j < len(on) and on[j]:
                 j += 1
-            if segs and i * HOP - segs[-1][1] < 0.5:
+            if segs and i * HOP - segs[-1][1] < 1.5:   # 벨은 딩(약 0.75초)과 동 사이가 끊김 → 1.5초 안은 하나로
                 segs[-1][1] = j * HOP
             else:
                 segs.append([i * HOP, j * HOP])
