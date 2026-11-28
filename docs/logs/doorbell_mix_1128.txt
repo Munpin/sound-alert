@@ -1,10 +1,10 @@
 # 초인종 섞기 (벨 = 예전 녹음 앱 진짜 벨 + 크롬 모양 필터, 배경 = 같은 분할 직접 녹음 회차 빈 구간)
+  [뺌] 학습 배경 phone_1126_s02 ('desk', 'fan'): 진짜 벨 시험과 같은 조합
 
-[train] 벨 원본 9개: d0_door_quiet_phone_01#1, d0_door_quiet_phone_02#1, d0_door_quiet_phone_03#1, d1_desk_quiet_phone_01#1, d1_desk_quiet_phone_01#2, d1_desk_quiet_phone_01#3, d1_desk_quiet_phone_01#4, d1_desk_quiet_phone_01#5, d1_desk_quiet_phone_01#6
-  배경 phone_1126_s02 (desk+fan): 2초 조각 42개
-  배경 phone_1128_s08 (entrance+quiet): 2초 조각 30개
-  배경 phone_1128_s09 (desk+speech): 2초 조각 38개
-  만든 수 70: phone_1126_s02 24, phone_1128_s08 23, phone_1128_s09 23
+[train] 벨 원본 3개: d0_door_quiet_phone_01#1, d0_door_quiet_phone_02#1, d0_door_quiet_phone_03#1
+  배경 phone_1128_s08 (entrance+quiet): 2초 조각 52개
+  배경 phone_1128_s09 (desk+speech): 2초 조각 65개
+  만든 수 70: phone_1128_s08 35, phone_1128_s09 35
 
 [val] 벨 원본 1개: d0_door_quiet_phone_04#1
   배경 phone_1128_s12 (bath+quiet): 2초 조각 32개

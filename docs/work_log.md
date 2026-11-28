@@ -597,6 +597,20 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
 - 설계서 4·6·8절과 9절(1줄 고침 + 1줄 추가) 고침. 노크 s17 장소 변경도 9절에 적음
 - 남은 것: 설계서 6절 시험 C "초인종·노크는 직접" → 초인종은 직접 낼 수 없음, 5단계 전에 정함. 재생 파일(`data/raw/doorbell_playback/`)과 볼륨 맞추기 스크립트는 쓰지 않게 됨(지우지 않음)
 
+### 초인종 주 시험 = 진짜 벨 30번 (11/28 저녁)
+
+- 사용자 요청: 합성 시험은 점수가 부풀 수 있어 초인종 주 시험은 진짜 벨만. 내 의견(① d1_desk가 학습 섞기 원본 6/9 → 같이 빼야 함, ② 학습 섞기 배경 11/26 s02 책상+노트북 팬 24개가 진짜 벨 시험 조합과 같음, ③ 녹음 앱 소리 = 초인종 지름길 위험) 검토 후 "추천대로"
+- 바꾼 것
+  - `train/config.json` meta: `bells_only_groups` ["phone_1126_s01"], `doorbell_real_test_combos` (책상+fan, 책상+조용함, 화장실+환풍기, 침대+조용함)
+  - `data/sessions.csv`: 11/26 s01 test_real → test (벨만)
+  - `train/old_doorbell.py`: d1_desk 6, d1_bath_fan 5, d2_bed 9 → test. d1 벨 사이 빈 구간 32개 → 시험 '그 외'. d0_01~03은 직접 넣지 않음 → `docs/logs/old_doorbell_windows_1128.txt`: test doorbell 20, test other 32
+  - `train/mix_doorbell.py`: 학습 벨 원본 d0_01~03만, 배경 회차에 other 회차도 포함, 학습 배경에서 진짜 벨 시험 조합 뺌, 학습 조각 1초씩 겹침, 시험 섞기 split → test_synth → `docs/logs/doorbell_mix_1128.txt`: [뺌] 11/26 s02 (desk, fan). 학습 s08 조각 52·s09 65 → 35/35, 검증 20, 합성 참고 30
+  - `train/build_meta.py`: bells_only_groups로 벨만. `train/check_splits.py`: test_synth는 묶음 검사에서 test로 봄, 시험 A에 old 포함(mix 제외), 초인종 점수 나누기 출력
+- `python train/build_meta.py` → meta.csv 6,992줄 (old 52, mix 120). `python train/check_splits.py --date 1128`: 여러 분할 묶음 0, 시험 A {초인종 30, 노크 31, 사이렌 30, 경적 30, 아기 울음 48, 그 외 160}, 초인종 진짜 30 = 크롬 10 + 녹음 앱 20(d1_desk 6, d1_bath 5, d2_bed 9), 합성 참고 30, 시험 '그 외' 중 녹음 앱 32. 부족한 칸 없음
+- `python train/check_combos.py` (`docs/logs/session_combos_1128c.txt`): 겹침 없음, 알려진 예외 1(11/26 s01 desk+fan, 이제 split test)
+- 설계서 4·6·8·9절, 보고서 고침
+- 다음: 사용자가 학습 섞기용 배경만 녹음(1~2분씩) → 들어오면 sessions.csv에 other 회차로 넣고 섞기 70개 다시. 오늘 안 들어오면 두 조합(현관+조용함, 책상+말소리)으로 두고 한계로 기록
+
 ## 다음 할 일
 - 2단계 끝(11/28). 3단계: 기준 모델 v1 (설계서 7절). 초인종은 시험 A(섞기)·진짜 벨(10번)·보조(9번) 점수를 따로
 - 설계서 7절 다음 단계 진행 (다음 단계 문서를 받으면)

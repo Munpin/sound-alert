@@ -24,8 +24,9 @@
   - 소리 하나에 창 하나: 2초보다 길면 가장 큰 2초, 짧으면 소리를 가운데 두고 앞뒤는 같은 녹음 그대로
   - other: other 구간을 겹치지 않게 2초씩. 소리 끝 1초·시작 0.3초 근처는 쓰지 않는다(울림 꼬리가 섞이지 않게)
   - split은 sessions.csv의 split 칸(비어 있으면 'unassigned')
-  - split이 test_real(진짜 벨 시험, 11/26 s01)이면 벨 창만 넣고 '그 외'는 넣지 않는다(11/28 사용자 결정: 벨 10번만 채점)
-분할 이름: train / val / test, 그리고 따로 채점하는 test_real(진짜 벨, 크롬 경로), test_aux(진짜 벨 보조, 예전 녹음 앱 d2_bed)
+  - config meta.bells_only_groups(11/26 s01)는 벨 창만 넣고 '그 외'는 넣지 않는다(11/28 사용자 결정: 벨 10번만 채점)
+분할 이름: train / val / test, 그리고 따로 채점하는 test_synth(초인종 합성 참고 시험, 11/28)
+초인종 시험 점수 나누기: 진짜 벨 전체 = doorbell & split test / 크롬 경로 = source own / 녹음 앱 = source old / 합성 = split test_synth
 학습 상한(설계서 4절: other 2,400, siren·horn 각 600): 직접 녹음·재녹음·ESC-50은 모두 넣고,
 남은 자리를 나머지 공개 데이터에서 출처·묶음을 돌아가며 채운다.
 
@@ -93,8 +94,8 @@ def own_rows():
             out.append(row(file=str(wav.relative_to(DATA)).replace("\\", "/"), **{"class": s["class"]}, subclass=s["class"], note="",
                            win_start=round(st, 3), **base))
             n_cls += 1
-        if split == "test_real":    # 진짜 벨 시험은 벨만 채점 (11/28)
-            print(f"  [own] {s['file']}: {s['class']} {n_cls}개, other 0개(test_real은 벨만), split {split}")
+        if s["group_id"] in M.get("bells_only_groups", []):    # 진짜 벨 시험 회차는 벨만 채점 (11/28)
+            print(f"  [own] {s['file']}: {s['class']} {n_cls}개, other 0개(벨만 넣는 회차), split {split}")
             continue
         # other: 소리 앞뒤 보호 구간을 뺀 other 구간을 2초씩
         bad = [(a - M["own_other_guard_before_sec"], b + M["own_other_guard_after_sec"]) for a, b in cls_ev]

@@ -1,10 +1,13 @@
 """초인종 섞기 데이터 (11/28, 초인종 고장 이후 — 사용자 결정, 설계서 9절).
 
 진짜 벨 녹음(예전 휴대폰 녹음 앱, 크롬 모양 필터)을 휴대폰 크롬 경로로 녹음한 직접 녹음 회차의 빈 구간(배경)에 더한다.
-  벨 원본: 학습 d0_01~03 + d1_desk 6번 / 검증 d0_04 / 시험 d0_05 (같은 원본이 두 분할에 안 들어감)
-  배경: 같은 분할의 직접 녹음 노크 회차(sessions.csv)에서 'gap' 구간, 노크 앞 0.3초·뒤 1초는 뺌, 2초씩 겹치지 않게
-        학습 11/26 s02(책상+fan), s08(현관+조용함), s09(책상+말소리) / 검증 s12(화장실+조용함) /
-        시험 s16(침대+음악), s17(현관+환풍기), s18(현관+음악)
+  벨 원본: 학습 d0_01~03 / 검증 d0_04 / 합성 시험 d0_05 (같은 원본이 두 분할에 안 들어감)
+           (11/28 저녁: d1_desk는 진짜 벨 시험으로 옮겨 학습 원본에서 뺌)
+  배경: 같은 분할의 직접 녹음 회차(노크 회차, 배경만 녹음한 other 회차)에서 'gap' 구간, 노크 앞 0.3초·뒤 1초는 뺌
+        학습: 진짜 벨 시험과 같은 (장소, 배경) 조합(config meta.doorbell_real_test_combos)은 뺌 → 11/26 s02(책상+fan) 안 씀
+              2초 조각을 1초씩 겹쳐 자르고, 배경 회차마다 고르게
+        검증 s12(화장실+조용함), 합성 시험 s16(침대+음악)·s17(현관+환풍기)·s18(현관+음악): 2초씩 겹치지 않게
+  분할: 학습 train, 검증 val, 합성 시험 test_synth (참고 시험, 따로 채점. 6종 macro-F1에는 안 넣음)
   벨 창: 벨 구간에서 에너지가 가장 큰 2초 (직접 녹음 창과 같은 방식)
   벨 크기: 400~3000 Hz 50 ms 최댓값을 −37.5~−27.5 dBFS 사이 무작위로
            (기준 11/26 s01 진짜 벨, 책상 자리 −32.5 dBFS ± 5 dB, docs/logs/doorbell_level_1128_v25.txt)
@@ -37,12 +40,17 @@ DATA = ROOT / "data"
 OUT = DATA / "mixed" / "doorbell"
 FIG = ROOT / "docs" / "figures" / "doorbell_mix_1128.png"
 N = {"train": 70, "val": 20, "test": 30}
+OUT_SPLIT = {"train": "train", "val": "val", "test": "test_synth"}
+HOP_SEC = {"train": 1.0, "val": 2.0, "test": 2.0}
 BELLS = {
     "train": [("d0_door_quiet_phone_01.m4a", 15, 2.0), ("d0_door_quiet_phone_02.m4a", 15, 2.0),
-              ("d0_door_quiet_phone_03.m4a", 15, 2.0), ("d1_desk_quiet_phone_01.m4a", 15, 2.0)],
+              ("d0_door_quiet_phone_03.m4a", 15, 2.0)],
     "val": [("d0_door_quiet_phone_04.m4a", 15, 2.0)],
     "test": [("d0_door_quiet_phone_05.m4a", 15, 2.0)],
 }
+CFG = __import__("json").loads((Path(__file__).resolve().parents[1] / "train" / "config.json").read_text(encoding="utf-8"))
+REAL_COMBOS = {tuple(c) for c in CFG["meta"]["doorbell_real_test_combos"]}
+SAME_PLACE = {"kitchen": "entrance"}
 LEVEL = (-37.5, -27.5)
 GUARD_BEFORE, GUARD_AFTER = 0.3, 1.0
 HOP = 0.05
@@ -80,9 +88,13 @@ def bell_clips(split):
 
 def backgrounds(split):
     sess = [r for r in csv.DictReader(open(DATA / "sessions.csv", encoding="utf-8"))
-            if r["split"] == split and r["source"] == "own" and r["class"] == "knock"]
+            if r["split"] == split and r["source"] == "own" and r["class"] in ("knock", "other")]
     by = {}
     for s in sess:
+        combo = (SAME_PLACE.get(s["place"], s["place"]), s["background"])
+        if split == "train" and combo in REAL_COMBOS:
+            print(f"  [뺌] 학습 배경 {s['group_id']} {combo}: 진짜 벨 시험과 같은 조합")
+            continue
         wav = DATA / "raw" / s["file"]
         if not wav.exists():
             wav = DATA / "raw" / "self_record" / s["file"]
@@ -104,7 +116,7 @@ def backgrounds(split):
             t = a
             while t + 2.0 <= b:
                 chunks.append((round(t, 3), y[int(t * SR):int(t * SR) + 2 * SR]))
-                t += 2.0
+                t += HOP_SEC[split]
         by[s["group_id"]] = (s, chunks)
     return by
 
@@ -136,9 +148,9 @@ def main():
             peak = np.abs(mix).max()
             if peak > 0.99:
                 mix *= 0.99 / peak
-            fn = f"mix_{split}_{n + 1:03d}.wav"
+            fn = f"mix_{OUT_SPLIT[split]}_{n + 1:03d}.wav"
             write_wav16(OUT / "wav16k" / fn, mix)
-            rows.append(dict(file=fn, cls="doorbell", group_id=g, split=split, license="own",
+            rows.append(dict(file=fn, cls="doorbell", group_id=g, split=OUT_SPLIT[split], license="own",
                              note=f"섞기: 벨 {bname} ({target:.1f} dBFS) + 배경 {s['file']} {t0:.2f}초부터 2초",
                              win_start=0.0, subclass="doorbell mix", orig_source="mix:old_app",
                              place=s["place"], background=s["background"], phone_state=s["phone_state"],
@@ -147,7 +159,7 @@ def main():
                 example[split] = (bg, bell * gain, mix, s, bname, target)
         c = {}
         for r in rows:
-            if r["split"] == split:
+            if r["split"] == OUT_SPLIT[split]:
                 c[r["group_id"]] = c.get(r["group_id"], 0) + 1
         print(f"  만든 수 {N[split]}: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
     with open(OUT / "windows.csv", "w", encoding="utf-8", newline="") as f:

@@ -2,9 +2,9 @@
 
   1) 모든 묶음(group_id)이 한 분할에만 있는가
   2) 클래스 × 분할 × 출처 개수 표
-  3) 시험 A(휴대폰 경로: 직접 녹음 + 재녹음 + 초인종 섞기)가 6종을 모두 담는가
-     초인종 시험 A는 섞기(진짜 벨 녹음 + 시험 회차 배경)로 만든 것 (11/28 초인종 고장)
-  3-1) 따로 채점하는 진짜 벨 시험: test_real(11/26 s01, 크롬 경로), test_aux(d2_bed, 예전 녹음 앱)
+  3) 시험 A(직접 녹음 + 재녹음 + 진짜 벨 예전 녹음, split test)가 6종을 모두 담는가
+     초인종 시험 A = 진짜 벨 30번: 11/26 s01(크롬 경로 10) + 예전 녹음 앱 d2_bed 9·d1_desk 6·d1_bath 5 (11/28 저녁)
+  3-1) 초인종 점수 나누기: 진짜 벨 전체 / 크롬 경로(own) / 녹음 앱(old) / 합성 참고 시험(test_synth)
   4) 부족한 칸을 빨간색으로 표시한 그림 docs/figures/data_counts_<MMDD>.png
 
 사용법: python train/check_splits.py [--date 1127]
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "train" / "config.json").read_text(encoding="utf-8"))
 CLASSES = CFG["classes"]
 SPLITS = ["train", "val", "test"]
-EXTRA = ["test_real", "test_aux"]   # 따로 채점하는 진짜 벨 시험 (11/28)
+EXTRA = ["test_synth"]   # 따로 채점하는 초인종 합성 참고 시험 (11/28). 묶음 검사에서는 test와 같은 분할로 봄
 T = CFG["meta"]["targets"]
 
 
@@ -45,7 +45,7 @@ def main():
     gs = collections.defaultdict(set)
     for r in rows:
         if r["split"] in SPLITS + EXTRA:
-            gs[r["group_id"]].add(r["split"])
+            gs[r["group_id"]].add("test" if r["split"] == "test_synth" else r["split"])
     multi = {g: s for g, s in gs.items() if len(s) > 1}
     print(f"\n== 1) 묶음 검사: 묶음 {len(gs)}개, 여러 분할에 걸친 묶음 {len(multi)}개 ==")
     for g, s in list(multi.items())[:20]:
@@ -79,16 +79,20 @@ def main():
         print(f"  {sp:5s} " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
 
     # 3) 시험 A
-    a = collections.Counter(r["class"] for r in rows if r["split"] == "test" and src_group(r["source"]) in ("own", "rerecord", "mix"))
+    a = collections.Counter(r["class"] for r in rows if r["split"] == "test" and src_group(r["source"]) in ("own", "rerecord", "old"))
     missing = [c for c in CLASSES if a[c] == 0]
-    print(f"\n== 3) 시험 A(직접 녹음 + 재녹음 + 초인종 섞기, test): {dict(a)} ==")
+    print(f"\n== 3) 시험 A(직접 녹음 + 재녹음 + 진짜 벨 예전 녹음, test): {dict(a)} ==")
     print(f"  [{'통과' if not missing else '부족'}] 6종 모두 있음" + ("" if not missing else f" — 없는 클래스: {missing}"))
     ok &= not missing
 
-    print("\n== 3-1) 따로 채점하는 진짜 벨 시험 ==")
-    for sp in EXTRA:
-        c = collections.Counter(r["class"] for r in rows if r["split"] == sp)
-        print(f"  {sp:9s} {dict(c)}")
+    print("\n== 3-1) 초인종 시험 점수 나누기 ==")
+    db = [r for r in rows if r["class"] == "doorbell"]
+    print(f"  진짜 벨 전체 (test)        {sum(1 for r in db if r['split'] == 'test')}")
+    print(f"  크롬 경로 (test, own)      {sum(1 for r in db if r['split'] == 'test' and r['source'] == 'own')}")
+    print(f"  녹음 앱 (test, old)        {sum(1 for r in db if r['split'] == 'test' and r['source'] == 'old')}  "
+          + str(dict(collections.Counter(r['group_id'] for r in db if r['split'] == 'test' and r['source'] == 'old'))))
+    print(f"  합성 참고 (test_synth)     {sum(1 for r in db if r['split'] == 'test_synth')}")
+    print(f"  시험 '그 외' 중 녹음 앱    {sum(1 for r in rows if r['class'] == 'other' and r['split'] == 'test' and r['source'] == 'old')}")
     print("== 3-2) 초인종 출처별 (분할 × 출처) ==")
     for sp in SPLITS + EXTRA:
         c = collections.Counter(src_group(r["source"]) for r in rows if r["class"] == "doorbell" and r["split"] == sp)

@@ -1,35 +1,23 @@
 # 직접 녹음 회차 조합 검사 (장소, 배경). kitchen은 entrance와 같은 자리로 봄
 
-[train] 10회차
+[train] 3회차
   phone_1126_s02   knock     desk      + fan
-  phone_1128_s01   doorbell  bath      + music
-  phone_1128_s02   doorbell  desk      + speech
-  phone_1128_s03   doorbell  entrance  + speech
-  phone_1128_s04   doorbell  bed       + speech
-  phone_1128_s05   doorbell  desk      + quiet
-  phone_1128_s06   doorbell  desk      + music
-  phone_1128_s07   doorbell  entrance  + quiet
   phone_1128_s08   knock     entrance  + quiet
   phone_1128_s09   knock     desk      + speech
 
-[val] 3회차
-  phone_1128_s10   doorbell  bed       + quiet
-  phone_1128_s11   doorbell  bath      + speech
+[val] 1회차
   phone_1128_s12   knock     bath      + quiet
 
-[test] 6회차
-  phone_1128_s13   doorbell  entrance  + music
-  phone_1128_s14   doorbell  bath      + vent
-  phone_1128_s15   doorbell  bed       + music
+[test] 4회차
+  phone_1126_s01   doorbell  desk      + fan
   phone_1128_s16   knock     bed       + music
   phone_1128_s17   knock     entrance  + vent
   phone_1128_s18   knock     entrance  + music
 
-[test_real] 1회차
-  phone_1126_s01   doorbell  desk      + fan
+[test_real] 0회차
 
 == 결과 ==
-  [알려진 예외] test_real phone_1126_s01: ('desk', 'fan') 가 학습에 있음 (받아들임, 한계로 기록)
+  [알려진 예외] test phone_1126_s01: ('desk', 'fan') 가 학습에 있음 (받아들임, 한계로 기록)
   검증·시험이 학습과 겹치는 조합: 없음 (통과)
 
-회차 수: doorbell train 7, doorbell val 2, doorbell test 3, doorbell test_real 1, knock train 3, knock val 1, knock test 3, knock test_real 0
+회차 수: doorbell train 0, doorbell val 0, doorbell test 1, doorbell test_real 0, knock train 3, knock val 1, knock test 3, knock test_real 0

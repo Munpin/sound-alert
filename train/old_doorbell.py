@@ -1,10 +1,11 @@
 """예전 휴대폰 녹음 앱 초인종 녹음 → 2초 창 (11/28, 초인종 고장 이후, 2주차 데이터 예외 — 사용자 결정).
 
 old_sound-alert는 읽기만 한다. 크롬 모양 필터(to_phone_16k)를 씌워 16 kHz로 바꾼다.
-  학습(train): d0_door_quiet_01~03 (벨 1번씩), d1_desk_quiet (6번), d1_bath_fan (5번) = 14번
-               d1_desk·d1_bath의 벨 사이 빈 구간은 같은 묶음의 '그 외'로 (배경 단서 방지, 설계서 4절 원칙 3)
-  보조 시험(test_aux): d2_bed_quiet (9번). 벨만 채점
-  d0_04·05는 검증·시험 섞기 원본이라 넣지 않는다.
+  11/28 저녁 바꿈(사용자 결정): 초인종 주 시험은 진짜 벨만 → 예전 녹음은 모두 시험(test)
+    d1_desk_quiet (6번), d1_bath_fan (5번), d2_bed_quiet (9번) = 20번 + 11/26 s01(크롬 경로 10번) = 진짜 벨 30번
+    d1_desk·d1_bath의 벨 사이 빈 구간은 같은 묶음의 시험 '그 외'로 (녹음 앱 소리 = 초인종 지름길이 있으면 오경보로 드러나게)
+  d0_01~03은 학습 섞기 원본으로만 쓰고 직접 넣지 않는다(학습에 녹음 앱 소리가 초인종에만 있으면 지름길이 됨).
+  d0_04·05는 검증·합성 시험 섞기 원본이라 넣지 않는다.
 벨 구간: 400~3000 Hz 50 ms 크기가 파일 중앙값(10초 미만 파일은 처음 0.4초 중앙값)보다 margin dB 넘는 곳, 2.5초 안은 하나로, min_len초 미만 버림
 창: 벨 구간 안에서 에너지가 가장 큰 2초 (build_meta의 직접 녹음과 같은 방식)
 
@@ -29,12 +30,9 @@ OUT = ROOT / "data" / "old_doorbell"
 HOP = 0.05
 GUARD_BEFORE, GUARD_AFTER = 0.3, 1.0
 FILES = [  # (파일, 분할, 묶음, margin dB, 최소 길이 초, 기대 벨 수, '그 외'도 만들지)
-    ("d0_door_quiet_phone_01.m4a", "train", "old:d0_train", 15, 2.0, 1, False),
-    ("d0_door_quiet_phone_02.m4a", "train", "old:d0_train", 15, 2.0, 1, False),
-    ("d0_door_quiet_phone_03.m4a", "train", "old:d0_train", 15, 2.0, 1, False),
-    ("d1_desk_quiet_phone_01.m4a", "train", "old:d1_desk", 15, 2.0, 6, True),
-    ("d1_bath_fan_phone_01.m4a", "train", "old:d1_bath", 8, 0.5, 5, True),
-    ("d2_bed_quiet_phone_01.m4a", "test_aux", "old:d2_bed", 15, 2.0, 9, False),
+    ("d1_desk_quiet_phone_01.m4a", "test", "old:d1_desk", 15, 2.0, 6, True),
+    ("d1_bath_fan_phone_01.m4a", "test", "old:d1_bath", 8, 0.5, 5, True),
+    ("d2_bed_quiet_phone_01.m4a", "test", "old:d2_bed", 15, 2.0, 9, False),
 ]
 
 
