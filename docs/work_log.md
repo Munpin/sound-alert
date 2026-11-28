@@ -688,6 +688,13 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
 - 모델 블록별 모양·파라미터 수를 다시 셈: 특징 추출 927,008 + 분류기 앞부분 590,848 + 마지막 층 6,150 = 1,524,006. 전처리는 학습하는 값 없음(고정 DFT·멜 필터 173,664개)
 - 숫자는 모두 기존 로그(eval_v1, v1_compare, phone_v1, check_splits 등)에서 가져옴
 
+### 2차 진도보고서 고침 (사용자 검토 반영)
+
+- 고친 것: ① 5절 표 위에 모델 구조 그림(`train/plot_model_structure.py` → `docs/figures/model_structure_1128.png`, 블록별 출력 크기·파라미터 수는 모델에서 직접 셈) ② 첫 쪽 카드 "30 / 30" → "10 / 10 (크롬 경로 진짜 벨, 시드 3개 모두)" ③ 이름 문진우·학번 2289014 ④ 강제 쪽 나눔 없앰, 제목이 쪽 끝에 홀로 남지 않게 제목+다음 덩어리 묶음 ⑤ 코드 2개 추가(getUserMedia 마이크 설정, onnxruntime-web 실행 — 실제 코드에서 발췌) ⑥ E3 시간(25% 약 6분, 50% 시드 0 약 3분, 시드 1·2는 게임으로 1시간 43분·42분), E3 비율 이유 한 줄, 4-1 dB 숫자 맥락(0.04 dB = 6~7.5 kHz 평균, 0.55 dB = 구간별 최대, 0.10 dB = 휴대폰·PC 차이, `docs/logs/chrome_filter_verify_1127.txt`, `phone_resampler_1127.txt`) ⑦ 8-1 E2 BatchNorm 한 줄 ⑧ 9절 한계 4줄. 추가: 3절 '개발 환경' 표(버전은 이 PC에서 확인)
+- 쪽 나눔 실수: 제목 묶기 정규식이 여러 절을 한 덩어리로 삼켜 1쪽 아래가 비었음 → 묶음을 모두 풀고, 다른 제목을 넘지 않는 패턴으로 다시 묶음 → A4 9쪽
+- PDF: 크롬 headless → `docs/progress/progress_report2_1128.pdf`. 쪽 확인은 pypdfium2로 그림을 떠서 봄(보고서 확인용으로 설치)
+- docx: python-docx 설치(보고서 만들기 전용, 사용자 허락) → `docs/progress/html_to_docx.py`로 같은 HTML에서 `progress_report2_1128.docx`. 이 PC에 Word가 없어 모양은 눈으로 확인 못 함(구조만 확인: 표 24개, 그림 3개, 순서 같음)
+
 ## 다음 할 일
 - 3단계: 휴대폰 v1 재측정, (시간 되면) 알림 규칙 미리 보기. 4단계 1순위: 휴대폰 경로 차이(학습 분할 재녹음·배경 섞기), 아기 울음 출처. 예전 줄: 2단계 끝(11/28). 3단계: 기준 모델 v1 (`docs/step3_baseline_v1.md`). 초인종 점수는 진짜 벨 전체 30(시험 A)·크롬 10·녹음 앱 20·합성 참고 30을 따로
 - 5단계 전에 정할 것: 설계서 6절 시험 C의 "초인종은 직접" (초인종 고장)

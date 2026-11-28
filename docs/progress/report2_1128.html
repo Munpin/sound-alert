@@ -8,13 +8,15 @@
   * { box-sizing: border-box; }
   body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; font-size: 10pt; line-height: 1.55; color: #1d1d1f; margin: 0; }
   h1 { font-size: 19pt; margin: 0 0 2mm; }
+  .who { font-size: 11pt; font-weight: bold; margin-bottom: 1mm; }
   .sub { color: #555; font-size: 9.5pt; margin-bottom: 5mm; }
   h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; padding-bottom: 1.2mm; border-bottom: 1.5px solid #2b5797; color: #1c3d6e; }
   h3 { font-size: 11pt; margin: 4.5mm 0 1.5mm; color: #1c3d6e; }
   p { margin: 1.2mm 0; }
   ul { margin: 1mm 0 1.5mm; padding-left: 5mm; }
   li { margin: 0.6mm 0; }
-  table { border-collapse: collapse; width: 100%; margin: 2mm 0 2.5mm; font-size: 9pt; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 2.5mm; font-size: 9pt; }
+  tr { break-inside: avoid; }
   th, td { border: 1px solid #c8cdd4; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
   th { background: #eef2f8; font-weight: bold; }
   td.n, th.n { text-align: right; white-space: nowrap; }
@@ -34,7 +36,7 @@
   .flow { display: flex; align-items: stretch; gap: 1.5mm; margin: 2mm 0 3mm; font-size: 8.6pt; }
   .flow div.s { flex: 1; border: 1px solid #2b5797; border-radius: 2mm; padding: 2mm; background: #eef2f8; text-align: center; }
   .flow div.a { align-self: center; color: #2b5797; font-weight: bold; }
-  .brk { page-break-before: always; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
   .note { font-size: 8.5pt; color: #555; }
   .two { display: flex; gap: 4mm; }
   .two > div { flex: 1; }
@@ -44,18 +46,19 @@
 <body>
 
 <h1>2차 진도보고서</h1>
+<div class="who">문진우 &nbsp;·&nbsp; 학번 2289014</div>
 <div class="sub">생활·위험 소리 실시간 분류 — 휴대폰 웹앱 &nbsp;|&nbsp; 머신러닝활용 기말 프로젝트 &nbsp;|&nbsp; 범위: 재설계 후 1~3단계 (11/26~11/28) &nbsp;|&nbsp; 작성 2026-11-28</div>
 
-<h2>1. 한눈에 보기</h2>
+<div class="keep"><h2>1. 한눈에 보기</h2>
 <div class="box">
   <b>목표</b>: 휴대폰(크롬 웹앱)이 소리를 듣고 초인종·노크·아기 울음·사이렌·경적을 알려 주는 앱. 판단은 휴대폰 안에서 한다.<br>
   <b>이번 범위</b>: ① 휴대폰에서 모델이 도는지 확인 → ② 휴대폰 경로 데이터 모으기 → ③ 증강 없는 기준 모델 v1 학습·채점
-</div>
+</div></div>
 <div class="kpi">
   <div><span class="v">5.88 ms</span><span class="l">휴대폰 1회 판단 시간<br>(기준 100 ms 이하)</span></div>
   <div><span class="v">6,992개</span><span class="l">2초 소리 조각<br>(학습 4,443 · 검증 1,174 · 시험 1,375)</span></div>
   <div><span class="v">0.577</span><span class="l">v1 휴대폰 경로 시험<br>6종 macro-F1 (±0.040)</span></div>
-  <div><span class="v">30 / 30</span><span class="l">휴대폰 크롬으로 녹음한<br>진짜 초인종 (10번 × 시드 3개)</span></div>
+  <div><span class="v">10 / 10</span><span class="l">크롬 경로 진짜 벨<br>(시드 3개 모두)</span></div>
 </div>
 <ul>
   <li>휴대폰 안에서 모델 실행 확인: PC(PyTorch) 결과와 차이 0.0000138, 1회 5.88 ms.</li>
@@ -64,8 +67,8 @@
 </ul>
 <p class="note">macro-F1: 6종 각각의 F1(놓치지 않음 + 잘못 알리지 않음을 함께 본 점수)을 평균한 값. 1에 가까울수록 좋다.</p>
 
-<h2>2. 왜 다시 설계했나</h2>
-<p>지난 발표(베이스라인)는 노트북 마이크 기준으로 만들었고, 공개 데이터 시험에서 macro-F1 0.84였다. 발표 후 아래 이유로 처음부터 다시 설계했다(교수님 허락, 11/26).</p>
+<div class="keep"><h2>2. 왜 다시 설계했나</h2>
+<p>지난 발표(베이스라인)는 노트북 마이크 기준으로 만들었고, 공개 데이터 시험에서 macro-F1 0.84였다. 발표 후 아래 이유로 처음부터 다시 설계했다(교수님 허락, 11/26).</p></div>
 <table>
   <tr><th style="width:24%">문제</th><th>내용</th></tr>
   <tr><td>목표와 다른 환경</td><td>목표는 휴대폰으로 듣고 알리기. 노트북 마이크 결과로는 휴대폰 성능을 증명할 수 없다.</td></tr>
@@ -74,32 +77,43 @@
 </table>
 <p><b>바꾼 점</b>: 마이크 입력부터 판단까지 휴대폰 크롬 안에서 한다. 직접 녹음도 같은 경로(웹앱 녹음 모드)로 모은다. 시험은 클래스마다 30개 이상, 휴대폰 경로로 녹음한 소리로 한다.</p>
 
-<h2>3. 시스템 구조</h2>
+<div class="keep"><h2>3. 시스템 구조</h2>
 <div class="flow">
   <div class="s"><b>휴대폰 마이크</b><br>통화용 처리 끔<br>(잡음 제거·자동 음량 X)</div><div class="a">→</div>
   <div class="s"><b>크롬 16 kHz</b><br>모노 변환<br>최근 2초 유지</div><div class="a">→</div>
   <div class="s"><b>모델 (ONNX)</b><br>0.5초마다 판단<br>onnxruntime-web(wasm)</div><div class="a">→</div>
   <div class="s"><b>6종 확률</b><br>초인종·노크·아기 울음<br>사이렌·경적·그 외</div><div class="a">→</div>
   <div class="s"><b>알림</b><br>(4~5단계)</div>
-</div>
+</div></div>
 <ul>
   <li><b>학습은 PC</b>(PyTorch, RTX 3060 노트북 GPU), <b>판단은 휴대폰</b>. 학습한 모델을 ONNX 파일 하나로 내보내 웹앱에 넣는다.</li>
   <li>소리 → 그림(로그 멜) 변환을 <b>모델 안에 넣었다</b>. PC와 휴대폰이 같은 계산을 해서, 따로 구현하다 생기는 차이가 없다.</li>
   <li>'그 외'를 둔 이유: 없으면 말소리·음악도 5종 중 하나로 판단해 알림이 뜬다.</li>
 </ul>
 
-<h2 class="brk">4. 데이터</h2>
+<div class="keep"><h3>개발 환경</h3>
+<table>
+  <tr><th style="width:20%">구분</th><th>사용한 것</th></tr>
+  <tr><td>학습 PC</td><td>Windows 11 Pro, Intel Core i7-11800H, RAM 32 GB, NVIDIA GeForce RTX 3060 Laptop GPU 6 GB (드라이버 610.62)</td></tr>
+  <tr><td>학습</td><td>Python 3.14.4, PyTorch 2.15.0 (CUDA 13.2, cuDNN 9.26), torchvision 0.29.2 (MobileNetV3-Small, ImageNet 가중치)</td></tr>
+  <tr><td>소리 처리·그림</td><td>NumPy 2.5.4, soxr 1.1.0 (샘플레이트 변환), PyAV 19.0.1 (m4a 읽기), matplotlib 3.11.2</td></tr>
+  <tr><td>모델 변환</td><td>ONNX 1.23.2 (opset 17), onnxruntime 1.31.0 (PC에서 결과 확인)</td></tr>
+  <tr><td>휴대폰 실행</td><td>갤럭시 S24 Ultra (Android 16), Chrome 158, onnxruntime-web 1.31.1 (WebAssembly), Web Audio API (getUserMedia, AudioWorklet)</td></tr>
+  <tr><td>배포·관리</td><td>GitHub Pages (GitHub Actions로 web 폴더만 배포), Git, VS Code</td></tr>
+</table></div>
+
+<div class="keep"><h2>4. 데이터</h2>
 <h3>4-1. 원칙</h3>
 <table>
   <tr><th style="width:26%">원칙</th><th>왜</th></tr>
   <tr><td>같은 경로로 녹음</td><td>직접 녹음도 휴대폰 크롬 웹앱으로. 기본 녹음 앱은 소리 처리가 달라 실제 입력과 달라진다.</td></tr>
   <tr><td>묶음 단위로 나누기</td><td>같은 녹음 회차·같은 아기·같은 원본 파일은 학습/검증/시험 중 한쪽에만. 코드로 검사(겹침 0개).</td></tr>
   <tr><td>시험은 새 조건</td><td>시험 회차는 학습에 없던 (장소, 배경) 조합으로 녹음. 배경을 외웠는지 드러나게.</td></tr>
-  <tr><td>공개 데이터도 크롬 모양으로</td><td>크롬은 16 kHz로 바꿀 때 6~8 kHz를 줄인다. 공개 데이터에도 같은 모양의 필터를 씌워, '휴대폰 녹음인지'가 단서가 되지 않게. 실측과 차이 0.55 dB 이하.</td></tr>
+  <tr><td>공개 데이터도 크롬 모양으로</td><td>크롬은 16 kHz로 바꿀 때 6~8 kHz를 줄인다. 공개 데이터에도 같은 모양의 필터를 씌워, '휴대폰 녹음인지'가 단서가 되지 않게. 필터 후 PC 크롬과 차이: 6~7.5 kHz 평균 0.04 dB(필터 전 2.47 dB), 0.5~7.8 kHz 구간별 최대 0.55 dB. 휴대폰과 PC 크롬의 변환 모양 차이는 최대 0.10 dB.</td></tr>
   <tr><td>배경도 데이터로</td><td>녹음 앞 30초와 소리 사이 빈 시간은 같은 회차의 '그 외'로 쓴다.</td></tr>
-</table>
+</table></div>
 
-<h3>4-2. 모은 데이터 (2초 조각 개수)</h3>
+<div class="keep"><h3>4-2. 모은 데이터 (2초 조각 개수)</h3>
 <table>
   <tr><th>클래스</th><th class="n">학습</th><th class="n">검증</th><th class="n">시험</th><th>출처</th></tr>
   <tr><td>초인종</td><td class="n">70</td><td class="n">20</td><td class="n">30</td><td>학습·검증: 진짜 벨 녹음을 휴대폰 배경에 섞음 / 시험: 진짜 벨 30번</td></tr>
@@ -109,22 +123,24 @@
   <tr><td>경적</td><td class="n">600</td><td class="n">183</td><td class="n">90</td><td>AI Hub(차량·이륜차), ESC-50, 스피커 재녹음</td></tr>
   <tr><td>그 외</td><td class="n">2,400</td><td class="n">560</td><td class="n">828</td><td>직접 녹음 배경, ESC-50 나머지, AI Hub 생활 소음</td></tr>
   <tr class="total"><td>합계</td><td class="n">4,443</td><td class="n">1,174</td><td class="n">1,345</td><td>+ 초인종 합성 참고 시험 30</td></tr>
-</table>
+</table></div>
 <ul>
   <li><b>시험 A (주 점수, 휴대폰 경로)</b> 329개: 초인종 30 · 노크 31 · 아기 울음 48 · 사이렌 30 · 경적 30 · 그 외 160. 나머지 시험은 공개 원본(시험 B, 참고용).</li>
   <li><b>스피커 재녹음</b>: 사이렌·경적·아기 울음은 직접 낼 수 없어, 시험·검증 분할 원본을 스피커로 틀고 휴대폰으로 다시 녹음했다(185개 중 183개 사용).</li>
 </ul>
 
-<h3>4-3. 진행 중 생긴 문제</h3>
+<div class="keep"><h3>4-3. 진행 중 생긴 문제</h3>
 <table>
   <tr><th style="width:26%">문제</th><th>해결</th></tr>
   <tr><td>초인종 고장 (11/28)</td><td>같은 초인종의 예전 녹음 25번을 찾음. 학습·검증은 이 벨을 휴대폰으로 녹음한 집 배경에 섞어 만들고, <b>시험은 진짜 벨 30번</b>으로 한다(휴대폰 크롬 10 + 휴대폰 녹음 앱 20, 점수 따로).</td></tr>
   <tr><td>휴대폰 녹음 중 소리가 가끔 빠짐</td><td>크롬 소리 처리 시계가 실제 시간보다 늦어져 생김(3분에 0.02~0.13초). 재녹음은 빠진 곳을 찾아 보정하고 표시했다. 한계로 기록.</td></tr>
   <tr><td>배경이 커서 노크가 묻힘 (2회)</td><td>녹음 자리를 바꿔 다시 녹음. 이후 녹음 전에 배경 크기를 먼저 확인.</td></tr>
-</table>
+</table></div>
 
-<h2 class="brk">5. 신경망 모델 구조</h2>
-<p>ImageNet으로 미리 학습된 <b>MobileNetV3-Small</b>을 소리 그림(로그 멜)에 맞게 다시 학습했다. 입력은 휴대폰 마이크의 최근 2초, 출력은 6종 확률이다.</p>
+<div class="keep"><h2>5. 신경망 모델 구조</h2>
+<p>ImageNet으로 미리 학습된 <b>MobileNetV3-Small</b>을 소리 그림(로그 멜)에 맞게 다시 학습했다. 입력은 휴대폰 마이크의 최근 2초, 출력은 6종 확률이다.</p></div>
+<figure><img src="../figures/model_structure_1128.png" style="width:100%">
+  <figcaption>모델 구조. 상자마다 출력 크기와 학습하는 값(파라미터) 수. 크기와 개수는 모델 코드에서 직접 센 값.</figcaption></figure>
 <table>
   <tr><th>단계</th><th>하는 일</th><th>출력 모양</th><th class="n">학습하는 값</th></tr>
   <tr><td>입력</td><td>16 kHz 모노 2초 파형</td><td><code>[1, 32000]</code></td><td class="n">-</td></tr>
@@ -140,7 +156,7 @@
   <tr class="total"><td colspan="3">합계 (ONNX 파일 6.81 MB)</td><td class="n">1,524,006</td></tr>
 </table>
 
-<h3>왜 이렇게 했나</h3>
+<div class="keep"><h3>왜 이렇게 했나</h3>
 <table>
   <tr><th style="width:27%">선택</th><th>이유</th></tr>
   <tr><td>MobileNetV3-Small</td><td>휴대폰용으로 만든 작은 모델(약 152만 개). 휴대폰에서 1회 5.88 ms라 0.5초마다 판단해도 여유가 크다.</td></tr>
@@ -149,9 +165,9 @@
   <tr><td>STFT를 합성곱으로 직접 구현</td><td><code>torch.stft</code>는 ONNX·브라우저에서 확실히 돌지 않는다. 기본 연산(합성곱, 행렬곱)만 쓰면 휴대폰에서도 같은 값이 나온다(차이 0.0000138).</td></tr>
   <tr><td>2초 창, 0.5초 간격</td><td>초인종 한 번(약 4초)·노크 묶음이 들어가는 길이. 짧을수록 알림이 빠르다.</td></tr>
   <tr><td>음량 맞추기</td><td>거리·휴대폰 위치가 달라도 같은 크기로 보이게. 단, 조용한 방 잡음을 크게 키우지 않도록 하한을 둠.</td></tr>
-</table>
+</table></div>
 
-<h2 class="brk">6. 학습 방법</h2>
+<div class="keep"><h2>6. 학습 방법</h2>
 <table>
   <tr><th style="width:27%">설정</th><th style="width:30%">값</th><th>이유</th></tr>
   <tr><td>학습 방식</td><td>마지막 층을 6개로 바꾸고 전체 학습</td><td>전이학습</td></tr>
@@ -161,16 +177,18 @@
   <tr><td>에폭 고르기</td><td>검증 macro-F1이 가장 높은 에폭</td><td><b>시험 데이터는 고르는 데 쓰지 않음.</b> 시험은 마지막에 한 번만 채점</td></tr>
   <tr><td>반복</td><td>시드 3개, 평균 ± 표준편차</td><td>차이가 우연인지 구분</td></tr>
   <tr><td>증강</td><td>없음</td><td>기준 모델. 이후 개선은 모두 이것과 비교</td></tr>
-</table>
+</table></div>
 <p><b>교수님 지적("모델 크기에 맞는 데이터 양")에 답하려고 세 실험을 비교했다.</b></p>
 <table>
   <tr><th>실험</th><th>내용</th><th class="n">학습하는 값</th><th class="n">학습 조각</th><th class="n">학습 시간 (시드 3개)</th></tr>
   <tr><td>E1</td><td>전체 학습</td><td class="n">1,524,006</td><td class="n">4,443</td><td class="n">약 17분</td></tr>
   <tr><td>E2</td><td>마지막 층만 학습 (나머지 고정)</td><td class="n">6,150</td><td class="n">4,443</td><td class="n">약 9분</td></tr>
-  <tr><td>E3</td><td>E1과 같되 학습 데이터 25%, 50%만</td><td class="n">1,524,006</td><td class="n">1,222 / 2,250</td><td class="n">-</td></tr>
+  <tr><td>E3</td><td>E1과 같되 학습 데이터 25%, 50%만</td><td class="n">1,524,006</td><td class="n">1,222 / 2,250</td><td class="n">25%: 약 6분<br>50%: 시드 0 약 3분*</td></tr>
 </table>
+<p class="note">* 50% 시드 1·2는 같은 GPU에서 다른 프로그램(게임)이 돌아 1시간 43분·42분 걸렸다. 계산은 같아 결과에는 영향이 없다.<br>
+E3 조각 수가 정확히 25·50%가 아닌 이유: 같은 녹음 묶음은 쪼개지 않고 통째로 넣어서다(AI Hub 묶음 하나가 크면 넘친다. 25% 실행은 실제 27.5%).</p>
 
-<h2>7. 작성한 코드</h2>
+<div class="keep"><h2>7. 작성한 코드</h2>
 <table>
   <tr><th style="width:30%">파일</th><th>하는 일</th></tr>
   <tr><td><code>web/recorder.js</code>, <code>web/index.html</code></td><td>휴대폰 녹음 모드: 통화용 처리를 끄고 16 kHz로 녹음, 파일 이름·조건 기록</td></tr>
@@ -184,9 +202,9 @@
   <tr><td><code>train/model.py</code></td><td>모델 (전처리 + MobileNetV3-Small)</td></tr>
   <tr><td><code>train/train_v1.py</code>, <code>eval_v1.py</code></td><td>학습(E1/E2/E3), 시험 채점과 지름길 확인</td></tr>
   <tr><td><code>train/export_onnx.py</code></td><td>ONNX로 내보내고 PC에서 결과 일치 확인</td></tr>
-</table>
+</table></div>
 
-<h3>핵심 코드 ① 전처리: 파형 → 로그 멜 (<code>train/model.py</code>)</h3>
+<div class="keep"><h3>핵심 코드 ① 전처리: 파형 → 로그 멜 (<code>train/model.py</code>)</h3>
 <pre>def forward(self, wav):                                   # wav [B, 32000]
     # 1) 음량 맞추기: RMS를 -20 dBFS로, -50 dBFS보다 조용하면 하한으로 계산
     rms_db = 20 * torch.log10(torch.sqrt(torch.mean(wav * wav, 1, keepdim=True) + 1e-12))
@@ -200,9 +218,9 @@
     # 3) 멜 필터 64개 (행렬곱)   4) dB + 정규화
     mel = torch.matmul(self.mel_fb, power)                 # [B, 64, 201]
     logmel = 10 * torch.log10(torch.clamp(mel, min=1e-10))
-    return ((logmel - self.mean) / self.std).unsqueeze(1)  # [B, 1, 64, 201]</pre>
+    return ((logmel - self.mean) / self.std).unsqueeze(1)  # [B, 1, 64, 201]</pre></div>
 
-<h3>핵심 코드 ② 모델: 사전학습 모델의 마지막 층 바꾸기</h3>
+<div class="keep"><h3>핵심 코드 ② 모델: 사전학습 모델의 마지막 층 바꾸기</h3>
 <pre>net = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1)
 net.classifier[-1] = nn.Linear(1024, 6)       # ImageNet 1000종 → 6종
 
@@ -211,9 +229,9 @@ def logits(self, waveform):                   # 학습용 (softmax 전)
     return self.backbone(feat)
 
 def forward(self, waveform):                  # 휴대폰용 출력: 6종 확률
-    return torch.softmax(self.logits(waveform), dim=1)</pre>
+    return torch.softmax(self.logits(waveform), dim=1)</pre></div>
 
-<h3>핵심 코드 ③ 학습: 층마다 다른 학습률, 클래스 가중치 (<code>train/train_v1.py</code>)</h3>
+<div class="keep"><h3>핵심 코드 ③ 학습: 층마다 다른 학습률, 클래스 가중치 (<code>train/train_v1.py</code>)</h3>
 <pre>cnt = np.bincount(y[train_idx], minlength=6)
 w = 1 / np.sqrt(cnt); w = w / w.mean()                  # 적은 클래스에 큰 가중치
 lossf = nn.CrossEntropyLoss(weight=torch.tensor(w))
@@ -223,9 +241,34 @@ opt = torch.optim.AdamW([{"params": rest, "lr": 1e-4},   # 미리 배운 부분
 for epoch in range(30):
     ...                                                  # 배치 32로 학습
     f_val = macro_f1(y_val, predict(model, X_val))
-    if f_val > best: torch.save(model.state_dict(), "best.pt")   # 검증으로만 고름</pre>
+    if f_val > best: torch.save(model.state_dict(), "best.pt")   # 검증으로만 고름</pre></div>
 
-<h2 class="brk">8. 결과</h2>
+<div class="keep"><h3>핵심 코드 ④ 휴대폰 마이크: 통화용 처리 끄기 (<code>web/audio-input.js</code>)</h3>
+<pre>// 통화용 처리(에코 제거, 잡음 제거, 자동 음량)를 모두 끈다.
+// 켜 두면 초인종·노크 같은 소리가 깎일 수 있다.
+export const MIC_CONSTRAINTS = {
+  audio: { echoCancellation: false, noiseSuppression: false,
+           autoGainControl: false, channelCount: 1 },
+  video: false,
+};
+const stream = await navigator.mediaDevices.getUserMedia(MIC_CONSTRAINTS);
+const settings = stream.getAudioTracks()[0].getSettings();   // 실제로 꺼졌는지 확인
+// 16 kHz로 소리 처리 → 크롬이 마이크 신호를 16 kHz로 바꿔 준다
+const context = new AudioContext({ sampleRate: 16000, latencyHint: 'interactive' });</pre></div>
+
+<div class="keep"><h3>핵심 코드 ⑤ 휴대폰에서 모델 실행: onnxruntime-web (<code>web/model-test.html</code>)</h3>
+<pre>const ort = await import('./vendor/ort.wasm.min.mjs');       // 사이트에 함께 넣은 실행기
+const buf = await (await fetch('./models/v1.onnx')).arrayBuffer();
+const session = await ort.InferenceSession.create(buf,
+    { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+
+async function run(x) {                                      // x: 최근 2초, Float32Array(32000)
+  const t = new ort.Tensor('float32', x, [1, 32000]);
+  const out = await session.run({ waveform: t });            // 전처리부터 softmax까지 모두 모델 안
+  return Array.from(out.probs.data);                         // 6종 확률
+}</pre></div>
+
+<div class="keep"><h2>8. 결과</h2>
 <h3>8-1. 실험 비교 (검증으로 고른 에폭, 시드 3개 평균 ± 표준편차)</h3>
 <table>
   <tr><th>실험</th><th class="n">학습 F1</th><th class="n">검증 F1 (전체)</th><th class="n">검증 F1 (휴대폰 경로)</th><th class="n">시험 A F1 (보고용)</th></tr>
@@ -233,12 +276,13 @@ for epoch in range(30):
   <tr><td>E2 마지막 층만</td><td class="n">0.940 ± 0.009</td><td class="n">0.832 ± 0.012</td><td class="n">0.615 ± 0.035</td><td class="n">0.454 ± 0.038</td></tr>
   <tr><td>E3 데이터 50%</td><td class="n">0.999 ± 0.001</td><td class="n">0.819 ± 0.008</td><td class="n">0.686 ± 0.012</td><td class="n">0.594 ± 0.061</td></tr>
   <tr><td>E3 데이터 25%</td><td class="n">0.996 ± 0.003</td><td class="n">0.807 ± 0.016</td><td class="n">0.651 ± 0.024</td><td class="n">0.500 ± 0.029</td></tr>
-</table>
+</table></div>
 <div class="two">
   <div>
     <ul>
       <li><b>v1 = E1</b>: 검증 평균이 가장 높다(시험 점수로 고르지 않음).</li>
       <li><b>모델 크기</b>: 학습 F1 ≈ 1, 검증 0.84 → 과적합이 있다. 그래도 6천 개만 학습한 E2보다 전체 학습이 낫다. 특히 휴대폰 경로(0.688 vs 0.615).</li>
+      <li>E2는 BatchNorm까지 고정해 ImageNet 기준 값 그대로라 불리할 수 있다.</li>
       <li><b>데이터 양</b>: 25 → 50 → 100%에서 검증 0.807 → 0.819 → 0.840으로 오른다. 휴대폰 경로 검증은 50%부터 거의 그대로 → 양보다 <b>휴대폰 경로 데이터</b>가 필요하다.</li>
     </ul>
   </div>
@@ -274,27 +318,27 @@ for epoch in range(30):
   <li><b>초인종</b>: 휴대폰 크롬으로 녹음한 진짜 벨 10번은 시드 3개 모두 10/10. 휴대폰 녹음 앱 벨 20번은 11~14번(놓친 것은 주로 사이렌으로 판단).</li>
 </ul>
 
-<h3>8-3. 지름길 확인</h3>
+<div class="keep"><h3>8-3. 지름길 확인</h3>
 <table>
   <tr><th style="width:38%">확인</th><th style="width:28%">결과</th><th>판단</th></tr>
   <tr><td>배경만 넣었을 때 알림으로 판단</td><td>1.5% (160개)</td><td>배경을 알림 단서로 쓰지 않음</td></tr>
   <tr><td>'그 외'를 저음질(8 kHz)로 바꿨을 때 판단 변화</td><td>판단 바뀜 10.5%, 알림으로 바뀜 5.9%</td><td>베이스라인은 82%를 아기 울음으로 판단. 음질 지름길이 크게 줄었다</td></tr>
   <tr><td>아기 울음 출처별 재현율</td><td>CryCeleb 0.93 / AudioSet 0.27 / ESC-50 0.10</td><td class="warn">출처 지름길 의심: 학습 아기 울음의 96%가 CryCeleb</td></tr>
-</table>
+</table></div>
 
-<h3>8-4. 휴대폰에서 v1 실행 (갤럭시 S24 Ultra, 크롬)</h3>
+<div class="keep"><h3>8-4. 휴대폰에서 v1 실행 (갤럭시 S24 Ultra, 크롬)</h3>
 <table>
   <tr><th>확인</th><th>기준</th><th>결과</th></tr>
   <tr><td>PC(PyTorch)와 결과 차이, 고정 입력 4개</td><td>0.001 이하</td><td>4개 통과 (최대 0.0000138)</td></tr>
   <tr><td>1회 판단 시간 (100번 평균)</td><td>100 ms 이하</td><td>5.88 ms (p95 6.00 ms)</td></tr>
   <tr><td>마이크 실시간 (0.5초마다)</td><td>확률이 움직이는가</td><td>181번 실행, 건너뜀 0번</td></tr>
-</table>
+</table></div>
 
-<h2>9. 정리와 다음 계획</h2>
+<div class="keep"><h2>9. 정리와 다음 계획</h2>
 <div class="box">
   <b>정리</b>: 휴대폰에서 듣고 판단하는 구조와 휴대폰 경로 시험셋을 만들었다. 그 시험셋으로 재 보니, 공개 데이터 기준 점수(0.84)는 휴대폰 성능(0.58)을 보여 주지 못한다는 점이 숫자로 확인됐다. 재설계 이유 1번이 맞았다.<br>
   <b>가장 큰 원인</b>: 학습에서 아기 울음·사이렌·경적은 공개 데이터뿐이고, 휴대폰으로 녹음된 소리는 '그 외'와 노크에만 있다. 그래서 "휴대폰 소리 = 그 외"를 배운 것으로 본다.
-</div>
+</div></div>
 <table>
   <tr><th style="width:8%">순서</th><th style="width:34%">4단계 개선 실험 (12/4~10)</th><th>노리는 문제</th></tr>
   <tr><td>1</td><td>배경 섞기: 공개 데이터 소리를 휴대폰으로 녹음한 집 배경에 섞어 학습</td><td>"휴대폰 소리 = 그 외" 지름길</td></tr>
@@ -303,6 +347,13 @@ for epoch in range(30):
   <tr><td>4</td><td>끊김 넣기 (2초에 40~50 ms)</td><td>휴대폰 소리 빠짐</td></tr>
 </table>
 <p>한 번에 하나씩 더해, 같은 시험 A·같은 시드 3개로 v1과 비교하고 나아진 것만 남긴다. 이후 5단계에서 실제 앱 알림(10번 중 몇 번)과 오경보를 잰다.</p>
+<h3>한계</h3>
+<ul>
+  <li><b>소리 빠짐</b>: 휴대폰 크롬이 바쁠 때 마이크 소리를 조금씩 버린다(3분에 0.02~0.13초). 실시간 알림에 미치는 영향은 5단계에서 본다.</li>
+  <li><b>검증 초인종이 고르는 데 약함</b>: 검증 초인종 20개는 섞기로 만든 것(벨 원본 1개, 배경 1개)이라 에폭을 고를 때 정보가 약하다.</li>
+  <li><b>녹음 앱 경로 진짜 벨</b>: 진짜 벨 시험 30번 중 20번은 휴대폰 기본 녹음 앱으로 녹음한 것이다. 그래서 크롬 경로(10)와 점수를 따로 낸다.</li>
+  <li><b>이륜차 경적 시험이 한 동네</b>: 이륜차 경적 시험 30개가 AI Hub 묶음 하나(같은 날짜, 같은 시·구)에서 나왔다.</li>
+</ul>
 <p class="note">모든 숫자는 프로젝트 저장소의 실행 기록(docs/logs)에서 가져왔다. 데이터 파일은 이용 조건 때문에 저장소에 올리지 않는다.</p>
 
 </body>
