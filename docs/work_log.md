@@ -555,6 +555,12 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
   - 기본 기준: 구간 2개(들어오기 뒤). 스펙트로그램에서 도어락 소리(나가기 약 43~46초, 들어오기 약 127~131초)만 보이고 그 사이 노크는 안 보임
   - 노크 후보 찾기(150~1500, 1500~4000, 60~400 Hz, 앞 0.3초보다 6 dB 넘게 튀는 곳): 환풍기 흔들림만 많고 약 7초 간격 줄이 없음 → 노크 10번을 확인할 수 없음
   - 파일은 `data/raw/self_record/failed/knock_1128_s17_bath_phone_t1.*`로 옮김(그림 `data/checks/knock_1128_s17_bath_phone_t1.png`)
+- **s17 2차 (knock 시험, 현관+환풍기, 신발장 위, 약하게)**: 16:02 녹음(json time 07:02 UTC)
+  - 바꾼 점: 휴대폰을 화장실 밖 현관 신발장 위로, 화장실 문 열고 환풍기 → 조합 entrance+vent(학습·검증에 없음). sessions.csv 줄 고침(file, place). `python train/check_combos.py` (`docs/logs/session_combos_1128c.txt`): 겹침 없음, 알려진 예외 1개
+  - 배경 중앙값 −29.9 dB. 나가기 32.69~40.44초, 들어오기 112.18초~
+  - `python train/check_session.py data/raw/self_record/knock_1128_s17_entrance_phone.wav --expect 10 --other-until 42 --other-from 112` → 10/10 통과. 노크 +17.2~+23.4 dB, 간격 6.3~7.9초
+  - 소리 빠짐 기록: 0 (벽시계 − 받은 소리 60.7 ms)
+  - 반성: 사용자가 녹음 전에 "환풍기 켜니 평균 −40"이라고 알렸는데 세기만 바꾸라고 함 → 1차 낭비. 앞으로 녹음 전에 배경 숫자로 먼저 확인(음악·말소리 −55, 환풍기 −50 아래)
 
 ## 다음 할 일
 - 2단계 남은 일(사용자): 초인종 검증·시험용 회차 (시험 A의 초인종·노크·그 외)
