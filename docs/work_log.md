@@ -550,6 +550,11 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
   - 보일러 '삐'(약 6.04 kHz 좁은 봉우리): 114.50~114.80초, 121.00~121.15초, 122.00~122.10초 → 노크(110.84~111.78, 118.54~119.32, 125.90~126.59초)와 겹치지 않음 → 빈 시간 '그 외'로 들어감(전자음 = '그 외', 설계서 2절)
   - `python train/check_session.py data/raw/self_record/knock_1128_s16_bed_phone.wav --expect 11 --margin 20 --other-until 54 --other-from 128` → 11/11 통과 (`data/checks/knock_1128_s16_bed_phone.txt`, .png). 노크 +28.8~+36.6 dB
   - 소리 빠짐 기록: 0 (벽시계 − 받은 소리 24 ms)
+- **s17 1차 (knock 시험, 화장실+환풍기, 선반 위, 약하게) — 못 씀**
+  - 배경(환풍기) 중앙값 −14.9 dB (s12 같은 화장실 조용함 −50.4 dB보다 약 35 dB 큼), 최댓값 −14.7 dBFS. 녹음 페이지 '평균' 약 −40 (사용자)
+  - 기본 기준: 구간 2개(들어오기 뒤). 스펙트로그램에서 도어락 소리(나가기 약 43~46초, 들어오기 약 127~131초)만 보이고 그 사이 노크는 안 보임
+  - 노크 후보 찾기(150~1500, 1500~4000, 60~400 Hz, 앞 0.3초보다 6 dB 넘게 튀는 곳): 환풍기 흔들림만 많고 약 7초 간격 줄이 없음 → 노크 10번을 확인할 수 없음
+  - 파일은 `data/raw/self_record/failed/knock_1128_s17_bath_phone_t1.*`로 옮김(그림 `data/checks/knock_1128_s17_bath_phone_t1.png`)
 
 ## 다음 할 일
 - 2단계 남은 일(사용자): 초인종 검증·시험용 회차 (시험 A의 초인종·노크·그 외)
