@@ -561,6 +561,11 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
   - `python train/check_session.py data/raw/self_record/knock_1128_s17_entrance_phone.wav --expect 10 --other-until 42 --other-from 112` → 10/10 통과. 노크 +17.2~+23.4 dB, 간격 6.3~7.9초
   - 소리 빠짐 기록: 0 (벽시계 − 받은 소리 60.7 ms)
   - 반성: 사용자가 녹음 전에 "환풍기 켜니 평균 −40"이라고 알렸는데 세기만 바꾸라고 함 → 1차 낭비. 앞으로 녹음 전에 배경 숫자로 먼저 확인(음악·말소리 −55, 환풍기 −50 아래)
+- **s18 (knock 시험, 현관+음악, 신발장 위, 세게)**: 16:09 녹음(json time 07:09 UTC)
+  - 기본 기준 18개 → 나가기 0~49.5초(도어락 포함), 들어오기 119.57초~, 노크 사이 작은 소리 2개(61.45초 +25.9 dB, 82.15초 +12.6 dB) --drop
+  - `python train/check_session.py data/raw/self_record/knock_1128_s18_entrance_phone.wav --expect 10 --other-until 49.5 --other-from 119 --drop 8,12` → 10/10 통과. 노크 +34.0~+47.8 dB, 간격 6.4~7.3초
+  - 발견: 약 100초부터 음악이 멈춤(1초 구간 하위 20% 크기 −67 → −72 dB 근처). 마지막 노크 2번(104.59, 111.38초)과 100~119초 '그 외'는 사실상 현관+조용함 = 학습 s08과 같은 조건. 10번 중 2번이라 그대로 쓰고 한계로 기록
+  - 소리 빠짐 기록: 블록 건너뜀·빈 입력·0 구간 0. 벽시계 − 받은 소리 −623.8 ms(음수, 다른 회차는 +14~+61 ms) → 원인 미확인
 
 ## 다음 할 일
 - 2단계 남은 일(사용자): 초인종 검증·시험용 회차 (시험 A의 초인종·노크·그 외)
