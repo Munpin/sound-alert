@@ -1,6 +1,6 @@
 meta.csv 6992줄
 
-== 1) 묶음 검사: 묶음 2638개, 여러 분할에 걸친 묶음 0개 ==
+== 1) 묶음 검사: 묶음 2642개, 여러 분할에 걸친 묶음 0개 ==
 
 == 2) 클래스 × 분할 × 출처 ==
           분할           own  rerecord       mix       old     esc50     aihub  audioset  cryceleb    fsd50k      합계
@@ -19,7 +19,7 @@ siren     test           0        30         0         0         8        57    
 horn      train          0         0         0         0        24       576         0         0         0     600
 horn      val            0        25         0         0         8       150         0         0         0     183
 horn      test           0        30         0         0         8        52         0         0         0      90
-other     train        137         0         0         0      1102      1161         0         0         0    2400
+other     train        382         0         0         0      1102       916         0         0         0    2400
 other     val           45         0         0         0       368       147         0         0         0     560
 other     test         128         0         0        32       368       300         0         0         0     828
 

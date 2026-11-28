@@ -4,7 +4,11 @@
 [train] 벨 원본 3개: d0_door_quiet_phone_01#1, d0_door_quiet_phone_02#1, d0_door_quiet_phone_03#1
   배경 phone_1128_s08 (entrance+quiet): 2초 조각 52개
   배경 phone_1128_s09 (desk+speech): 2초 조각 65개
-  만든 수 70: phone_1128_s08 35, phone_1128_s09 35
+  배경 phone_1128_s19 (entrance+quiet): 2초 조각 122개
+  배경 phone_1128_s20 (bath+music): 2초 조각 123개
+  배경 phone_1128_s21 (bed+speech): 2초 조각 122개
+  배경 phone_1128_s22 (desk+music): 2초 조각 121개
+  만든 수 70: phone_1128_s08 12, phone_1128_s09 12, phone_1128_s19 12, phone_1128_s20 12, phone_1128_s21 11, phone_1128_s22 11
 
 [val] 벨 원본 1개: d0_door_quiet_phone_04#1
   배경 phone_1128_s12 (bath+quiet): 2초 조각 32개

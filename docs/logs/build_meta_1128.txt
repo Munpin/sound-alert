@@ -12,8 +12,12 @@
   [own] knock_1128_s16_bed_phone.wav: knock 11개, other 45개, split test
   [own] knock_1128_s17_entrance_phone.wav: knock 10개, other 40개, split test
   [own] knock_1128_s18_entrance_phone.wav: knock 10개, other 43개, split test
+  [own] other_1128_s19_entrance_phone.wav: other 0개, other 61개, split train
+  [own] other_1128_s20_bath_phone.wav: other 0개, other 62개, split train
+  [own] other_1128_s21_bed_phone.wav: other 0개, other 61개, split train
+  [own] other_1128_s22_desk_phone.wav: other 0개, other 61개, split train
   [audioset] 뺀 것: {'저음질(대역폭 7 kHz 미만)': 6}
-  own         391줄
+  own         636줄
   esc50      1998줄
   aihub      3431줄
   audioset     27줄
@@ -22,7 +26,7 @@
   old          52줄
   mix         120줄
   rerecord    183줄
-학습 other 상한 2400: 공개 데이터 214개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 other 상한 2400: 공개 데이터 459개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
 학습 siren 상한 600: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
 학습 horn 상한 600: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
 학습 baby_cry 상한 600: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
