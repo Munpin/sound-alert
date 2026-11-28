@@ -1,0 +1,5 @@
+[저장] data\cache\windows.npz: 6992개 창, 끝이 모자라 0으로 채운 창 0개, 1.6초
+정규화 값 (학습 분할 4443개 창, 로그 멜 칸 57154752개): 평균 -13.5658 dB, 표준편차 18.2491 dB
+  이전 임시값: 평균 -50.0, 표준편차 20.0
+[저장] train/config.json log_mel.norm_mean / norm_std (norm_is_temporary false)
+걸린 시간 4.1초

@@ -133,11 +133,14 @@ class SoundClassifier(nn.Module):
         net.classifier[-1] = nn.Linear(in_f, len(cfg["classes"]))  # 마지막 층을 6개로
         self.backbone = net
 
-    def forward(self, waveform):
+    def logits(self, waveform):
+        """학습용: softmax 전 값 (3단계, 11/28 추가). forward와 같은 계산"""
         feat = self.frontend(waveform)                            # [B, 1, 64, T]
         feat = feat.expand(-1, 3, -1, -1)                         # 3채널 복사
-        logits = self.backbone(feat)
-        return torch.softmax(logits, dim=1)
+        return self.backbone(feat)
+
+    def forward(self, waveform):
+        return torch.softmax(self.logits(waveform), dim=1)
 
 
 def build_model(pretrained=True, seed=0):

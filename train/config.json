@@ -25,9 +25,9 @@
 
   "log_mel": {
     "amin": 1e-10,
-    "norm_mean": -50.0,
-    "norm_std": 20.0,
-    "norm_is_temporary": true
+    "norm_mean": -13.5658,
+    "norm_std": 18.2491,
+    "norm_is_temporary": false
   },
 
   "paths": {
