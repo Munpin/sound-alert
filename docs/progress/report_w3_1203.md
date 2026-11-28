@@ -1,6 +1,6 @@
 # 3주차 진도보고서 (11/26~12/3)
 
-> 작성 중. 작업이 끝날 때마다 고친다. 마지막 수정: 2026-11-28 (직접 녹음 18회차 계획) · 이전: 2026-11-27 (스피커 재녹음 6개 완료: 183개 창, 시험 A에 사이렌·경적·아기 울음)
+> 작성 중. 작업이 끝날 때마다 고친다. 마지막 수정: 2026-11-28 (노크 s08·s09·s12 녹음 확인) · 이전: 2026-11-27 (스피커 재녹음 6개 완료: 183개 창, 시험 A에 사이렌·경적·아기 울음)
 
 ## 한눈에 보기
 
@@ -163,13 +163,13 @@
 
 | 회차 | 클래스 | 분할 | 장소 | 배경 | 휴대폰 상태 | 간격 | 메모 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| s01 | doorbell | train | entrance | water | shelf | 10초 | 싱크대 물 |
-| s02 | doorbell | train | bath | water | shelf | 10초 | 문 닫고 세면대 물 |
+| s01 | doorbell | train | bath | music | shelf | 10초 | |
+| s02 | doorbell | train | desk | fan | desk | 10초 | |
 | s03 | doorbell | train | entrance | speech | shelf | 10초 | 유튜브 말소리 |
 | s04 | doorbell | train | bed | speech | blanket | 10초 | |
 | s05 | doorbell | train | desk | quiet | desk | 10초 | |
 | s06 | doorbell | train | desk | music | desk | 10초 | |
-| s07 | doorbell | train | desk | water | desk | 10초 | 싱크대 물 |
+| s07 | doorbell | train | entrance | quiet | shelf | 10초 | |
 | s08 | knock | train | entrance | quiet | shelf | 5초 | 세게 |
 | s09 | knock | train | desk | speech | desk | 5초 | 약하게 |
 | s10 | doorbell | val | bed | quiet | blanket | 10초 | |
@@ -181,6 +181,20 @@
 | s16 | knock | test | bed | music | blanket | 5초 | 보통 |
 | s17 | knock | test | bath | vent | shelf | 5초 | 약하게, 화장실 환풍기 |
 | s18 | knock | test | entrance | music | shelf | 5초 | 세게 |
+
+- 물소리 회차 3개는 뺐다. 조금만 틀어도 초인종보다 컸다. 원룸이라 더 멀리 둘 곳이 없다.
+- 초인종이 고장 나서 11/28은 노크 회차만 녹음했다. 초인종 회차는 고친 뒤 녹음한다.
+
+**녹음 진행 (11/28)**
+
+| 회차 | 분할 | 결과 | 노크 크기 (배경보다) | 출처 |
+| --- | --- | --- | --- | --- |
+| s08 | train | 10 / 10 | +50.1~+62.1 dB | `data/checks/knock_1128_s08_entrance_phone.txt` |
+| s09 | train | 10 / 10 (다시 녹음) | +20.6~+27.3 dB | `data/checks/knock_1128_s09_desk_phone.txt` |
+| s12 | val | 10 / 10 | +31.6~+36.4 dB | `data/checks/knock_1128_s12_bath_phone.txt` |
+
+- s09 첫 녹음은 뉴스 소리가 커서 노크가 묻혔다. 배경을 줄여 다시 녹음했다.
+- 세 회차 모두 소리 빠짐 기록 0이다.
 
 ### 2.10 확인 방법
 

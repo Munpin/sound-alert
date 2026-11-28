@@ -494,6 +494,13 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
   - `check_session.py`에 `--split` 추가(찾은 구간을 지정 시각에서 둘로 자름). `python train/check_session.py data/raw/self_record/knock_1128_s09_desk_phone.wav --expect 10 --split 52.7 --other-until 52.7 --other-from 119.5` → 10/10 통과. 노크는 배경보다 +20.6~+27.3 dB
   - 메모: 52.7초 노크의 2초 창에는 바로 앞 문 닫는 소리 끝이 섞일 수 있음
   - 소리 빠짐 기록: 0 (벽시계 − 받은 소리 14.1 ms)
+- **s12 (knock 검증, 화장실+조용함, 선반 위, 보통)**: 13:20 녹음(json time 04:20 UTC)
+  - 처음 실행(옵션 없음): 찾은 구간 14개. 0~2.9초 문 닫는 소리가 배경 구간(0~25초) 안에 있음 → `--bg-start 3`으로 배경을 문 닫은 뒤부터 잼
+  - `python train/check_session.py data/raw/self_record/knock_1128_s12_bath_phone.wav --expect 10 --bg-start 3 --other-until 47 --other-from 118 --drop 4` → 10/10 통과 (`data/checks/knock_1128_s12_bath_phone.txt`, .png)
+  - 131.35초, 최대 −1.2 dBFS, 잘림 0. 배경 중앙값 −50.4 dB. 노크 +31.6~+36.4 dB, 실제 간격 6.6~8.6초
+  - other: 문 닫기(0.02~2.92초), 나가기(33.18~46.83초), 51.69초 작은 소리(+15.9 dB, 노크보다 15 dB 이상 작고 노크 간격 사이에 있음 → --drop), 들어오기(118.34초~)
+  - 6번 구간(60.19~63.31초)은 3.1초로 길지만 가장 큰 10 ms 조각(62.44초)이 다른 노크와 비슷한 크기 → 노크로 둠. 메모: 2초 창은 노크 시각 기준으로 잘라야 함
+  - 소리 빠짐 기록: 0 (벽시계 − 받은 소리 31.3 ms)
 
 ## 다음 할 일
 - 2단계 남은 일(사용자): 초인종 검증·시험용 회차 (시험 A의 초인종·노크·그 외)
