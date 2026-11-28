@@ -144,10 +144,11 @@ async function init() {
 
     result.env = {
       crossOriginIsolated: self.crossOriginIsolated, wasmNumThreads: ort.env.wasm.numThreads ?? null,
-      modelBytes: buf.byteLength, modelFetchMs: t1 - t0, sessionCreateMs: t2 - t1, modelLoadMs: t2 - t0,
+      model: MODEL_NAME, fixtureModel: fixtures.model || null, modelBytes: buf.byteLength, modelFetchMs: t1 - t0, sessionCreateMs: t2 - t1, modelLoadMs: t2 - t0,
       inputNames: session.inputNames, outputNames: session.outputNames,
     };
     envRows.push(
+      ['모델', `${MODEL_NAME} (${MODEL_URL}, 비교 기준 ${fixtures.model || FIXTURE_URL})`],
       ['onnxruntime-web', '1.31.1 (web/vendor/)'],
       ['모델 파일', `${(buf.byteLength / 1e6).toFixed(2)} MB`],
       ['모델 불러오기', `${ms(t2 - t0)} ms (내려받기 ${ms(t1 - t0)} + 세션 만들기 ${ms(t2 - t1)})`],
