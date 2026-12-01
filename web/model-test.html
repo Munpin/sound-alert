@@ -85,8 +85,9 @@ import { ScreenWakeLock } from './recorder.js';
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const EP = 'wasm';   // WebGPU는 2026-11-26 비교 후 뺌 (결과 불일치, 속도 이점 없음)
-// 3단계(11/28): 기본은 학습한 v1. 1단계 임시 모델은 ?model=temp_model
-const MODEL_NAME = new URLSearchParams(location.search).get('model') || 'v1';
+// 3단계(11/28): 학습한 v1. 1단계 임시 모델은 ?model=temp_model
+// 4단계(12/1): 기본은 v2(배경 섞기 + 방 울림). v1은 ?model=v1
+const MODEL_NAME = new URLSearchParams(location.search).get('model') || 'v2';
 const MODEL_URL = `./models/${MODEL_NAME}.onnx`;
 const FIXTURE_URL = MODEL_NAME === 'temp_model' ? './test/fixtures.json' : `./test/fixtures_${MODEL_NAME}.json`;
 const N = 32000;
