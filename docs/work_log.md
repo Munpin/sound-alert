@@ -846,6 +846,17 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
 - v2 다시 재기: 검증 전체 0.8963 / 0.8850 / 0.9015, 휴대폰 경로 0.8438 / 0.8040 / 0.8633 = 학습 기록과 같음
 - 남은 일(원래 순서): v2 휴대폰에 올리기(step4 5절), 3주차 보고서 정리. 아기 울음 데이터 검수·다시 학습은 4주차(12/4~) 과제
 
+### v2 휴대폰에 올리기 (step4 5절)
+
+- `python train/export_onnx.py --ckpt results/v2/A4+A1_s2/best.pt --name v2` → `web/models/v2.onnx` (6,812,310 바이트), `web/test/fixtures_v2.json`, PC onnxruntime 최대 차이 1.20e-04 (chirp) (`docs/logs/export_v2_1201.txt`). v1은 1.25e-05
+- `web/model-test.html` 기본 모델 v1 → v2 (`?model=v1`로 v1)
+- 커밋 16a71fe, push 전 검사: 올라가는 84개 파일 중 데이터 파일 0개. GitHub Pages `models/v2.onnx` 200, 페이지에 기본 v2 확인
+- 사용자: 계속 Yes 누르기 답답함 → `.claude/settings.local.json`(git 제외)에 자주 쓰는 명령 허용 23개(python train/*, git add/commit/push 등, docs·train·web 고치기). 삭제 등은 계속 물음
+- 휴대폰 시험 페이지 1·2·3·5번(4번 크롬 변환 모양은 11/27에 재서 건너뜀) → `data/raw/model_test_wasm_12011350.json` → 요약 `docs/logs/phone_v2_1201.txt`
+  - 모델 v2 확인, 고정 입력 4개 통과(최대 1.33e-04, chirp), 1회 평균 6.02 ms (p95 6.40, 최대 15.5, 첫 실행 39 ms), 마이크 실시간 31번 평균 22.99 ms(건너뜀 0), 31번 모두 '그 외'(알림 소리 최대 확률 0.007)
+  - 불러오기 4,021.6 ms (받기 1,216 + 세션 2,805) — v1 197.7 ms보다 김. 원인 미확인(새 파일이라 캐시 없음 추정). 실행 속도는 v1(5.88 ms)과 같음
+- step4 5절 완료
+
 ## 다음 할 일
 - 3단계: 휴대폰 v1 재측정, (시간 되면) 알림 규칙 미리 보기. 4단계 1순위: 휴대폰 경로 차이(학습 분할 재녹음·배경 섞기), 아기 울음 출처. 예전 줄: 2단계 끝(11/28). 3단계: 기준 모델 v1 (`docs/step3_baseline_v1.md`). 초인종 점수는 진짜 벨 전체 30(시험 A)·크롬 10·녹음 앱 20·합성 참고 30을 따로
 - 5단계 전에 정할 것: 설계서 6절 시험 C의 "초인종은 직접" (초인종 고장)

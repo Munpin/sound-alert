@@ -740,6 +740,17 @@ v2 = A1(배경 섞기) + A4(방 울림). 검증으로 정한 뒤 처음 채점�
 - 6종 평균은 그대로라 정한 기준대로 v2를 바꾸지 않는다.
 - 추정(미확인): 자동으로 고른 AudioSet 창에 말소리·집 소음이 섞여 있다(라벨 잡음).
 
+휴대폰에서 v2 (S24 Ultra, 크롬, wasm, 12/1)
+
+| 확인 | v1 | v2 |
+| --- | --- | --- |
+| PyTorch와 최대 차이 (기준 0.001) | 1.38e-05 | 1.33e-04 |
+| 1회 예측 평균 | 5.88 ms | 6.02 ms |
+| 마이크 실시간 1회 평균 | 23.41 ms | 22.99 ms |
+
+- 휴대폰 결과가 PC와 같다. 속도도 v1과 같다.
+- 조용한 방 마이크 31번은 모두 '그 외'였다.
+
 지름길 확인 (v1 → v2)
 
 | 확인 | v1 | v2 |
@@ -1017,6 +1028,8 @@ v2 = A1(배경 섞기) + A4(방 울림). 검증으로 정한 뒤 처음 채점�
 | v1.onnx PyTorch와 최대 차이 (PC onnxruntime) | 1.25e-05 | `docs/logs/export_v1_1128.txt` |
 | v1 휴대폰 PyTorch와 최대 차이 (입력 4개) | 1.38e-05 | `docs/logs/phone_v1_1128.txt` |
 | v1 휴대폰 1회 예측 평균 (S24 Ultra, wasm) | 5.88 ms | `docs/logs/phone_v1_1128.txt` |
+| v2 휴대폰 PyTorch와 최대 차이 (입력 4개) | 1.33e-04 | `docs/logs/phone_v2_1201.txt` |
+| v2 휴대폰 1회 예측 평균 (S24 Ultra, wasm) | 6.02 ms | `docs/logs/phone_v2_1201.txt` |
 | 창 안 빠짐 표시 흉내 시험 | 잘못 표시 0개, '1'+near로 21개 중 20개 | `docs/logs/rerecord_inside_sim_1127.txt` |
 | 따라가기 흉내 시험 (50 ms 6번 빠짐) | 고치기 전 최대 117.9 ms → 후 최대 19.2 ms, 평균 1.75 ms | `docs/logs/rerecord_track_sim_1127.txt` |
 | meta.csv 전체 (재녹음 포함) | 6,586줄, 여러 분할에 걸친 묶음 0개 | `docs/logs/check_splits_1127e.txt` |

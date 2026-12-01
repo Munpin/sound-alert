@@ -1,0 +1,13 @@
+# 휴대폰 v2 측정 (원본 data/raw/model_test_wasm_12011350.json, 저장소에 안 올림)
+기기 SM-S928N, Android 16.0.0, Chrome 158.0.8127.42, 백엔드 wasm, onnxruntime-web 1.31.1
+모델 v2 (비교 기준 web/models/v2.onnx), 6,812,310 바이트, 불러오기 4021.6 ms, crossOriginIsolated False, 스레드 1
+고정 입력 비교 (기준 0.001 이하):
+  silence                최대 차이 1.37e-06 통과
+  sine_1khz              최대 차이 2.38e-07 통과
+  white_noise_seed1234   최대 차이 1.89e-08 통과
+  chirp_200_6000         최대 차이 1.33e-04 통과
+  최대 1.33e-04
+속도 (chirp, 100번): 평균 6.02 ms, 중앙값 5.80, p95 6.40, 최소 5.50, 최대 15.50, 첫 실행 39 ms
+마이크 실시간: 31번 실행, 건너뜀 0번, 평균 22.99 ms, p95 25.00, 최대 25.60
+  클래스별 최대 확률 (doorbell, knock, baby_cry, siren, horn, other): 0.000, 0.000, 0.001, 0.000, 0.007, 1.000
+  가장 높은 클래스 횟수: doorbell 0, knock 0, baby_cry 0, siren 0, horn 0, other 31
