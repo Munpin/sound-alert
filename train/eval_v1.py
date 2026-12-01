@@ -15,6 +15,8 @@
 사용법: python train/eval_v1.py --runs E1_s0,E1_s1,E1_s2 --name v1
         (E2·E3 보고용 표: python train/eval_v1.py --runs E2_s0,E2_s1,E2_s2 --name E2 --brief)
 출력: results/v1/eval_<name>.json, docs/logs/eval_<name>_1128.txt, 그림은 --fig일 때 docs/figures/
+4단계 (12/1): --dir v2 --date 1201 → results/v2/<run>/best.pt를 읽고 results/v2/eval_<name>.json, docs/logs/eval_<name>_1201.txt
+        python train/eval_v1.py --dir v2 --date 1201 --runs A4+A1_s0,A4+A1_s1,A4+A1_s2 --name v2
 """
 
 import argparse
@@ -75,7 +77,10 @@ def main():
     ap.add_argument("--runs", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--brief", action="store_true")
+    ap.add_argument("--dir", default="v1")
+    ap.add_argument("--date", default="1128")
     args = ap.parse_args()
+    RES = ROOT / "results" / args.dir
     runs = args.runs.split(",")
     cfg = load_config()
     C = cfg["classes"]
@@ -108,7 +113,7 @@ def main():
     cms = []
     for run in runs:
         model = SoundClassifier(cfg, pretrained=False).to(dev)
-        model.load_state_dict(torch.load(ROOT / "results" / "v1" / run / "best.pt", map_location=dev))
+        model.load_state_dict(torch.load(RES / run / "best.pt", map_location=dev))
         p = np.full(len(rows), -1)
         p[T] = predict(model, X[T], dev)
         pl = predict(model, lowq, dev)
@@ -148,7 +153,7 @@ def main():
 
     L = []
     o = L.append
-    o(f"# 3단계 채점: {args.name} (실행 {', '.join(runs)}), 시드 평균 ± 표준편차")
+    o(f"# {'3' if args.dir == 'v1' else '4'}단계 채점: {args.name} (실행 {', '.join(runs)}), 시드 평균 ± 표준편차")
     o(f"시험 A {len(A)}개: " + ", ".join(f"{c} {int(np.sum(y[A] == i))}" for i, c in enumerate(C)))
     o(f"\n시험 A 6종 macro-F1: {ms(res['A_macro'])}")
     o(f"  (재녹음 빠짐 1·near 뺀 시험 A, 참고: {ms(res['A_macro_nodrop'])}, {len(Anodrop)}개)")
@@ -181,10 +186,10 @@ def main():
         o(f"  {c:9s} " + " ".join(f"{v:8d}" for v in cm[i]))
     text = "\n".join(L)
     print(text)
-    (ROOT / "docs" / "logs" / f"eval_{args.name}_1128.txt").write_text(text + "\n", encoding="utf-8")
-    (ROOT / "results" / "v1" / f"eval_{args.name}.json").write_text(
+    (ROOT / "docs" / "logs" / f"eval_{args.name}_{args.date}.txt").write_text(text + "\n", encoding="utf-8")
+    (RES / f"eval_{args.name}.json").write_text(
         json.dumps({k: v for k, v in res.items()}, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
-    np.save(ROOT / "results" / "v1" / f"cm_{args.name}.npy", cm)
+    np.save(RES / f"cm_{args.name}.npy", cm)
 
 
 if __name__ == "__main__":

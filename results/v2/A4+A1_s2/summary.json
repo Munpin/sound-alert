@@ -1,0 +1,61 @@
+{
+ "aug": [
+  "A4",
+  "A1"
+ ],
+ "seed": 2,
+ "n_train": 4443,
+ "train_counts": {
+  "doorbell": 70,
+  "knock": 173,
+  "baby_cry": 600,
+  "siren": 600,
+  "horn": 600,
+  "other": 2400
+ },
+ "best_epoch": 27,
+ "best_val_f1": 0.9015,
+ "best_val_phone_f1": 0.8633,
+ "best_train_f1": 0.9971,
+ "total_sec": 180.1,
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "settings": {
+  "lr_last": 0.001,
+  "lr_rest": 0.0001,
+  "weight_decay": 0.01,
+  "batch": 32,
+  "epochs": 30,
+  "scheduler": null,
+  "loss_weight": "1/sqrt(n), mean 1",
+  "A1": {
+   "p": 0.5,
+   "snr_db": [
+    0.0,
+    20.0
+   ],
+   "bg_windows": 355,
+   "bg_groups": [
+    "phone_1126_s02",
+    "phone_1128_s08",
+    "phone_1128_s09",
+    "phone_1128_s19",
+    "phone_1128_s20",
+    "phone_1128_s21",
+    "phone_1128_s22"
+   ]
+  },
+  "A2": null,
+  "A3": null,
+  "A4": {
+   "p": 0.5,
+   "rt60_s": [
+    0.2,
+    0.6
+   ],
+   "drr_db": [
+    0.0,
+    10.0
+   ]
+  }
+ }
+}
