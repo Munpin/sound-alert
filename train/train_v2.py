@@ -130,10 +130,11 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--bs", type=int, default=32)
+    ap.add_argument("--tag", default="", help="결과 폴더 이름표 (예: as = 12/1 AudioSet 학습 데이터 추가 뒤)")
     args = ap.parse_args()
     augs = tuple(a.strip() for a in args.aug.split(","))
     assert all(a in AUGS for a in augs), f"증강은 {AUGS} 중에서"
-    name = f"{'+'.join(augs)}_s{args.seed}"
+    name = f"{'+'.join(augs)}{'_' + args.tag if args.tag else ''}_s{args.seed}"
     out = ROOT / "results" / "v2" / name
     out.mkdir(parents=True, exist_ok=True)
 

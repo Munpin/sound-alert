@@ -1,0 +1,2 @@
+성공 408개 → 저음질(대역폭 7.0 kHz 미만) 뺌 122개 → 창 285개 (학습 229, 검증 56)
+저장: data\raw_public\audioset\train_windows.csv

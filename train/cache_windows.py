@@ -9,7 +9,11 @@
    모든 칸의 평균·표준편차를 구해 config.json log_mel.norm_mean / norm_std에 넣는다. 검증·시험은 쓰지 않는다.
 
 사용법: python train/cache_windows.py
+        python train/cache_windows.py --keep-norm   (12/1: 창만 다시 만들고 정규화 값은 그대로)
 출력 로그: docs/logs/cache_norm_1128.txt (수동으로 tee)
+
+--keep-norm (12/1, 4단계 AudioSet 학습 데이터 추가 때): 모델은 정규화 값을 체크포인트가 아니라 config에서 읽는다.
+  값을 다시 계산해 덮어쓰면 이미 학습한 v1·v2를 채점할 때 조용히 다른 값이 들어간다. 그래서 값은 11/28 값 그대로 둔다.
 """
 
 import csv
@@ -56,6 +60,9 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     np.savez(OUT, X=X, y=y, rows=np.arange(len(rows)))
     print(f"[저장] {OUT.relative_to(ROOT)}: {len(rows)}개 창, 끝이 모자라 0으로 채운 창 {short}개, {time.time() - t0:.1f}초")
+    if "--keep-norm" in sys.argv:
+        print(f"정규화 값은 그대로 (--keep-norm): 평균 {cfg['log_mel']['norm_mean']}, 표준편차 {cfg['log_mel']['norm_std']}")
+        return
 
     # 정규화 값: 학습 분할만
     tr = np.array([r["split"] == "train" for r in rows])

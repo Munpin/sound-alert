@@ -800,6 +800,45 @@ python train/check_session.py data/raw/knock_1126_s02_desk_phone.wav --expect 10
   - 시드마다 크게 다름(v2 진짜 벨 10~19/30)
 - 정확도 목표 제안(시험 A 0.75)에는 조금 못 미침(0.732)
 
+### 초인종 검증 확인 시도 → 실패 (진짜 벨 창 1개뿐)
+
+- 사용자: "0.51은 너무 낮지 않나" → 경로별: 크롬 경로 진짜 벨 26/30 (v1 30/30), 녹음 앱 20/60 (v1 38/60). 크게 떨어진 쪽은 녹음 앱 벨
+- 사용자: 성능에 도움이 되면 진행, 판단은 Claude에게 맡김
+- `train/check_val_bell.py` (새): 검증 분할 진짜 벨 = d0_04 원본(검증 섞기 재료)을 시험 예전 벨과 같은 방식(to_phone_16k → rings margin 15 dB·최소 2초 → 가장 큰 2초)으로 창을 만들어 따로 채점. meta.csv·검증 분할은 바꾸지 않음
+- `python train/check_val_bell.py v1/E1 v2/A1 v2/A1+A2 v2/A1+A3 v2/A4+A1` → `docs/logs/val_bell_1201.txt`: **d0_04에는 벨이 1번뿐 → 창 1개**, 모든 모델 3/3 맞음. 검증으로 쓸 수 없음
+- 다른 진짜 벨 녹음은 모두 학습 섞기 재료(d0_01~03)나 시험(11/26 s01, d1, d2)·합성 시험(d0_05)에 씀 → 시험을 보지 않고 초인종 대책을 확인할 방법이 없음 → 한계로 기록, 초인종은 지금 고치지 않음
+
+### 아기 울음: AudioSet 학습용 목록 받기 (12/1 앞선 결정 바꿈)
+
+- 사용자: "아기 울음 0.38 너무 심하다" → 원인: 학습 아기 울음 96%가 CryCeleb, 시험 AudioSet 0.314·ESC-50 0.292 vs CryCeleb 0.970. 증강으로는 울음 종류를 못 늘림
+- 앞서 Claude가 정한 "아기 울음 출처는 새로 받지 않음"(12/1)이 틀렸다고 사용자에게 밝힘 → AudioSet 학습용 목록 받기로 바꿈(사용자 위임)
+- 목록: balanced_train_segments.csv 아기 울음 60개, unbalanced_train_segments.csv 2,270개 (`data/raw_public/audioset/`, 101.5 MB). 평가용 영상과 겹침·음악 라벨(/m/04rlf) 뺀 목록 2,023개(balanced 50 + unbalanced 1,973, 무작위 seed 0)
+- `train/audioset_train.py` (새): download(yt-dlp 10초 구간 → to_phone_16k, audioset.py와 같음, 쿠키·로그인 안 씀), windows(대역폭 7 kHz 미만 뺌, 가장 큰 2초, 영상 단위 학습 80 / 검증 20, seed 0)
+- 시험 받기: 25개 → 성공 16, 실패 중 4개 "Please sign in"(유튜브 자동 받기 막음). 다음 25개 93초(1개 약 3.7초), 누적 50개 중 성공 33 (66%)
+- `python train/audioset_train.py download --max 600` (백그라운드) → `docs/logs/audioset_train_download_1201.txt`
+- build_meta.py: `train_windows.csv`가 있으면 AudioSet 학습·검증 줄 추가(source audioset, group audioset:<영상 ID>). 학습 아기 울음 상한 600(설계서 4절)은 그대로 → CryCeleb와 AudioSet이 묶음을 돌아가며 나눠 가짐(ESC-50 24개는 모두)
+- **발견: cache_windows.py가 정규화 값을 학습 분할로 다시 계산해 config에 덮어씀. 모델은 이 값을 체크포인트가 아니라 config에서 읽음 → 데이터를 바꾸면 v1·v2 채점이 조용히 달라짐** → `--keep-norm` 추가(창만 다시 만들고 값은 11/28 그대로)
+- train_v2.py에 `--tag` (결과 폴더 이름표, 기존 v2 덮어쓰기 방지). val_detail_v2.py가 지금 meta.csv 검증으로 macro-F1을 다시 잼 → 바꾸기 전 meta로 v2 확인: 0.8963 / 0.8850 / 0.9015, 휴대폰 경로 0.8438 / 0.8040 / 0.8633 = 학습 기록과 같음
+- 백업: `data/backup_1201/meta.csv`, `windows.npz` (바꾼 뒤 기존 줄 비교용)
+
+### AudioSet 아기 울음 추가 학습 → 기준 못 채움, v2 그대로
+
+- 받기 끝: 시도 600 / 목록 2,023, 성공 408, 2,222초 (`docs/logs/audioset_train_download_1201.txt`). 실패 중 "Please sign in" 늘어남(475개 시점 49개)
+- `python train/audioset_train.py windows` → 저음질(7 kHz 미만) 122개 뺌 → 창 285개 (학습 229, 검증 56) (`docs/logs/audioset_train_windows_1201.txt`)
+- `python train/build_meta.py` → meta.csv 6,992 → 7,048줄 (`docs/logs/build_meta_1201.txt`): 빠진 줄 학습 CryCeleb 239, 새 줄 학습 AudioSet 229·검증 AudioSet 56·학습 CryCeleb 10(상한 다시 고르기). 아기 울음 아닌 줄은 순서·내용까지 같음. 학습 아기 울음 ESC-50 24 + AudioSet 229 + CryCeleb 347 = 600, 검증 아기 울음 239
+- `python train/check_splits.py --date 1201` → 묶음 2,838개, 여러 분할 0개, 통과 (`docs/logs/check_splits_1201.txt`)
+- `python train/cache_windows.py --keep-norm` → 7,048개 창, 0으로 채운 창 0개, 35.2초, config 차이 없음 (`docs/logs/cache_1201.txt`)
+- 기준 다시 재기: v2를 새 검증으로 → 검증 전체 0.8845 ± 0.0098, 휴대폰 경로 0.8370 (그대로), 검증 AudioSet 아기 울음 0.613 (`docs/logs/val_detail_v2_newval_1201.txt`)
+- `for s in 0 1 2: python train/train_v2.py --aug A4,A1 --tag as --seed $s` → `docs/logs/train_A4_as_1201.txt`. 가장 좋은 에폭 25 / 16 / 30, 걸린 시간 131 / 157 / 149초
+- `python train/val_detail_v2.py v2/A4+A1 v2/A4+A1_as` → `docs/logs/val_detail_as_1201.txt`
+  - macro-F1 v2 → 새 모델: 검증 전체 0.8845 → 0.8803 ± 0.0084, 휴대폰 경로 0.8370 → 0.8305 ± 0.0132 → **기준(휴대폰 경로 상승) 못 채움**
+  - 아기 울음 재현율: 검증 전체 0.861 → 0.940, 휴대폰 경로 0.627 → 0.747, 검증 AudioSet 0.613 → 0.875, ESC-50 0.750 → 0.917, 재녹음 CryCeleb 0.647 → 0.706, 재녹음 ESC-50 0.583 → 0.833
+  - 휴대폰 경로 사이렌 0.827 → 0.680, 노크 1.000 → 0.967, 경적 0.467 그대로. 검증 전체 그 외 0.934 → 0.912
+- 부작용 확인 → `docs/logs/val_side_as_1201.txt`: 아기 울음이 아닌데 아기 울음으로 판단(시드 합) 17 → 77 (그 외 15 → 56, 경적 0 → 17, 사이렌 2 → 4). 휴대폰 경로 사이렌 맞힌 수 22/24/16 → 17/20/14, 틀린 곳은 주로 '그 외'
+- 판단: 아기 울음을 더 잘 듣는 대신 아기 울음 오경보가 4.5배, 사이렌 놓침이 늘어 6종 평균은 그대로(조금 낮음). 정해 둔 기준대로 **v2를 바꾸지 않음.** 결과를 보고 기준을 바꾸지 않는다
+- 추정(미확인): AudioSet 창은 사람이 확인하지 않은 자동 '가장 큰 2초'라, 말소리·집 소음이 섞인 창을 아기 울음으로 배웠을 수 있음(라벨 잡음) → 오경보 증가
+- 데이터: meta.csv·캐시는 AudioSet 포함 상태로 둠(v2 점수는 검증 전체만 0.8943 → 0.8845로 다시 잼, 휴대폰 경로·시험은 그대로). v2 시험 채점은 그 전 meta로 했고 시험 줄은 바뀌지 않음
+
 ## 다음 할 일
 - 3단계: 휴대폰 v1 재측정, (시간 되면) 알림 규칙 미리 보기. 4단계 1순위: 휴대폰 경로 차이(학습 분할 재녹음·배경 섞기), 아기 울음 출처. 예전 줄: 2단계 끝(11/28). 3단계: 기준 모델 v1 (`docs/step3_baseline_v1.md`). 초인종 점수는 진짜 벨 전체 30(시험 A)·크롬 10·녹음 앱 20·합성 참고 30을 따로
 - 5단계 전에 정할 것: 설계서 6절 시험 C의 "초인종은 직접" (초인종 고장)

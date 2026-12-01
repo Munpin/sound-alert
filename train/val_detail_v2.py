@@ -16,7 +16,7 @@ import torch
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).parent))
 from model import SoundClassifier, load_config  # noqa: E402
-from train_v1 import PHONE_SRC, predict, src  # noqa: E402
+from train_v1 import PHONE_SRC, macro_f1, predict, src  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -47,6 +47,10 @@ def main():
             m = SoundClassifier(cfg, pretrained=False).to("cuda")
             m.load_state_dict(torch.load(ROOT / "results" / f"{run}_s{s}" / "best.pt", map_location="cuda"))
             preds.append(predict(m, Xva, "cuda"))
+        fv = [macro_f1(yva, p, len(cls))[0] for p in preds]
+        fp = [macro_f1(yva[ph], p[ph], len(cls))[0] for p in preds]
+        print(f"\n[{run}] 지금 meta.csv 검증으로 다시 잰 macro-F1 (시드 0·1·2): 검증 전체 {np.mean(fv):.4f} ± {np.std(fv, ddof=1):.4f} "
+              f"({', '.join(f'{v:.4f}' for v in fv)}), 휴대폰 경로 {np.mean(fp):.4f} ± {np.std(fp, ddof=1):.4f} ({', '.join(f'{v:.4f}' for v in fp)})")
         P = np.concatenate(preds)
         Y = np.tile(yva, 3)
         PH = np.tile(ph, 3)

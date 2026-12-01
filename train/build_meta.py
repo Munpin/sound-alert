@@ -5,7 +5,8 @@
   rerecord  data/raw/rerecord/rerecord_index.csv (align_rerecord.py가 만든다)
   esc50     data/raw_public/esc50/windows.csv
   aihub     data/raw_public/aihub/windows.csv
-  audioset  data/raw_public/audioset/cry_windows.csv (+ config meta.audioset_*)
+  audioset  data/raw_public/audioset/cry_windows.csv (+ config meta.audioset_*) — 평가용 목록, 시험
+            data/raw_public/audioset/train_windows.csv (있으면, 12/1) — 학습용 목록, 학습·검증 (audioset_train.py)
   cryceleb  data/raw_public/cryceleb/windows.csv (있으면)
   fsd50k    data/raw_public/fsd50k/windows.csv (있으면)
   old       data/old_doorbell/windows.csv (예전 휴대폰 녹음 앱 초인종, old_doorbell.py, 11/28)
@@ -167,6 +168,13 @@ def audioset_rows():
                        license="YouTube (AudioSet 라벨 CC BY 4.0)", note=f"10초 중 창, {how}", win_start=float(st)))
     if skipped:
         print(f"  [audioset] 뺀 것: {dict(skipped)}")
+    # 4단계 (12/1): AudioSet 학습용 목록의 아기 울음 → 학습·검증 (audioset_train.py, 영상 단위 분할, 저음질은 거기서 뺌)
+    for r in rows_csv(DATA / "raw_public" / "audioset" / "train_windows.csv"):
+        out.append(row(file=f"raw_public/audioset/train_wav16k/{r['file']}", **{"class": "baby_cry"}, subclass="Baby cry, infant cry",
+                       source="audioset", orig_source="audioset", group_id=f"audioset:{r['ytid']}", split=r["split"],
+                       device="public", license="YouTube (AudioSet 라벨 CC BY 4.0)",
+                       note=f"AudioSet {r['list']} train 목록, 10초 중 창, 자동 후보(가장 큰 2초), 대역폭 {r['bandwidth_khz']} kHz",
+                       win_start=float(r["win_start_sec"])))
     return out
 
 

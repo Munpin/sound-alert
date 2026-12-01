@@ -1,0 +1,21 @@
+  [audioset] 뺀 것: {'저음질(대역폭 7 kHz 미만)': 6}
+  own         636줄
+  esc50      1998줄
+  aihub      3431줄
+  audioset    312줄
+  cryceleb    900줄
+  fsd50k      176줄
+  old          52줄
+  mix         120줄
+  rerecord    183줄
+학습 other 상한 2400: 공개 데이터 459개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 siren 상한 600: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 horn 상한 600: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 baby_cry 상한 600: 공개 데이터 253개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+저장: data/meta.csv (7048줄)
+# 비교 (12/1): 이전 6992줄 → 지금 7048줄 (이전 = data/backup_1201/meta.csv)
+빠진 줄: {('train', 'baby_cry', 'cryceleb'): 239}
+새 줄: {('train', 'baby_cry', 'audioset'): 229, ('val', 'baby_cry', 'audioset'): 56, ('train', 'baby_cry', 'cryceleb'): 10}
+아기 울음 아닌 줄이 순서·내용까지 같은가: True
+학습 아기 울음: {'esc50': 24, 'audioset': 229, 'cryceleb': 347} 합 600
+검증 아기 울음: {'esc50': 8, 'audioset': 56, 'cryceleb': 150, 'rerecord': 25} 합 239
