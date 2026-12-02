@@ -70,7 +70,7 @@
   <div class="grid4">
     <div class="card"><div class="num">01</div><h3>휴대폰 안에서 판단</h3><p>마이크 입력부터 모델 실행까지 휴대폰 크롬에서</p><div class="big">판단 1회 6 ms</div></div>
     <div class="card"><div class="num">02</div><h3>휴대폰 경로 데이터</h3><p>학습·시험 소리를 휴대폰 마이크로 직접 수집</p><div class="big">시험 329개</div></div>
-    <div class="card"><div class="num">03</div><h3>실험</h3><p>동결 vs 전체 학습 · 데이터 양 · 증강 4가지</p><div class="big">2개 채택</div></div>
+    <div class="card"><div class="num">03</div><h3>실험</h3><p>동결 vs 전체 학습 · 데이터 양 · 증강 4가지</p><div class="big">증강 2개 채택</div></div>
     <div class="card"><div class="num">04</div><h3>개선 모델 v2</h3><p>휴대폰으로 녹음한 시험 데이터 기준</p><div class="big">macro-F1 0.73</div></div>
   </div>
   <div class="no">1</div>
@@ -92,7 +92,11 @@
     <div class="k"><div class="v">6 ms</div><div class="l">판단 1회 (갤럭시 S24 Ultra)</div></div>
     <div class="k"><div class="v">6.8 MB</div><div class="l">모델 파일 (v2.onnx)</div></div>
   </div>
-  <div class="note" style="margin-top:26px">ONNX: 학습한 모델을 다른 프로그램에서 실행하는 표준 파일 형식 · 학습 PyTorch 2.15 (RTX 3060 Laptop, CUDA 13.2) · 실행 Chrome 158 + onnxruntime-web</div>
+  <table style="margin-top:30px; font-size:18px">
+    <tr><td style="width:200px">ONNX</td><td>PyTorch 모델을 휴대폰 브라우저에서 돌리려고 바꾼 표준 모델 파일</td></tr>
+    <tr><td>학습 환경</td><td>Windows 11 · RTX 3060 Laptop 6 GB · PyTorch 2.15 (CUDA 13.2)</td></tr>
+    <tr><td>실행 환경</td><td>갤럭시 S24 Ultra · Chrome 158 · onnxruntime-web (WebAssembly)</td></tr>
+  </table>
   <div class="no">2</div>
 </section>
 
@@ -103,13 +107,16 @@
   <div class="row">
     <div class="c" style="flex:2"><div class="img"><img src="../figures/model_structure_1128.png" alt="모델 구조"></div></div>
     <div class="c mid" style="flex:1">
-      <table style="font-size:18px; white-space:nowrap">
+      <table style="font-size:17px; white-space:nowrap">
         <tr><td>사전학습</td><td>ImageNet 1,000종</td></tr>
         <tr><td>학습하는 값</td><td>152만 개</td></tr>
         <tr><td>입력</td><td>로그 멜 64 × 201</td></tr>
         <tr><td>출력층</td><td>1000 → 6</td></tr>
       </table>
-      <div class="note">작고 빨라 휴대폰용 · 전처리도 모델 안에 넣어 PC와 같은 계산</div>
+      <div class="card" style="padding:16px 18px">
+        <h3 style="font-size:18px">MobileNetV3 특징</h3>
+        <p style="font-size:16px">깊이별 분리 합성곱 → 계산량 ↓<br>SE 블록 → 채널별 중요도<br>h-swish → 휴대폰에서 빠른 활성화</p>
+      </div>
     </div>
   </div>
   <div class="no">3</div>
@@ -179,6 +186,7 @@ async function run(x) {       <span class="m">// 최근 2초</span>
         <tr><td>그 외</td><td class="r">2,400</td><td class="r">560</td><td class="r">828</td></tr>
         <tr class="tot"><td>합계</td><td class="r">4,443</td><td class="r">1,174</td><td class="r">1,345</td></tr>
       </table>
+      <div class="note">시험 1,345 = 휴대폰 경로 329 + 공개 데이터 원본 1,016</div>
     </div>
     <div class="c mid" style="flex:0.8">
       <div class="card"><h3>주 시험: 휴대폰 경로 329개</h3><p>클래스마다 30개 이상</p></div>
@@ -204,7 +212,7 @@ async function run(x) {       <span class="m">// 최근 2초</span>
         <tr><th>학습 데이터</th><th class="r">25%</th><th class="r">50%</th><th class="r">100%</th></tr>
         <tr><td>검증</td><td class="r">0.807</td><td class="r">0.819</td><td class="r">0.840</td></tr>
       </table>
-      <div class="note">→ 전체 학습을 기준 모델 v1로 · 데이터가 늘수록 오름</div>
+      <div class="card" style="padding:14px 20px"><p style="font-size:18px">전체 학습을 기준 모델 v1로<br>학습 0.98 vs 검증 0.84 → 과적합 신호 → 증강 (다음 장)</p></div>
     </div>
     <div class="c" style="flex:1.05"><div class="img"><img src="../figures/v1_learning_curve_1128.png" alt="학습 곡선"></div></div>
   </div>
@@ -216,12 +224,12 @@ async function run(x) {       <span class="m">// 최근 2초</span>
   <div class="eyebrow">03 실험</div>
   <h1>휴대폰 시험에서 떨어짐 → 증강</h1>
   <div class="row">
-    <div class="c" style="flex:0.85">
+    <div class="c" style="flex:0.72">
       <div class="kpi">
         <div class="k"><div class="v">0.84</div><div class="l">v1 검증</div></div>
         <div class="k" style="background:#fdeeea"><div class="v" style="color:#b8452e">0.58</div><div class="l">v1 휴대폰 시험</div></div>
       </div>
-      <div class="card"><p>놓친 소리 대부분 → '그 외'<br>휴대폰 소리를 '그 외'로 배운 것으로 판단</p></div>
+      <div class="card"><p>놓친 소리 대부분 → '그 외'<br>원인: 휴대폰 소리 = '그 외'로 학습</p></div>
       <table style="font-size:19px">
         <tr><th>증강 (학습 때 소리를 바꿈)</th><th>결과</th></tr>
         <tr><td>A1 배경 섞기 (집 소음)</td><td class="keep">채택</td></tr>
@@ -230,7 +238,7 @@ async function run(x) {       <span class="m">// 최근 2초</span>
         <tr><td>A4 방 울림</td><td class="keep">채택</td></tr>
       </table>
     </div>
-    <div class="c" style="flex:1.15"><div class="img"><img src="../figures/aug_compare_1201.png" alt="증강 비교"></div></div>
+    <div class="c" style="flex:1.28"><div class="img"><img src="../figures/aug_compare_1201.png" alt="증강 비교"></div></div>
   </div>
   <div class="no">8</div>
 </section>
@@ -240,9 +248,9 @@ async function run(x) {       <span class="m">// 최근 2초</span>
   <div class="eyebrow">04 개선 모델 v2</div>
   <h1>휴대폰 시험 결과</h1>
   <div class="row">
-    <div class="c" style="flex:1">
+    <div class="c" style="flex:0.85">
       <div class="hero">0.58<span>→</span>0.73</div>
-      <div class="note" style="margin-top:-10px">휴대폰 시험 macro-F1 (329개, 시드 3개 평균)</div>
+      <div class="note" style="margin-top:-10px">휴대폰 시험 macro-F1 (329개, 같은 설정으로 3번 학습한 평균)</div>
       <table style="font-size:19px">
         <tr><th>클래스</th><th class="r">재현율</th><th class="r">정밀도</th><th class="r">F1</th></tr>
         <tr><td>초인종</td><td class="r">0.51</td><td class="r">1.00</td><td class="r">0.67</td></tr>
@@ -254,7 +262,7 @@ async function run(x) {       <span class="m">// 최근 2초</span>
       </table>
       <div class="note">재현율: 놓치지 않은 비율 · 정밀도: 알린 것 중 맞은 비율</div>
     </div>
-    <div class="c" style="flex:0.9"><div class="img"><img src="../figures/v2_confusion_1201.png" alt="v2 혼동 행렬"></div></div>
+    <div class="c" style="flex:1.15"><div class="img"><img src="../figures/v2_confusion_1201.png" alt="v2 혼동 행렬"></div></div>
   </div>
   <div class="no">9</div>
 </section>
@@ -271,7 +279,7 @@ async function run(x) {       <span class="m">// 최근 2초</span>
     <div class="c">
       <div class="card" style="background:#eaf2fa">
         <h3>다음 주 (12/4~12/10)</h3>
-        <p>· 알림 앱: 알림 규칙, 화면 알림, 진동<br>· 아기 울음 데이터 보강 후 재학습<br>· 정확도 목표 확정<br>· 실제 동작 시험 준비 (거리 · 위치 · 소음)</p>
+        <p>· 알림 앱: 알림 규칙, 화면 알림, 진동<br>· 아기 울음 데이터 보강 후 재학습<br>· 정확도 목표 확정<br>· 실제 동작 시험 준비 (거리 · 위치 · 소음, 반응 시간)</p>
       </div>
     </div>
   </div>

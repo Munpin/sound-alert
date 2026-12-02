@@ -48,7 +48,7 @@ def aug_bars():
     ax.set_xticks(x, [n for n, _, _ in runs], fontsize=10)
     ax.set_ylim(0.5, 0.95)
     ax.set_ylabel("휴대폰 경로 검증 macro-F1")
-    ax.set_title("증강별 휴대폰 경로 검증 점수 (시드 3개 평균 ± 표준편차, 파랑 = 남김)", fontsize=11)
+    ax.set_title("증강별 휴대폰 경로 검증 점수 (3번 학습 평균 ± 표준편차, 파랑 = 채택)", fontsize=11)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     out = FIG / "aug_compare_1201.png"
@@ -70,7 +70,7 @@ def confusion():
     ax.set_yticks(range(6), KO)
     ax.set_xlabel("모델 판단")
     ax.set_ylabel("정답")
-    ax.set_title("v2 혼동 행렬 (시험 A 329개 × 시드 3개, 줄마다 %)", fontsize=11)
+    ax.set_title("v2 혼동 행렬 (휴대폰 시험 329개 × 3번 학습, 줄마다 %)", fontsize=11)
     fig.tight_layout()
     out = FIG / "v2_confusion_1201.png"
     fig.savefig(out, dpi=150)
