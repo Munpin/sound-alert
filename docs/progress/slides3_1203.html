@@ -7,370 +7,275 @@
 <style>
   @page { size: 1280px 720px; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #1d2733; }
-  .slide { width: 1280px; height: 720px; padding: 44px 60px 36px; position: relative; overflow: hidden;
-           page-break-after: always; break-after: page; display: flex; flex-direction: column; }
-  .slide:last-child { page-break-after: auto; break-after: auto; }
-  h1 { font-size: 34px; margin: 0 0 6px; color: #17324d; }
-  h1 .tag { font-size: 16px; font-weight: normal; color: #b35a00; background: #fff1e0; border-radius: 6px;
-            padding: 3px 9px; margin-left: 12px; vertical-align: middle; }
-  .bar { height: 4px; width: 80px; background: #2f6fb3; margin: 6px 0 22px; border-radius: 2px; }
-  .page { position: absolute; right: 40px; bottom: 22px; font-size: 14px; color: #8a96a3; }
-  .cols { display: flex; gap: 32px; flex: 1; min-height: 0; }
-  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  table { border-collapse: collapse; width: 100%; font-size: 18px; }
-  th, td { border-bottom: 1px solid #d7dde4; padding: 7px 10px; text-align: left; }
-  th { background: #eef3f8; color: #17324d; font-weight: bold; }
-  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  tr.sum td { font-weight: bold; border-top: 2px solid #17324d; }
-  tr.hl td { background: #fff7e6; }
-  .small { font-size: 15px; color: #56626e; }
-  .box { border: 1.5px solid #c9d4df; border-radius: 10px; padding: 14px 18px; background: #f7f9fb; }
-  .box h3 { margin: 0 0 8px; font-size: 19px; color: #17324d; }
-  ul { margin: 0; padding-left: 22px; font-size: 19px; line-height: 1.55; }
-  li { margin: 2px 0; }
+  body { margin: 0; font-family: "Malgun Gothic", sans-serif; color: #1c2733; background: #fff; }
+  .s { width: 1280px; height: 720px; padding: 52px 72px 40px; position: relative; overflow: hidden;
+       page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .s:last-child { page-break-after: auto; break-after: auto; }
+  .eyebrow { font-size: 17px; font-weight: bold; color: #c0661a; margin-bottom: 6px; }
+  h1 { font-size: 36px; margin: 0 0 30px; color: #16283a; }
+  .no { position: absolute; right: 48px; bottom: 26px; font-size: 15px; color: #98a3ae; }
+  .row { display: flex; gap: 36px; flex: 1; min-height: 0; }
+  .c { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .mid { justify-content: center; }
+  table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid #dde3e9; text-align: left; }
+  th { background: #f1f4f7; color: #16283a; }
+  .r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.tot td { font-weight: bold; border-top: 2px solid #16283a; }
+  .note { font-size: 16px; color: #66727e; }
   img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .imgwrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  pre { margin: 0; background: #1f2933; color: #e6edf3; border-radius: 10px; padding: 16px 20px; font-size: 17px;
-        line-height: 1.5; font-family: Consolas, "D2Coding", monospace; white-space: pre; overflow: hidden; }
-  pre .c { color: #8bc48a; }
-  pre .k { color: #ffcf70; }
-  .flow { display: flex; align-items: center; gap: 10px; }
-  .flow .st { flex: 1; border: 2px solid #2f6fb3; border-radius: 10px; padding: 12px 8px; text-align: center;
-              font-size: 17px; background: #eef4fb; line-height: 1.35; }
-  .flow .st.next { border-style: dashed; border-color: #9aa7b4; background: #fafbfc; color: #6b7783; }
-  .flow .ar { font-size: 24px; color: #2f6fb3; }
-  .big { font-size: 44px; font-weight: bold; color: #17324d; }
-  .big .arrow { color: #2f6fb3; margin: 0 14px; }
-  .kpi { display: flex; gap: 18px; }
-  .kpi .k { flex: 1; border-radius: 10px; background: #eef4fb; padding: 12px 16px; }
-  .kpi .k .v { font-size: 30px; font-weight: bold; color: #17324d; }
-  .kpi .k .l { font-size: 15px; color: #56626e; }
-  .keep { color: #1f63a8; font-weight: bold; }
-  .drop { color: #8a96a3; }
-  .cover { justify-content: center; padding-left: 90px; }
-  .cover h1 { font-size: 46px; }
-  .cover .sub { font-size: 24px; color: #3d4b59; margin-top: 10px; }
-  .cover .who { font-size: 20px; color: #56626e; margin-top: 40px; line-height: 1.6; }
+  .img { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .card { border-radius: 14px; background: #f4f7fa; padding: 22px 26px; }
+  .card h3 { margin: 0 0 10px; font-size: 22px; color: #16283a; }
+  .card p { margin: 0; font-size: 19px; color: #3e4b58; line-height: 1.55; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; }
+  .grid4 .card { display: flex; flex-direction: column; justify-content: center; }
+  .grid4 .num { font-size: 15px; font-weight: bold; color: #c0661a; margin-bottom: 4px; }
+  .grid4 .big { font-size: 34px; font-weight: bold; color: #1f5f9e; margin-top: 8px; }
+  .flow { display: flex; align-items: stretch; gap: 12px; }
+  .flow .b { flex: 1; border: 2px solid #2d6cad; border-radius: 12px; padding: 16px 8px; text-align: center;
+             font-size: 19px; line-height: 1.4; background: #f2f7fc; display: flex; align-items: center; justify-content: center; }
+  .flow .b.dim { border-style: dashed; border-color: #a4afba; background: #fff; color: #7a8692; }
+  .flow .a { align-self: center; font-size: 26px; color: #2d6cad; }
+  .kpi { display: flex; gap: 22px; }
+  .kpi .k { flex: 1; border-radius: 14px; background: #f4f7fa; padding: 20px 24px; }
+  .kpi .v { font-size: 40px; font-weight: bold; color: #1f5f9e; }
+  .kpi .l { font-size: 17px; color: #55626f; margin-top: 4px; }
+  pre { margin: 0; background: #1e2832; color: #e8eef4; border-radius: 12px; padding: 18px 22px;
+        font-size: 18px; line-height: 1.55; font-family: Consolas, monospace; white-space: pre; }
+  pre .m { color: #8fc78d; }
+  .cap { font-size: 16px; color: #66727e; margin-bottom: -8px; }
+  .hero { font-size: 64px; font-weight: bold; color: #16283a; }
+  .hero span { color: #2d6cad; margin: 0 18px; }
+  .keep { color: #1f5f9e; font-weight: bold; }
+  .drop { color: #98a3ae; }
+  .cover { justify-content: center; padding-left: 100px; background: #16283a; color: #fff; }
+  .cover .eyebrow { color: #f0a35e; }
+  .cover h1 { color: #fff; font-size: 52px; margin-bottom: 16px; line-height: 1.25; }
+  .cover .who { font-size: 21px; color: #c4d0dc; }
 </style>
 </head>
 <body>
 
-<!-- 표지 -->
-<section class="slide cover">
-  <h1>생활·위험 소리 실시간 분류</h1>
-  <div class="bar"></div>
-  <div class="sub">3차 발표 · 휴대폰에서 듣고 판단하는 구조로 재설계, 개선 모델 v2</div>
-  <div class="who">머신러닝활용 기말 프로젝트<br>문진우 (2289014) · 2026-12-03</div>
+<section class="s cover">
+  <div class="eyebrow">3차 진행 발표</div>
+  <h1>청각 보조를 위한<br>생활·위험 소리 실시간 분류</h1>
+  <div class="who">문진우 (2289014) · 2026-12-03</div>
 </section>
 
 <!-- 1 -->
-<section class="slide">
-  <h1>재설계: 휴대폰에서 듣고 판단</h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col" style="flex:0.9">
-      <div class="box">
-        <h3>2주차 베이스라인 (노트북 마이크)의 문제</h3>
-        <ul>
-          <li>목표는 휴대폰, 확인은 노트북</li>
-          <li>지름길 학습: 저음질 '그 외' → 아기 울음 82%</li>
-          <li>지름길 학습: 환풍기 소리 → 초인종 16/40</li>
-          <li>시험 데이터 부족: 노크·아기 울음 8개 (1개 = 12.5%p)</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>바꾼 원칙</h3>
-        <ul>
-          <li>입력부터 판단까지 휴대폰 크롬 안에서</li>
-          <li>학습용 녹음도 같은 경로(휴대폰 크롬)로</li>
-          <li>시험 데이터 클래스마다 30개 이상</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col" style="flex:1.1; justify-content:center">
-      <div class="flow">
-        <div class="st">휴대폰<br>마이크</div><div class="ar">→</div>
-        <div class="st">크롬<br>16 kHz · 최근 2초</div><div class="ar">→</div>
-        <div class="st">모델 (ONNX)<br>휴대폰 안 실행</div>
-      </div>
-      <div class="flow" style="margin-top:14px">
-        <div class="st">6종 확률<br>0.5초마다</div><div class="ar">→</div>
-        <div class="st next">알림 · 진동<br>(알림 앱, 다음 주)</div>
-      </div>
-      <table style="margin-top:22px; font-size:17px">
-        <tr><th>분류 6종</th></tr>
-        <tr><td>초인종 · 노크 · 아기 울음 · 사이렌 · 경적 · 그 외</td></tr>
-      </table>
-    </div>
+<section class="s">
+  <div class="eyebrow">개요</div>
+  <h1>이번에 한 일</h1>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>휴대폰 안에서 판단</h3><p>마이크 입력부터 모델 실행까지 휴대폰 크롬에서</p><div class="big">판단 1회 6 ms</div></div>
+    <div class="card"><div class="num">02</div><h3>휴대폰 경로 데이터</h3><p>학습·시험 소리를 휴대폰 마이크로 직접 수집</p><div class="big">시험 329개</div></div>
+    <div class="card"><div class="num">03</div><h3>실험</h3><p>동결 vs 전체 학습 · 데이터 양 · 증강 4가지</p><div class="big">2개 채택</div></div>
+    <div class="card"><div class="num">04</div><h3>개선 모델 v2</h3><p>휴대폰으로 녹음한 시험 데이터 기준</p><div class="big">macro-F1 0.73</div></div>
   </div>
-  <div class="page">1</div>
+  <div class="no">1</div>
 </section>
 
 <!-- 2 -->
-<section class="slide">
-  <h1>데이터 <span class="tag">지난 피드백: 데이터 개수</span></h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col" style="flex:1.25">
-      <table>
-        <tr><th>클래스</th><th class="n">학습</th><th class="n">검증</th><th class="n">시험</th><th>출처</th></tr>
-        <tr><td>초인종</td><td class="n">70</td><td class="n">20</td><td class="n">30</td><td class="small">진짜 벨 녹음 + 집 배경 섞기 / 시험은 진짜 벨</td></tr>
-        <tr><td>노크</td><td class="n">173</td><td class="n">45</td><td class="n">69</td><td class="small">직접 녹음, ESC-50, FSD50K</td></tr>
-        <tr><td>아기 울음</td><td class="n">600</td><td class="n">183</td><td class="n">233</td><td class="small">CryCeleb, ESC-50, AudioSet</td></tr>
-        <tr><td>사이렌</td><td class="n">600</td><td class="n">183</td><td class="n">95</td><td class="small">AI Hub, ESC-50</td></tr>
-        <tr><td>경적</td><td class="n">600</td><td class="n">183</td><td class="n">90</td><td class="small">AI Hub, ESC-50</td></tr>
-        <tr><td>그 외</td><td class="n">2,400</td><td class="n">560</td><td class="n">828</td><td class="small">직접 녹음 배경, ESC-50, AI Hub</td></tr>
-        <tr class="sum"><td>합계</td><td class="n">4,443</td><td class="n">1,174</td><td class="n">1,345</td><td class="small">2초 조각</td></tr>
-      </table>
-    </div>
-    <div class="col" style="flex:0.75">
-      <div class="box">
-        <h3>시험 A: 휴대폰 경로 329개 (주 점수)</h3>
-        <ul>
-          <li>직접 녹음 · 진짜 벨</li>
-          <li>사이렌·경적·아기 울음: 스피커로 틀어 휴대폰으로 재녹음</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>나누는 규칙</h3>
-        <ul>
-          <li>같은 녹음 회차·같은 아기·같은 원본은 한 분할에만</li>
-          <li>시험은 학습에 없던 장소·배경</li>
-        </ul>
-      </div>
-    </div>
+<section class="s">
+  <div class="eyebrow">01 휴대폰 안에서 판단</div>
+  <h1>처리 흐름</h1>
+  <div class="flow">
+    <div class="b">휴대폰<br>마이크</div><div class="a">→</div>
+    <div class="b">크롬<br>16 kHz · 최근 2초</div><div class="a">→</div>
+    <div class="b">모델 (ONNX)<br>휴대폰 안</div><div class="a">→</div>
+    <div class="b">6종 확률<br>0.5초마다</div><div class="a">→</div>
+    <div class="b dim">알림 · 진동<br>(다음 주)</div>
   </div>
-  <div class="page">2</div>
+  <div class="kpi" style="margin-top:34px">
+    <div class="k"><div class="v">0.00013</div><div class="l">PC와 휴대폰 출력 차이 (기준 0.001)</div></div>
+    <div class="k"><div class="v">6 ms</div><div class="l">판단 1회 (갤럭시 S24 Ultra)</div></div>
+    <div class="k"><div class="v">6.8 MB</div><div class="l">모델 파일 (v2.onnx)</div></div>
+  </div>
+  <div class="note" style="margin-top:26px">ONNX: 학습한 모델을 다른 프로그램에서 실행하는 표준 파일 형식 · 학습 PyTorch 2.15 (RTX 3060 Laptop, CUDA 13.2) · 실행 Chrome 158 + onnxruntime-web</div>
+  <div class="no">2</div>
 </section>
 
 <!-- 3 -->
-<section class="slide">
-  <h1>개발 환경 <span class="tag">지난 피드백: 환경 상세</span></h1><div class="bar"></div>
-  <table style="font-size:19px">
-    <tr><th style="width:190px">구분</th><th>사용한 것</th></tr>
-    <tr><td>학습 PC</td><td>Windows 11 Pro, Intel Core i7-11800H, RAM 32 GB, RTX 3060 Laptop GPU 6 GB</td></tr>
-    <tr><td>학습</td><td>Python 3.14.4, PyTorch 2.15.0 (CUDA 13.2, cuDNN 9.26), torchvision 0.29.2</td></tr>
-    <tr><td>소리 처리</td><td>NumPy 2.5.4, soxr 1.1.0 (샘플레이트 변환), PyAV 19.0.1</td></tr>
-    <tr><td>모델 변환</td><td>ONNX 1.23.2 (opset 17), onnxruntime 1.31.0 (PC 결과 확인)</td></tr>
-    <tr><td>휴대폰 실행</td><td>갤럭시 S24 Ultra (Android 16), Chrome 158, onnxruntime-web 1.31.1 (WebAssembly)</td></tr>
-    <tr><td>마이크 입력</td><td>Web Audio API (getUserMedia, AudioWorklet), 통화용 소리 처리 끔</td></tr>
-    <tr><td>배포·관리</td><td>GitHub Pages (웹 페이지 배포), Git, VS Code</td></tr>
-  </table>
-  <div class="page">3</div>
+<section class="s">
+  <div class="eyebrow">01 휴대폰 안에서 판단</div>
+  <h1>모델: MobileNetV3-Small</h1>
+  <div class="row">
+    <div class="c" style="flex:2"><div class="img"><img src="../figures/model_structure_1128.png" alt="모델 구조"></div></div>
+    <div class="c mid" style="flex:1">
+      <table style="font-size:18px; white-space:nowrap">
+        <tr><td>사전학습</td><td>ImageNet 1,000종</td></tr>
+        <tr><td>학습하는 값</td><td>152만 개</td></tr>
+        <tr><td>입력</td><td>로그 멜 64 × 201</td></tr>
+        <tr><td>출력층</td><td>1000 → 6</td></tr>
+      </table>
+      <div class="note">작고 빨라 휴대폰용 · 전처리도 모델 안에 넣어 PC와 같은 계산</div>
+    </div>
+  </div>
+  <div class="no">3</div>
 </section>
 
 <!-- 4 -->
-<section class="slide">
-  <h1>모델: MobileNetV3-Small <span class="tag">지난 피드백: 구조와 선택 이유</span></h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col" style="flex:1.75"><div class="imgwrap"><img src="../figures/model_structure_1128.png" alt="모델 구조"></div></div>
-    <div class="col" style="flex:0.65; justify-content:center">
-      <div class="box">
-        <h3>선택 이유</h3>
-        <ul style="font-size:17px">
-          <li>휴대폰용 작은 CNN (152만 개)</li>
-          <li>ImageNet 1,000종으로 사전학습 → 적은 데이터로 학습</li>
-          <li>기본 연산만 사용 → 휴대폰 브라우저에서 실행</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>소리 → 그림</h3>
-        <ul style="font-size:17px">
-          <li>로그 멜 64 × 201 (높낮이 × 시간)</li>
-          <li>전처리도 모델 안 → PC와 휴대폰이 같은 계산</li>
-        </ul>
-      </div>
+<section class="s">
+  <div class="eyebrow">01 휴대폰 안에서 판단</div>
+  <h1>코드</h1>
+  <div class="row">
+    <div class="c">
+      <div class="cap">학습 (PyTorch) — 출력층 교체, 학습률 나누기</div>
+<pre>net = mobilenet_v3_small(
+        weights=IMAGENET1K_V1)
+<span class="m"># 출력층 1000종 → 6종</span>
+net.classifier[-1] = nn.Linear(1024, 6)
+
+opt = AdamW([
+  {"params": rest, "lr": 1e-4},  <span class="m"># 사전학습</span>
+  {"params": new, "lr": 1e-3}],  <span class="m"># 새 층</span>
+  weight_decay=0.01)</pre>
     </div>
-  </div>
-  <div class="page">4</div>
-</section>
+    <div class="c">
+      <div class="cap">휴대폰 (JavaScript) — 모델 실행</div>
+<pre>session = await ort.InferenceSession
+            .create(modelBytes);
 
-<!-- 5 -->
-<section class="slide">
-  <h1>코드: 출력층 교체와 파인튜닝 <span class="tag">지난 피드백: 코드, 출력 라벨 수</span></h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col">
-      <div class="small">train/model.py — 출력층을 6종으로</div>
-<pre><span class="k">net</span> = mobilenet_v3_small(
-    weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1)
-net.classifier[-1] = nn.Linear(1024, 6)  <span class="c"># 1000종 → 6종</span>
-
-<span class="k">def</span> logits(self, waveform):              <span class="c"># 학습용</span>
-    feat = self.frontend(waveform)        <span class="c"># 로그 멜</span>
-    feat = feat.expand(-1, 3, -1, -1)     <span class="c"># 1채널 → 3채널</span>
-    <span class="k">return</span> self.backbone(feat)
-
-<span class="k">def</span> forward(self, waveform):             <span class="c"># 휴대폰용</span>
-    <span class="k">return</span> torch.softmax(self.logits(waveform), dim=1)</pre>
-    </div>
-    <div class="col">
-      <div class="small">train/train_v1.py — 학습률 나누기, 클래스 가중치</div>
-<pre>last = model.backbone.classifier[-1]
-rest = [p <span class="k">for</span> p <span class="k">in</span> model.parameters()
-        <span class="k">if</span> id(p) <span class="k">not in</span> last_ids]
-opt = torch.optim.AdamW(
-    [{<span class="k">"params"</span>: rest, <span class="k">"lr"</span>: 1e-4},  <span class="c"># 사전학습 부분</span>
-     {<span class="k">"params"</span>: last.parameters(),
-      <span class="k">"lr"</span>: 1e-3}],                  <span class="c"># 새 출력층</span>
-    weight_decay=0.01)
-w = 1 / np.sqrt(cnt); w = w / w.mean()  <span class="c"># 적은 클래스 ↑</span>
-lossf = nn.CrossEntropyLoss(weight=torch.tensor(w))
-<span class="c"># 배치 32, 30에폭, 검증 macro-F1 최고 에폭 저장</span></pre>
-    </div>
-  </div>
-  <div class="page">5</div>
-</section>
-
-<!-- 6 -->
-<section class="slide">
-  <h1>동결 vs 전체 학습, 데이터 양 <span class="tag">지난 피드백: 동결, 과적합</span></h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col" style="flex:0.95">
-      <div class="box" style="font-size:16px; line-height:1.5">
-        <b>재현율</b> 실제 그 소리 중 맞힌 비율 · <b>정밀도</b> 그 소리라고 한 것 중 맞은 비율<br>
-        <b>F1</b> 둘의 조화평균 · <b>macro-F1</b> 6종 F1의 평균 (0~1, 1이 만점)
-      </div>
-      <table>
-        <tr><th>학습 방법</th><th class="n">학습하는 값</th><th class="n">검증 macro-F1</th></tr>
-        <tr><td>마지막 층만 (나머지 동결)</td><td class="n">6,150</td><td class="n">0.832</td></tr>
-        <tr class="hl"><td>전체 학습 → v1</td><td class="n">1,524,006</td><td class="n">0.840</td></tr>
-      </table>
-      <table>
-        <tr><th>학습 데이터</th><th class="n">25%</th><th class="n">50%</th><th class="n">100%</th></tr>
-        <tr><td>검증 macro-F1</td><td class="n">0.807</td><td class="n">0.819</td><td class="n">0.840</td></tr>
-      </table>
-      <div class="small">시드 3개 평균 · 동결 시 BatchNorm 통계도 고정</div>
-    </div>
-    <div class="col" style="flex:1.05"><div class="imgwrap"><img src="../figures/v1_learning_curve_1128.png" alt="학습 곡선"></div></div>
-  </div>
-  <div class="page">6</div>
-</section>
-
-<!-- 7 -->
-<section class="slide">
-  <h1>휴대폰 실행: ONNX <span class="tag">지난 피드백: ONNX, 속도</span></h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col">
-      <div class="flow">
-        <div class="st">PyTorch 모델<br>(학습 PC)</div><div class="ar">→</div>
-        <div class="st">v2.onnx<br>6.8 MB</div><div class="ar">→</div>
-        <div class="st">휴대폰 크롬<br>onnxruntime-web</div>
-      </div>
-      <div class="small">ONNX: 학습한 모델을 다른 프로그램에서 실행하는 표준 파일 형식</div>
-      <table>
-        <tr><th>확인 (S24 Ultra, v2)</th><th class="n">결과</th></tr>
-        <tr><td>PC와 출력 차이 (기준 0.001)</td><td class="n">최대 0.00013</td></tr>
-        <tr><td>판단 1번 (100번 평균)</td><td class="n">6.02 ms</td></tr>
-        <tr><td>마이크 실시간 1번</td><td class="n">22.99 ms</td></tr>
-        <tr><td>판단 간격</td><td class="n">0.5초</td></tr>
-      </table>
-    </div>
-    <div class="col">
-      <div class="small">web/model-test.html — 휴대폰에서 모델 실행</div>
-<pre><span class="k">const</span> ort = <span class="k">await</span> import(<span class="k">'./vendor/ort.wasm.min.mjs'</span>);
-<span class="k">const</span> buf = <span class="k">await</span> (<span class="k">await</span> fetch(<span class="k">'./models/v2.onnx'</span>))
-                  .arrayBuffer();
-<span class="k">const</span> session = <span class="k">await</span> ort.InferenceSession.create(buf,
-    { executionProviders: [<span class="k">'wasm'</span>] });
-
-<span class="k">async function</span> run(x) {      <span class="c">// 최근 2초, 32,000개 값</span>
-  <span class="k">const</span> t = <span class="k">new</span> ort.Tensor(<span class="k">'float32'</span>, x, [1, 32000]);
-  <span class="k">const</span> out = <span class="k">await</span> session.run({ waveform: t });
-  <span class="k">return</span> Array.from(out.probs.data);  <span class="c">// 6종 확률</span>
+async function run(x) {       <span class="m">// 최근 2초</span>
+  const t = new ort.Tensor(
+      'float32', x, [1, 32000]);
+  const out = await session.run({waveform: t});
+  return out.probs.data;      <span class="m">// 6종 확률</span>
 }</pre>
     </div>
   </div>
-  <div class="page">7</div>
+  <div class="no">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="eyebrow">02 휴대폰 경로 데이터</div>
+  <h1>데이터를 휴대폰 경로로</h1>
+  <table>
+    <tr><th style="width:260px">방법</th><th>대상</th><th>내용</th></tr>
+    <tr><td>직접 녹음</td><td>노크 · 생활 소리</td><td>휴대폰 크롬 녹음 페이지, 장소·배경을 바꿔 회차별로</td></tr>
+    <tr><td>스피커 재녹음</td><td>사이렌 · 경적 · 아기 울음</td><td>공개 데이터를 스피커로 틀어 휴대폰으로 다시 녹음</td></tr>
+    <tr><td>크롬 모양 필터</td><td>공개 데이터 전체</td><td>크롬이 소리를 바꾸는 모양을 재서 똑같이 적용</td></tr>
+    <tr><td>진짜 벨 섞기</td><td>초인종</td><td>초인종 고장 → 진짜 벨 녹음을 집 배경에 섞음</td></tr>
+  </table>
+  <div class="note" style="margin-top:22px">공개 데이터: AI Hub 도시 소리, ESC-50, CryCeleb, AudioSet, FSD50K</div>
+  <div class="no">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="eyebrow">02 휴대폰 경로 데이터</div>
+  <h1>데이터 개수 (2초 조각)</h1>
+  <div class="row">
+    <div class="c" style="flex:1.2">
+      <table>
+        <tr><th>클래스</th><th class="r">학습</th><th class="r">검증</th><th class="r">시험</th></tr>
+        <tr><td>초인종</td><td class="r">70</td><td class="r">20</td><td class="r">30</td></tr>
+        <tr><td>노크</td><td class="r">173</td><td class="r">45</td><td class="r">69</td></tr>
+        <tr><td>아기 울음</td><td class="r">600</td><td class="r">183</td><td class="r">233</td></tr>
+        <tr><td>사이렌</td><td class="r">600</td><td class="r">183</td><td class="r">95</td></tr>
+        <tr><td>경적</td><td class="r">600</td><td class="r">183</td><td class="r">90</td></tr>
+        <tr><td>그 외</td><td class="r">2,400</td><td class="r">560</td><td class="r">828</td></tr>
+        <tr class="tot"><td>합계</td><td class="r">4,443</td><td class="r">1,174</td><td class="r">1,345</td></tr>
+      </table>
+    </div>
+    <div class="c mid" style="flex:0.8">
+      <div class="card"><h3>주 시험: 휴대폰 경로 329개</h3><p>클래스마다 30개 이상</p></div>
+      <div class="card"><h3>나누는 기준</h3><p>같은 녹음·같은 아기·같은 원본은<br>한 분할에만<br>시험은 학습에 없던 장소·배경</p></div>
+    </div>
+  </div>
+  <div class="no">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="eyebrow">03 실험</div>
+  <h1>동결 vs 전체 학습, 데이터 양</h1>
+  <div class="row">
+    <div class="c" style="flex:0.95">
+      <div class="note">macro-F1: 6종 F1의 평균 (F1 = 놓치지 않는 정도와 잘못 알리지 않는 정도를 합친 점수, 1이 만점)</div>
+      <table>
+        <tr><th>학습 방법</th><th class="r">학습하는 값</th><th class="r">검증</th></tr>
+        <tr><td>출력층만 (나머지 동결)</td><td class="r">6천</td><td class="r">0.832</td></tr>
+        <tr><td>전체 학습</td><td class="r">152만</td><td class="r keep">0.840</td></tr>
+      </table>
+      <table>
+        <tr><th>학습 데이터</th><th class="r">25%</th><th class="r">50%</th><th class="r">100%</th></tr>
+        <tr><td>검증</td><td class="r">0.807</td><td class="r">0.819</td><td class="r">0.840</td></tr>
+      </table>
+      <div class="note">→ 전체 학습을 기준 모델 v1로 · 데이터가 늘수록 오름</div>
+    </div>
+    <div class="c" style="flex:1.05"><div class="img"><img src="../figures/v1_learning_curve_1128.png" alt="학습 곡선"></div></div>
+  </div>
+  <div class="no">7</div>
 </section>
 
 <!-- 8 -->
-<section class="slide">
-  <h1>v1의 문제 → 증강 실험</h1><div class="bar"></div>
-  <div class="kpi">
-    <div class="k"><div class="v">0.84</div><div class="l">v1 검증 macro-F1</div></div>
-    <div class="k"><div class="v">0.69</div><div class="l">공개 데이터 원본 시험</div></div>
-    <div class="k" style="background:#fdecea"><div class="v">0.58</div><div class="l">휴대폰 경로 시험 A</div></div>
-    <div class="k" style="flex:1.6"><div class="l" style="font-size:16px; line-height:1.5">놓친 소리는 대부분 '그 외'로<br>가설: "휴대폰으로 녹음된 소리 = 그 외"</div></div>
-  </div>
-  <div class="cols" style="margin-top:16px">
-    <div class="col" style="flex:0.85">
-      <table style="font-size:16.5px">
-        <tr><th>증강 (학습 때만)</th><th>흉내</th><th>결과</th></tr>
-        <tr><td>A1 배경 섞기</td><td>집 소음 (SNR 0~20 dB)</td><td class="keep">남김</td></tr>
-        <tr><td>A2 필터</td><td>먹먹한 소리</td><td class="drop">뺌</td></tr>
-        <tr><td>A3 끊김</td><td>크롬이 버리는 40~50 ms</td><td class="drop">뺌</td></tr>
-        <tr><td>A4 방 울림</td><td>스피커 → 방 → 휴대폰</td><td class="keep">남김</td></tr>
+<section class="s">
+  <div class="eyebrow">03 실험</div>
+  <h1>휴대폰 시험에서 떨어짐 → 증강</h1>
+  <div class="row">
+    <div class="c" style="flex:0.85">
+      <div class="kpi">
+        <div class="k"><div class="v">0.84</div><div class="l">v1 검증</div></div>
+        <div class="k" style="background:#fdeeea"><div class="v" style="color:#b8452e">0.58</div><div class="l">v1 휴대폰 시험</div></div>
+      </div>
+      <div class="card"><p>놓친 소리 대부분 → '그 외'<br>휴대폰 소리를 '그 외'로 배운 것으로 판단</p></div>
+      <table style="font-size:19px">
+        <tr><th>증강 (학습 때 소리를 바꿈)</th><th>결과</th></tr>
+        <tr><td>A1 배경 섞기 (집 소음)</td><td class="keep">채택</td></tr>
+        <tr><td>A2 먹먹한 소리</td><td class="drop">효과 없음</td></tr>
+        <tr><td>A3 소리 끊김</td><td class="drop">효과 없음</td></tr>
+        <tr><td>A4 방 울림</td><td class="keep">채택</td></tr>
       </table>
-      <div class="small" style="line-height:1.5">남기는 기준(미리 정함): 휴대폰 경로 검증 ↑, 전체 검증 −0.01 이내<br>시드 3개 평균 · 시험은 마지막에 한 번만</div>
     </div>
-    <div class="col" style="flex:1.15"><div class="imgwrap"><img src="../figures/aug_compare_1201.png" alt="증강 비교"></div></div>
+    <div class="c" style="flex:1.15"><div class="img"><img src="../figures/aug_compare_1201.png" alt="증강 비교"></div></div>
   </div>
-  <div class="page">8</div>
+  <div class="no">8</div>
 </section>
 
 <!-- 9 -->
-<section class="slide">
-  <h1>v2 결과 (배경 섞기 + 방 울림)</h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col" style="flex:1">
-      <div class="big">0.58<span class="arrow">→</span>0.73</div>
-      <div class="small" style="margin-top:-8px">휴대폰 경로 시험 A macro-F1 (329개, 시드 3개 평균) · 공개 원본 시험 0.69 → 0.73</div>
-      <table style="font-size:17px">
-        <tr><th>클래스</th><th class="n">재현율 v1</th><th class="n">재현율 v2</th><th class="n">정밀도 v2</th><th class="n">F1 v2</th></tr>
-        <tr><td>초인종</td><td class="n">0.76</td><td class="n">0.51</td><td class="n">1.00</td><td class="n">0.67</td></tr>
-        <tr><td>노크</td><td class="n">0.51</td><td class="n">0.81</td><td class="n">1.00</td><td class="n">0.89</td></tr>
-        <tr><td>아기 울음</td><td class="n">0.15</td><td class="n">0.38</td><td class="n">1.00</td><td class="n">0.54</td></tr>
-        <tr><td>사이렌</td><td class="n">0.28</td><td class="n">0.80</td><td class="n">0.62</td><td class="n">0.69</td></tr>
-        <tr><td>경적</td><td class="n">0.47</td><td class="n">0.62</td><td class="n">0.95</td><td class="n">0.75</td></tr>
-        <tr><td>그 외</td><td class="n">0.99</td><td class="n">0.99</td><td class="n">0.75</td><td class="n">0.85</td></tr>
+<section class="s">
+  <div class="eyebrow">04 개선 모델 v2</div>
+  <h1>휴대폰 시험 결과</h1>
+  <div class="row">
+    <div class="c" style="flex:1">
+      <div class="hero">0.58<span>→</span>0.73</div>
+      <div class="note" style="margin-top:-10px">휴대폰 시험 macro-F1 (329개, 시드 3개 평균)</div>
+      <table style="font-size:19px">
+        <tr><th>클래스</th><th class="r">재현율</th><th class="r">정밀도</th><th class="r">F1</th></tr>
+        <tr><td>초인종</td><td class="r">0.51</td><td class="r">1.00</td><td class="r">0.67</td></tr>
+        <tr><td>노크</td><td class="r">0.81</td><td class="r">1.00</td><td class="r">0.89</td></tr>
+        <tr><td>아기 울음</td><td class="r">0.38</td><td class="r">1.00</td><td class="r">0.54</td></tr>
+        <tr><td>사이렌</td><td class="r">0.80</td><td class="r">0.62</td><td class="r">0.69</td></tr>
+        <tr><td>경적</td><td class="r">0.62</td><td class="r">0.95</td><td class="r">0.75</td></tr>
+        <tr><td>그 외</td><td class="r">0.99</td><td class="r">0.75</td><td class="r">0.85</td></tr>
       </table>
-      <div class="box" style="font-size:16px; padding:10px 14px">
-        지름길 확인 · 저음질 '그 외' 판단 바뀜 <b>2.7%</b> (2주차 82%) · 배경만 → 알림 <b>0.8%</b>
-      </div>
+      <div class="note">재현율: 놓치지 않은 비율 · 정밀도: 알린 것 중 맞은 비율</div>
     </div>
-    <div class="col" style="flex:0.85"><div class="imgwrap"><img src="../figures/v2_confusion_1201.png" alt="v2 혼동 행렬"></div></div>
+    <div class="c" style="flex:0.9"><div class="img"><img src="../figures/v2_confusion_1201.png" alt="v2 혼동 행렬"></div></div>
   </div>
-  <div class="page">9</div>
+  <div class="no">9</div>
 </section>
 
 <!-- 10 -->
-<section class="slide">
-  <h1>남은 문제와 다음 계획</h1><div class="bar"></div>
-  <div class="cols">
-    <div class="col">
-      <div class="box">
-        <h3>아기 울음 재현율 0.38</h3>
-        <ul>
-          <li>학습 아기 울음의 96%가 CryCeleb (병원 신생아)</li>
-          <li>출처별: CryCeleb 0.97 · 다른 출처 0.29~0.31</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>초인종 재현율 0.51</h3>
-        <ul>
-          <li>진짜 벨 → 사이렌 41%</li>
-          <li>배경 섞기부터 하락, 검증에 진짜 벨 없음</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>시도 후 채택 안 함</h3>
-        <ul>
-          <li>유튜브 아기 울음 229개 추가 → 오경보 17 → 77</li>
-        </ul>
-      </div>
+<section class="s">
+  <div class="eyebrow">다음 단계</div>
+  <h1>개선할 점과 다음 주 계획</h1>
+  <div class="row">
+    <div class="c">
+      <div class="card"><h3>아기 울음 (재현율 0.38)</h3><p>학습 울음의 96%가 병원 신생아 한 출처<br>그 출처 0.97 · 다른 출처 0.3<br>→ 다른 출처 울음을 검수해 추가</p></div>
+      <div class="card"><h3>초인종 (재현율 0.51)</h3><p>진짜 벨을 사이렌으로 착각 (41%)<br>→ 진짜 벨 녹음이 적음 (초인종 고장)</p></div>
     </div>
-    <div class="col">
-      <div class="box" style="background:#eef4fb; border-color:#2f6fb3">
+    <div class="c">
+      <div class="card" style="background:#eaf2fa">
         <h3>다음 주 (12/4~12/10)</h3>
-        <ul>
-          <li>알림 앱: 알림 규칙, 화면 알림, 진동</li>
-          <li>아기 울음 데이터 검수 후 다시 학습</li>
-          <li>정확도 목표 확정</li>
-          <li>앱 동작 시험 준비 (거리·위치·소음 조건)</li>
-        </ul>
+        <p>· 알림 앱: 알림 규칙, 화면 알림, 진동<br>· 아기 울음 데이터 보강 후 재학습<br>· 정확도 목표 확정<br>· 실제 동작 시험 준비 (거리 · 위치 · 소음)</p>
       </div>
     </div>
   </div>
-  <div class="page">10</div>
+  <div class="no">10</div>
 </section>
 
 </body>
