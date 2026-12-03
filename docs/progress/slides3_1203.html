@@ -98,7 +98,7 @@
   <div class="eyebrow">개요</div>
   <h1>이번에 한 일</h1>
   <div class="grid4">
-    <div class="card"><div class="num">01</div><h3>휴대폰 안에서 판단</h3><p>마이크 입력부터 모델 실행까지 휴대폰 크롬에서</p><div class="big">판단 1회 6 ms</div></div>
+    <div class="card"><div class="num">01</div><h3>휴대폰 안에서 판단</h3><p>마이크 입력부터 모델 실행까지 휴대폰 크롬에서</p><div class="big">판단 1회 6~23 ms</div></div>
     <div class="card"><div class="num">02</div><h3>휴대폰 경로 데이터</h3><p>학습·시험 소리를 휴대폰 마이크로 직접 수집</p><div class="big">시험 329개</div></div>
     <div class="card"><div class="num">03</div><h3>실험</h3><p>동결 vs 전체 학습 · 데이터 양 · 증강 4가지</p><div class="big">증강 2개 채택</div></div>
     <div class="card"><div class="num">04</div><h3>개선 모델 v2</h3><p>휴대폰으로 녹음한 시험 데이터 기준</p><div class="big">macro-F1 0.73</div></div>
@@ -120,9 +120,9 @@
   <div class="row" style="margin-top:22px">
     <div class="c" style="flex:1.55">
       <div class="kpi">
-        <div class="k"><div class="v">6 ms</div><div class="l">판단 1회 (S24 Ultra)<br>0.5초 간격의 1.2%</div></div>
+        <div class="k"><div class="v">6 ms</div><div class="l">연속 100회 평균<br>(S24 Ultra)</div></div>
+        <div class="k"><div class="v">23 ms</div><div class="l">실시간, 0.5초마다<br>간격의 5% 이하</div></div>
         <div class="k"><div class="v">0.00013</div><div class="l">PC와 휴대폰 출력 차이<br>(기준 0.001)</div></div>
-        <div class="k"><div class="v">6.8 MB</div><div class="l">모델 파일<br>(v2.onnx)</div></div>
       </div>
       <table style="font-size:17px">
         <tr><td style="width:120px">ONNX</td><td>PyTorch 모델을 휴대폰 브라우저에서 돌리려고 바꾼 표준 모델 파일</td></tr>
@@ -151,7 +151,7 @@
       </div>
       <div class="card" style="padding:14px 18px">
         <h3 style="font-size:18px">특징 ① 휴대폰용 가벼운 CNN</h3>
-        <p style="font-size:16px">합성곱을 두 단계로 나눠 계산량 ↓<br>SE 블록 · h-swish 활성화<br>가중치 152만 개 · 판단 1회 6 ms</p>
+        <p style="font-size:16px">합성곱을 두 단계로 나눠 계산량 ↓<br>SE 블록 · h-swish 활성화<br>가중치 152만 개 · 판단 1회 6~23 ms</p>
       </div>
       <div class="card" style="padding:14px 18px">
         <h3 style="font-size:18px">특징 ② ImageNet 사전학습</h3>
