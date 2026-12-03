@@ -76,7 +76,7 @@
     <div class="flow">
       <div class="lab">이전 설계</div>
       <div class="b old">휴대폰 마이크</div><div class="a" style="color:#a4afba">→</div>
-      <div class="b old">PC에서 판단</div><div class="a" style="color:#a4afba">→</div>
+      <div class="b old">노트북에서 판단</div><div class="a" style="color:#a4afba">→</div>
       <div class="b old">휴대폰 알림</div>
     </div>
     <div class="flow">
@@ -87,8 +87,8 @@
     </div>
   </div>
   <div class="row" style="margin-top:28px; flex:none">
-    <div class="c"><div class="card"><p>PC가 있어야만 동작<br>개발·확인은 노트북 마이크로 → 휴대폰 성능은 모름</p></div></div>
-    <div class="c"><div class="card"><p>판단을 휴대폰 안으로 → 휴대폰 하나로 동작<br>학습·시험 데이터도 휴대폰 마이크 경로로 다시 수집</p></div></div>
+    <div class="c"><div class="card"><p>판단이 노트북 → 개발·확인도 노트북 마이크로<br>휴대폰 소리를 잘 인식할지 우려</p></div></div>
+    <div class="c"><div class="card"><p>판단을 휴대폰 안으로<br>학습·시험 데이터도 휴대폰 마이크 경로로 다시 수집</p></div></div>
   </div>
   <div class="no">1</div>
 </section>
@@ -132,7 +132,7 @@
     </div>
     <div class="c" style="flex:0.75">
       <div class="img"><img class="shot" src="../figures/phone_realtime_1203.jpg" alt="휴대폰 실시간 화면"></div>
-      <div class="note" style="text-align:center; margin-top:-8px">휴대폰 실시간 판단 화면 (조용한 방)</div>
+      <div class="note" style="text-align:center; margin-top:-8px">테스트용 휴대폰 화면 · 6종 확률 실시간 표시</div>
     </div>
   </div>
   <div class="no">3</div>
@@ -143,17 +143,19 @@
   <div class="eyebrow">01 휴대폰 안에서 판단</div>
   <h1>모델: MobileNetV3-Small</h1>
   <div class="row">
-    <div class="c" style="flex:2"><div class="img"><img src="../figures/model_structure_1128.png" alt="모델 구조"></div></div>
-    <div class="c mid" style="flex:1">
-      <table style="font-size:17px; white-space:nowrap">
-        <tr><td>사전학습</td><td>ImageNet 1,000종</td></tr>
-        <tr><td>학습하는 값</td><td>152만 개</td></tr>
-        <tr><td>입력</td><td>로그 멜 64 × 201</td></tr>
-        <tr><td>출력층</td><td>1000 → 6</td></tr>
-      </table>
-      <div class="card" style="padding:16px 18px">
-        <h3 style="font-size:18px">MobileNetV3 특징</h3>
-        <p style="font-size:16px">깊이별 분리 합성곱 → 계산량 ↓<br>SE 블록 → 채널별 중요도<br>h-swish → 휴대폰에서 빠른 활성화</p>
+    <div class="c" style="flex:1.75"><div class="img"><img src="../figures/model_structure_1128.png" alt="모델 구조"></div></div>
+    <div class="c mid" style="flex:1.05; gap:14px">
+      <div class="card" style="padding:14px 18px">
+        <h3 style="font-size:18px">쓴 이유</h3>
+        <p style="font-size:16px">휴대폰에서 0.5초마다 판단 → 가볍고 빨라야<br>데이터 수천 개 → 처음부터 학습하기엔 부족</p>
+      </div>
+      <div class="card" style="padding:14px 18px">
+        <h3 style="font-size:18px">특징 ① 휴대폰용 가벼운 CNN</h3>
+        <p style="font-size:16px">합성곱을 두 단계로 나눠 계산량 ↓<br>SE 블록 · h-swish 활성화<br>가중치 152만 개 · 판단 1회 6 ms</p>
+      </div>
+      <div class="card" style="padding:14px 18px">
+        <h3 style="font-size:18px">특징 ② ImageNet 사전학습</h3>
+        <p style="font-size:16px">이미지 1,000종으로 미리 학습<br>소리 → 멜 스펙트로그램 그림으로 입력<br>마지막 층만 1,000종 → 6종</p>
       </div>
     </div>
   </div>
@@ -341,13 +343,13 @@ y = irfft(rfft(x, m) * rfft(h, m), m)[:, :n]
   <h1>개선할 점과 다음 주 계획</h1>
   <div class="row">
     <div class="c">
-      <div class="card"><h3>아기 울음 (재현율 0.38)</h3><p>학습 울음의 96%가 병원 신생아 한 출처<br>그 출처 0.97 · 다른 출처 0.3<br>→ 다른 출처 울음을 검수해 추가</p></div>
-      <div class="card"><h3>초인종 (재현율 0.51)</h3><p>진짜 벨을 사이렌으로 착각 (41%)<br>→ 진짜 벨 녹음이 적음 (초인종 고장)</p></div>
+      <div class="card"><h3>아기 울음 (재현율 0.38)</h3><p>학습 울음의 96%가 CryCeleb (병원 신생아) 한 데이터셋<br>CryCeleb 0.97 · 다른 데이터셋 0.3<br>→ 다른 데이터셋 울음을 검수해 추가</p></div>
+      <div class="card"><h3>초인종 (재현율 0.51)</h3><p>진짜 벨을 사이렌으로 착각 (41%)<br>고장으로 진짜 벨 녹음이 적음<br>→ 벨 녹음에 방 울림 등 증강을 더해 다양성 ↑</p></div>
     </div>
     <div class="c">
       <div class="card" style="background:#eaf2fa">
         <h3>다음 주 (12/4~12/10)</h3>
-        <p>· 알림 앱: 알림 규칙, 화면 알림, 진동<br>· 아기 울음 데이터 보강 후 재학습<br>· 정확도 목표 확정<br>· 실제 동작 시험 준비 (거리 · 위치 · 소음, 반응 시간)</p>
+        <p>· 알림 앱: 알림 규칙, 화면 알림, 진동<br>· 아기 울음 · 초인종 개선 후 재학습<br>· 정확도 목표 확정<br>· 실제 동작 시험 준비 (거리 · 위치 · 소음, 반응 시간)</p>
       </div>
     </div>
   </div>
