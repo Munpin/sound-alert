@@ -39,8 +39,10 @@ def main():
     yva = z["y"][va]
     ph = np.array([src(rows[i]) in PHONE_SRC for i in va])
     bsrc = np.array([baby_src(rows[i]) if rows[i]["class"] == "baby_cry" else "" for i in va])
+    rro = np.array([rows[i]["class"] == "other" and rows[i]["source"].startswith("rerecord:") for i in va])
     print("# 검증 분할 자세히 (시드 0·1·2 합, 시험 안 씀)")
     print("검증 창 수: " + ", ".join(f"{c} {int((yva == k).sum())} (휴대폰 경로 {int(((yva == k) & ph).sum())})" for k, c in enumerate(cls)))
+    print(f"검증 '그 외' 재녹음 창 수: {int(rro.sum())}")
     for run in sys.argv[1:]:
         preds = []
         for s in range(3):
@@ -61,6 +63,13 @@ def main():
             b = a & PH
             print(f"  {c:9s} 검증 전체 {np.mean(P[a] == k):.3f} ({int(np.sum(P[a] == k))}/{int(a.sum())})"
                   + (f", 휴대폰 경로 {np.mean(P[b] == k):.3f} ({int(np.sum(P[b] == k))}/{int(b.sum())})" if b.any() else ""))
+        # 기준 3 (step4_2 6절, 12/10): 스피커를 거친 검증 '그 외'를 알림 소리(그 외가 아닌 5종)로 판단한 비율
+        rr = np.tile(rro, 3)
+        if rr.any():
+            o = cls.index("other")
+            wrong = collections.Counter(cls[p] for p in P[rr] if p != o)
+            print(f"  기준 3: 검증 '그 외' 재녹음 → 알림 소리 {np.mean(P[rr] != o):.3f} ({int(np.sum(P[rr] != o))}/{int(rr.sum())})"
+                  + (f"  어디로: {dict(wrong.most_common())}" if wrong else ""))
         print("  아기 울음 출처별:")
         for s in sorted(set(bsrc) - {""}):
             a = B == s

@@ -1,0 +1,28 @@
+# 12/10 학습 재녹음 재생 파일 만들기 (docs/step4_2_rerecord_train.md 2절)
+
+## 0. 코드 변경 뒤 옛 파일 그대로 나오는지 (임시 이름으로 만들어 Get-FileHash 비교, 뒤에 지움)
+siren_val.wav same: True
+siren_val.csv same: True
+horn_test.wav same: True
+horn_test.csv same: True
+baby_cry_test.wav same: True
+baby_cry_test.csv same: True
+train_trial.wav same: True
+train_trial.csv same: True
+
+## 1. 실행
+python train/make_playlist.py --split train --cls siren,horn,baby_cry,other --n 100,100,100,300 --parts 3 --exclude train_trial --name train_rr
+python train/make_playlist.py --split val --cls other --n 50 --name val_other_rr
+
+재생 파일: data/raw/rerecord/playlists/train_rr_1.wav (811.0초, 창 202개, 출처 {'aihub': 104, 'cryceleb': 27, 'esc50': 71}, 묶음 180개)
+재생 파일: data/raw/rerecord/playlists/train_rr_2.wav (799.0초, 창 199개, 출처 {'esc50': 74, 'aihub': 100, 'cryceleb': 25}, 묶음 178개)
+재생 파일: data/raw/rerecord/playlists/train_rr_3.wav (799.0초, 창 199개, 출처 {'aihub': 102, 'esc50': 71, 'cryceleb': 26}, 묶음 176개)
+재생 파일: data/raw/rerecord/playlists/val_other_rr.wav (203.0초, 창 50개, 출처 {'aihub': 25, 'esc50': 25}, 묶음 50개)
+
+## 2. 확인 (scratchpad check_rr.py, meta.csv와 맞춰 봄)
+train_rr_1: 개수 202, 클래스 {'other': 100, 'siren': 34, 'horn': 34, 'baby_cry': 34}, split {'train': 202}, train_trial 겹침 0, 파일 안 중복 0, 앞 파일과 겹침 0, 같은 클래스 최대 연속 3
+train_rr_2: 개수 199, 클래스 {'other': 100, 'siren': 33, 'horn': 33, 'baby_cry': 33}, split {'train': 199}, train_trial 겹침 0, 파일 안 중복 0, 앞 파일과 겹침 0, 같은 클래스 최대 연속 3
+train_rr_3: 개수 199, 클래스 {'other': 100, 'siren': 33, 'horn': 33, 'baby_cry': 33}, split {'train': 199}, train_trial 겹침 0, 파일 안 중복 0, 앞 파일과 겹침 0, 같은 클래스 최대 연속 3
+val_other_rr: 개수 50, 클래스 {'other': 50}, split {'val': 50}, train_trial 겹침 0, 파일 안 중복 0, 앞 파일과 겹침 0, 같은 클래스 최대 연속 50
+
+합계 학습: siren 100, horn 100, baby_cry 100, other 300 (계획과 같음). 세 파일끼리, train_trial과 겹침 없음.

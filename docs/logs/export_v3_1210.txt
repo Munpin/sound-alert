@@ -1,0 +1,42 @@
+﻿python : C:\sound-alert\train\export_onnx.py:108: DeprecationWarning: You are using the legacy TorchScript-based ONNX e
+xport. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the n
+ew export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org
+/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+At line:1 char:302
++ ... tch {} } }; python train/export_onnx.py --ckpt "results/v2/A4+A1_rrb_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\sound-alert\...x_tutorial.html:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  torch.onnx.export(model, (dummy,), str(ONNX_PATH), dynamo=False, **kwargs)
+C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\jit_u
+tils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Consta
+nt folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\con
+stant_fold.cpp:180.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\utils
+.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant f
+olding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constan
+t_fold.cpp:180.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\utils
+.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant 
+folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\consta
+nt_fold.cpp:180.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+torch 2.15.0+cu132, 클래스 ['doorbell', 'knock', 'baby_cry', 'siren', 'horn', 'other']
+[모델] 학습한 가중치 results/v2/A4+A1_rrb_s0/best.pt, 정규화 값 평균 -13.5658 표준편차 18.2491
+[전처리] 파워 스펙트럼 모양 (1, 201, 201), torch.stft와 최대 상대 차이 1.68e-06
+[전처리] 로그 멜 모양 (1, 1, 64, 201) → 멜 64개 × 시간 프레임 201개
+[모델] 파라미터 1,524,006개
+[내보내기] web\models\v3.onnx (TorchScript 방식 (dynamo=False), opset 17, 1.8초)
+[내보내기] 파일 크기 6,812,310 바이트 (6.81 MB)
+[ONNX] opset ['ai.onnx:17'], 입력 [('waveform', [1, 32000])], 출력 [('probs', [0, 6])]
+[ONNX] 쓰인 연산 30종: Add, Cast, Clip, Concat, Constant, ConstantOfShape, Conv, Div, Equal, Expand, Flatten, Gemm, GlobalAveragePool, HardSigmoid, HardSwish, Log, MatMul, Mul, Pad, Pow, ReduceMean, Relu, Reshape, Slice, Softmax, Sqrt, Sub, Transpose, Unsqueeze, Where
+[onnxruntime] Python onnxruntime 1.31.0
+  silence                PyTorch [0.     0.     0.     0.     0.     0.9999]  최대 차이 4.19e-09
+  sine_1khz              PyTorch [0.000e+00 0.000e+00 0.000e+00 4.135e-01 1.000e-04 5.864e-01]  최대 차이 4.68e-06
+  white_noise_seed1234   PyTorch [0. 0. 0. 0. 0. 1.]  최대 차이 6.52e-13
+  chirp_200_6000         PyTorch [0.   0.   0.   0.04 0.   0.96]  최대 차이 7.98e-05
+[onnxruntime] 고정 입력 4개 최대 절대 차이 7.98e-05
+[저장] web\test\fixtures_v3.json (683,956 바이트)

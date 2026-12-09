@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>소리 알림</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1b1f24; --muted: #5d6670; --line: #dde1e6;
+    --ok: #1a7f37; --bad: #c62828; --accent: #1f5fbf;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Noto Sans KR", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 12px 12px 48px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0 12px; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 10px; }
+  a { color: var(--accent); font-size: .9rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 14px 16px; background: var(--accent); color: #fff; cursor: pointer; width: 100%; }
+  button.secondary { background: #e8ecf1; color: var(--text); font-weight: 600; }
+  button.stop { background: #5d6670; }
+  button:disabled { opacity: .4; cursor: default; }
+  .start { font-size: 1.35rem; padding: 22px; }
+  .state { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: #b8bec6; flex: 0 0 16px; }
+  .dot.on { background: var(--ok); animation: pulse 1.6s infinite; }
+  .dot.wait { background: #b26a00; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(26,127,55,.5); } 70% { box-shadow: 0 0 0 12px rgba(26,127,55,0); } 100% { box-shadow: 0 0 0 0 rgba(26,127,55,0); } }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .meter { position: relative; height: 18px; background: #e8ecf1; border-radius: 6px; overflow: hidden; margin: 10px 0 2px; }
+  .meter .rms { position: absolute; left: 0; top: 0; bottom: 0; background: #3b8f5a; width: 0; }
+  .now { font-size: 1.05rem; margin-top: 8px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
+  .toggle input { width: 26px; height: 26px; }
+  .banner { border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-weight: 600; }
+  .banner.bad { background: #fdecea; color: var(--bad); }
+  .banner.warn { background: #fff4e0; color: #8a5200; }
+  .hidden { display: none !important; }
+  ul.alerts { list-style: none; margin: 0; padding: 0; }
+  ul.alerts li { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+  ul.alerts li:last-child { border-bottom: 0; }
+  ul.alerts .ic { font-size: 1.6rem; width: 2rem; text-align: center; }
+  ul.alerts .nm { flex: 1; font-weight: 700; }
+  ul.alerts .nm.danger { color: var(--bad); }
+  ul.alerts .tm { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .95rem; text-align: right; }
+  details summary { cursor: pointer; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 8px; }
+  td { padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-all; }
+  td:first-child { color: var(--muted); width: 42%; }
+  .ok { color: var(--ok); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: .88rem; }
+  .bar .name { width: 74px; } .bar .val { width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar .track { flex: 1; height: 14px; background: #e8ecf1; border-radius: 4px; overflow: hidden; }
+  .bar .fill { display: block; height: 100%; width: 0; background: var(--accent); }
+  .row { display: flex; gap: 8px; margin-top: 10px; } .row > * { flex: 1; }
+
+  /* 알림 화면: 화면 전체를 덮고 처음 3초 깜빡인다. 누르면 닫힌다 */
+  #overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             color: #fff; text-align: center; padding: 24px; -webkit-user-select: none; user-select: none; }
+  #overlay.flash { animation: flash .5s steps(1) 6; }
+  @keyframes flash { 50% { filter: brightness(1.8) saturate(.6); } }
+  #overlay .ic { font-size: 7rem; line-height: 1.1; }
+  #overlay .nm { font-size: 3.4rem; font-weight: 800; margin-top: 8px; }
+  #overlay .tm { font-size: 1.4rem; margin-top: 10px; opacity: .9; font-variant-numeric: tabular-nums; }
+  #overlay .close { position: absolute; bottom: 28px; left: 0; right: 0; font-size: 1.05rem; opacity: .85; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>소리 알림</h1>
+    <a href="./">녹음 모드 →</a>
+  </header>
+
+  <section>
+    <div class="state"><span id="dot" class="dot"></span><span id="stateText">꺼짐</span></div>
+    <button id="startBtn" class="start" disabled>모델 불러오는 중…</button>
+    <div id="meter" class="meter"><div class="rms"></div></div>
+    <div class="muted" id="levelText">소리 크기</div>
+    <div class="now" id="nowText"></div>
+    <div id="errBanner" class="banner bad hidden"></div>
+    <div id="warnBanner" class="banner warn hidden"></div>
+    <div class="muted" style="margin-top:8px">화면을 켜 둔 채로 쓰세요. 화면이 꺼지거나 다른 앱으로 가면 듣지 못합니다.</div>
+  </section>
+
+  <section>
+    <label class="toggle"><span>알림음 (소리도 함께 알림)</span><input type="checkbox" id="soundToggle"></label>
+    <div class="muted">진동은 항상 켜져 있습니다. 위험 소리(사이렌, 경적)는 빨간 화면입니다.</div>
+  </section>
+
+  <section>
+    <h2>최근 알림</h2>
+    <ul id="alertList" class="alerts"></ul>
+    <div id="noAlerts" class="muted">아직 알림이 없습니다.</div>
+    <div class="row"><button id="clearBtn" class="secondary">목록 지우기</button></div>
+  </section>
+
+  <section>
+    <details>
+      <summary>자세히 (확인·시험용)</summary>
+      <div id="bars" style="margin-top:10px"></div>
+      <table id="infoTable"></table>
+      <div class="row">
+        <button id="logBtn" class="secondary">진단 기록 내려받기 (json)</button>
+      </div>
+      <div class="muted" style="margin-top:6px">오경보 시험 뒤 이 파일을 PC의 data/raw/로 옮겨 주세요. 알림 시각과 소리 빠짐 기록이 같은 시계로 들어 있습니다.</div>
+    </details>
+  </section>
+</main>
+
+<div id="overlay" class="hidden" role="alert">
+  <div class="ic" id="ovIcon"></div>
+  <div class="nm" id="ovName"></div>
+  <div class="tm" id="ovTime"></div>
+  <div class="close">화면을 누르면 닫힙니다</div>
+</div>
+
+<script type="module">
+import { openMicrophone, measureLevel, toDb, TARGET_RATE } from './audio-input.js';
+import { ScreenWakeLock, downloadBlob } from './recorder.js';
+import { AlertRule, RULE } from './alert-rule.js';
+
+const APP_VERSION = 'alert-1210a';
+const params = new URLSearchParams(location.search);
+const MODEL_NAME = params.get('model') || 'v3';   // 12/10: v3 (학습 재녹음 추가, A4+A1_rrb 시드 0)
+const MODEL_URL = `./models/${MODEL_NAME}.onnx`;
+const FIXTURE_URL = `./test/fixtures_${MODEL_NAME}.json`;
+const N = 32000;              // 2초 × 16 kHz
+const HOP_MS = 500;           // 0.5초마다 판단
+const MAX_RUNS = 40000;       // 진단 기록에 남길 판단 수 (약 5.5시간)
+
+// 클래스별 표시. 진동 패턴은 [켜짐, 꺼짐, 켜짐, ...] ms. 알림음은 진동이 켜진 동안 같이 울린다.
+const INFO = {
+  doorbell: { name: '초인종',    icon: '🔔', color: '#1f5fbf', danger: false, vib: [300, 150, 300],              hz: 880 },
+  knock:    { name: '노크',      icon: '✊', color: '#5b3fa8', danger: false, vib: [120, 80, 120, 80, 120],       hz: 660 },
+  baby_cry: { name: '아기 울음', icon: '👶', color: '#b35c00', danger: false, vib: [600, 200, 600],              hz: 740 },
+  siren:    { name: '사이렌',    icon: '🚨', color: '#c62828', danger: true,  vib: [1000, 200, 1000, 200, 1000], hz: 1200 },
+  horn:     { name: '경적',      icon: '🚗', color: '#c62828', danger: true,  vib: [400, 100, 400, 100, 400],    hz: 1000 },
+  other:    { name: '그 외',     icon: '·',  color: '#5d6670', danger: false, vib: [],                           hz: 0 },
+};
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sa.' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem('sa.' + k, JSON.stringify(v)); } catch (_) {} },
+};
+const rowsHtml = (rows) => rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+const hhmmss = (d) => d.toTimeString().slice(0, 8);
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+// ---------- 진단 기록 (모든 시각은 performance.now 기준) ----------
+const log = {
+  page: 'alert', version: APP_VERSION, created: new Date().toISOString(), url: location.href,
+  model: MODEL_NAME, rule: { ...RULE, hopMs: HOP_MS, windowSamples: N }, device: {},
+  modelInfo: {}, selfCheck: null, sessions: [], runs: [], alerts: [], visibility: [],
+};
+document.addEventListener('visibilitychange', () => log.visibility.push({ perf: performance.now(), state: document.visibilityState }));
+
+async function readDevice() {
+  const info = { userAgent: navigator.userAgent };
+  try {
+    const h = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion', 'fullVersionList']);
+    info.model = h.model; info.platform = `${h.platform} ${h.platformVersion}`;
+    const c = (h.fullVersionList || []).find((b) => /Chrome|Chromium/.test(b.brand));
+    if (c) info.chrome = c.version;
+  } catch (_) {}
+  return info;
+}
+
+// ---------- 모델 ----------
+let ort, session, classes, rule;
+function decodeF32(b64) {
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new Float32Array(u8.buffer);
+}
+async function predict(x) {
+  const t0 = performance.now();
+  const out = await session.run({ waveform: new ort.Tensor('float32', x, [1, N]) });
+  return { probs: Array.from(out.probs.data), ms: performance.now() - t0 };
+}
+
+async function loadModel() {
+  ort = await import('./vendor/ort.wasm.min.mjs');
+  ort.env.wasm.wasmPaths = new URL('./vendor/', location.href).href;
+  const t0 = performance.now();
+  const [buf, fx] = await Promise.all([
+    fetch(MODEL_URL).then((r) => { if (!r.ok) throw new Error(`${MODEL_URL} ${r.status}`); return r.arrayBuffer(); }),
+    fetch(FIXTURE_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+  log.modelInfo = { url: MODEL_URL, bytes: buf.byteLength, loadMs: performance.now() - t0 };
+  classes = fx ? fx.classes : ['doorbell', 'knock', 'baby_cry', 'siren', 'horn', 'other'];
+  rule = new AlertRule(classes);
+
+  // 자기 확인: PC(PyTorch)가 만든 고정 입력 4개를 넣어 같은 확률이 나오는지 (차이 0.001 이하면 통과)
+  if (fx) {
+    let worst = 0;
+    for (const f of fx.fixtures) {
+      const { probs } = await predict(decodeF32(f.samples_b64));
+      worst = Math.max(worst, ...probs.map((p, i) => Math.abs(p - f.torch_probs[i])));
+    }
+    log.selfCheck = { fixtures: fx.fixtures.length, maxAbsDiff: worst, pass: worst <= 1e-3 };
+  }
+}
+
+// ---------- 소리 받기 ----------
+let mic = null, timer = null, busy = false;
+const ring = new Float32Array(N); let written = 0;
+let lastLevel = { rms: 0 };
+let runTimes = [], skipped = 0, startPerf = 0;
+function pushChunk(c) {
+  lastLevel = measureLevel(c);
+  for (let i = 0; i < c.length; i++) ring[(written + i) % N] = c[i];
+  written += c.length;
+}
+function lastTwoSeconds() {
+  const out = new Float32Array(N), s = written % N;
+  out.set(ring.subarray(s)); out.set(ring.subarray(0, s), N - s);
+  return out;
+}
+
+// ---------- 알림 내기 ----------
+function patternMs(p) { return p.reduce((a, b) => a + b, 0); }
+function playTones(info) {
+  if (!mic || !info.hz) return;
+  const ctx = mic.context, g = ctx.createGain();
+  g.connect(ctx.destination);
+  let t = ctx.currentTime + 0.02;
+  info.vib.forEach((ms, i) => {
+    const sec = ms / 1000;
+    if (i % 2 === 0) {          // 켜짐 구간에만 소리
+      const o = ctx.createOscillator();
+      o.frequency.value = info.hz; o.connect(g);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.01);
+      g.gain.setValueAtTime(0.5, t + sec - 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + sec);
+      o.start(t); o.stop(t + sec);
+    }
+    t += sec;
+  });
+}
+
+function fireAlert(cls, prob, probs, now) {
+  const info = INFO[cls], when = new Date();
+  // 진동 + (켰으면) 알림음. 끝나는 시각 + 0.5초까지 판단을 멈춘다
+  const vibOk = 'vibrate' in navigator ? navigator.vibrate(info.vib) : false;
+  const sound = $('soundToggle').checked;
+  if (sound) playTones(info);
+  const endAt = now + (vibOk || sound ? patternMs(info.vib) : 0);
+  rule.muteUntilEnd(endAt);
+
+  log.alerts.push({ perf: now, time: when.toISOString(), cls, prob, probs, vibrate: vibOk, sound, muteUntil: rule.muteUntil });
+  const hist = store.get('alerts', []);
+  hist.unshift({ time: when.toISOString(), cls, prob: +prob.toFixed(3) });
+  store.set('alerts', hist.slice(0, 100));
+  renderAlerts();
+
+  $('ovIcon').textContent = info.icon; $('ovName').textContent = info.name;
+  $('ovTime').textContent = `${hhmmss(when)} · 확률 ${prob.toFixed(2)}`;
+  const ov = $('overlay');
+  ov.style.background = info.color;
+  ov.classList.remove('hidden', 'flash'); void ov.offsetWidth; ov.classList.add('flash');
+}
+$('overlay').onclick = () => $('overlay').classList.add('hidden');
+
+function renderAlerts() {
+  const hist = store.get('alerts', []);
+  $('noAlerts').classList.toggle('hidden', hist.length > 0);
+  $('alertList').innerHTML = hist.slice(0, 30).map((a) => {
+    const info = INFO[a.cls] || INFO.other, d = new Date(a.time);
+    const day = d.toDateString() === new Date().toDateString() ? '' : `${d.getMonth() + 1}/${d.getDate()} `;
+    return `<li><span class="ic">${info.icon}</span><span class="nm${info.danger ? ' danger' : ''}">${info.name}</span>`
+      + `<span class="tm">${day}${hhmmss(d)}<br><small>확률 ${a.prob.toFixed(2)}</small></span></li>`;
+  }).join('');
+}
+$('clearBtn').onclick = () => { if (confirm('알림 목록을 지울까요?')) { store.set('alerts', []); renderAlerts(); } };
+
+// ---------- 0.5초마다 판단 ----------
+async function tick() {
+  if (busy) { skipped++; return; }
+  const now = performance.now();
+  if (written < N) { setState('wait', `준비 중… ${(written / TARGET_RATE).toFixed(1)}초`); return; }
+  if (rule.isMuted(now)) {
+    if (log.runs.length < MAX_RUNS) log.runs.push({ t: +now.toFixed(1), muted: true });
+    setState('wait', '알림 중 (잠시 판단 멈춤)');
+    return;
+  }
+  busy = true;
+  try {
+    const x = lastTwoSeconds();
+    const { probs, ms } = await predict(x);
+    runTimes.push(ms); if (runTimes.length > 600) runTimes.shift();
+    const r = rule.step(probs, now);
+    if (log.runs.length < MAX_RUNS) log.runs.push({ t: +now.toFixed(1), ms: +ms.toFixed(2), p: probs.map((v) => +v.toFixed(3)), alert: r.alert ? r.alert.cls : undefined });
+    setState('on', '듣는 중');
+    const info = INFO[r.top];
+    $('nowText').innerHTML = r.heard
+      ? `지금: <b>${info.name}</b> ${r.prob.toFixed(2)}`
+      : `지금: 알림 소리 없음 <span class="muted">(${info.name} ${r.prob.toFixed(2)})</span>`;
+    probs.forEach((p, i) => { const f = $(`fill${i}`); if (f) { f.style.width = (p * 100).toFixed(1) + '%'; $(`val${i}`).textContent = p.toFixed(3); } });
+    if (r.alert) fireAlert(r.alert.cls, r.alert.prob, probs.map((v) => +v.toFixed(4)), now);
+    renderInfo();
+  } catch (e) {
+    showError('판단 중 오류: ' + (e && e.message ? e.message : e));
+  } finally { busy = false; }
+}
+
+// ---------- 시작 / 정지 ----------
+const wake = new ScreenWakeLock((on, why) => { wakeState = on ? '켜짐' : `꺼짐${why ? ` (${why})` : ''}`; renderInfo(); });
+let wakeState = '꺼짐';
+
+function setState(kind, text) {
+  $('dot').className = 'dot' + (kind === 'on' ? ' on' : kind === 'wait' ? ' wait' : '');
+  $('stateText').textContent = text;
+}
+function showError(msg) { $('errBanner').textContent = msg; $('errBanner').classList.remove('hidden'); }
+
+async function start() {
+  $('errBanner').classList.add('hidden'); $('warnBanner').classList.add('hidden');
+  mic = await openMicrophone({
+    onChunk: pushChunk,
+    onEnded: () => { showError('마이크가 끊겼습니다(다른 앱이 마이크를 쓰는 중일 수 있음). 정지 후 다시 시작해 주세요.'); setState('off', '멈춤'); },
+  });
+  const s = mic.settings, procOn = ['echoCancellation', 'noiseSuppression', 'autoGainControl'].filter((k) => s[k] !== false);
+  if (procOn.length) { $('warnBanner').textContent = `통화용 처리가 꺼지지 않았습니다: ${procOn.join(', ')}`; $('warnBanner').classList.remove('hidden'); }
+  written = 0; ring.fill(0); rule.reset(); runTimes = []; skipped = 0; startPerf = performance.now();
+  log.sessions.push({ startPerf, start: new Date().toISOString(), micSettings: s, method: mic.method, methodLabel: mic.methodLabel });
+  timer = setInterval(tick, HOP_MS);
+  await wake.on();
+  $('startBtn').textContent = '정지'; $('startBtn').classList.add('stop');
+  setState('wait', '준비 중…');
+}
+
+async function stop() {
+  clearInterval(timer); timer = null;
+  const last = log.sessions[log.sessions.length - 1];
+  if (last && mic) { last.stopPerf = performance.now(); last.micDiagnostics = mic.diagnostics(0, Infinity, {}); }
+  if (mic) { await mic.stop(); mic = null; }
+  await wake.off();
+  $('startBtn').textContent = '듣기 시작'; $('startBtn').classList.remove('stop');
+  $('nowText').textContent = ''; setState('off', '꺼짐');
+}
+
+$('startBtn').onclick = async () => {
+  $('startBtn').disabled = true;
+  try { if (mic) await stop(); else await start(); }
+  catch (e) {
+    mic = null;
+    showError('마이크를 켜지 못했습니다: ' + (e && e.name ? `${e.name} — ` : '') + (e && e.message ? e.message : e));
+    setState('off', '꺼짐');
+  } finally { $('startBtn').disabled = false; }
+};
+
+// 화면이 꺼졌다 켜지면 소리 처리가 멈췄다 다시 돈다 → 알리고, 멈춰 있으면 다시 깨운다
+let hiddenAt = null;
+document.addEventListener('visibilitychange', () => {
+  if (!mic) return;
+  if (document.visibilityState === 'hidden') { hiddenAt = performance.now(); return; }
+  if (mic.context.state !== 'running') mic.context.resume().catch(() => {});
+  if (hiddenAt !== null) {
+    const sec = (performance.now() - hiddenAt) / 1000;
+    $('warnBanner').textContent = `화면이 꺼져 있던 ${sec.toFixed(0)}초 동안은 듣지 못했습니다.`;
+    $('warnBanner').classList.remove('hidden');
+    hiddenAt = null;
+  }
+});
+
+// ---------- 음량 막대 ----------
+function draw() {
+  if (mic) {
+    const db = toDb(lastLevel.rms);
+    $('meter').querySelector('.rms').style.width = (((db + 60) / 60) * 100).toFixed(1) + '%';
+    $('levelText').textContent = `소리 크기 ${db.toFixed(0)} dB`;
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// ---------- 자세히 ----------
+function renderInfo() {
+  const avg = runTimes.length ? runTimes.reduce((a, b) => a + b, 0) / runTimes.length : null;
+  const sc = log.selfCheck;
+  $('infoTable').innerHTML = rowsHtml([
+    ['모델', `${MODEL_NAME} (${log.modelInfo.bytes ? (log.modelInfo.bytes / 1e6).toFixed(2) + ' MB' : '-'})`],
+    ['모델 확인 (PC와 같은 값)', sc ? `<span class="${sc.pass ? 'ok' : 'bad'}">${sc.pass ? '통과' : '실패'}</span> (최대 차이 ${sc.maxAbsDiff.toExponential(2)})` : '고정 입력 파일 없음'],
+    ['1회 판단 시간', avg === null ? '-' : `평균 ${avg.toFixed(1)} ms (최근 ${runTimes.length}번), 건너뜀 ${skipped}번`],
+    ['알림 규칙', `확률 ${RULE.threshold} 이상 · ${RULE.consecutive}번 연속 · 같은 소리는 ${RULE.quietMs / 1000}초 조용한 뒤 다시 · 알림 끝나고 ${RULE.muteAfterMs / 1000}초 멈춤`],
+    ['소리 변환', mic ? mic.methodLabel : '-'],
+    ['화면 켜 두기', wakeState],
+    ['이번 실행 알림 수', `${log.alerts.length}번`],
+    ['앱 버전', APP_VERSION],
+  ]);
+}
+
+$('logBtn').onclick = () => {
+  const out = { ...log, saved: new Date().toISOString(), savedPerf: performance.now() };
+  if (mic) out.liveMicDiagnostics = mic.diagnostics(0, Infinity, {});
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  downloadBlob(new Blob([JSON.stringify(out)], { type: 'application/json' }),
+    `alert_log_${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.json`);
+};
+
+$('soundToggle').checked = store.get('sound', false);
+$('soundToggle').onchange = () => store.set('sound', $('soundToggle').checked);
+window.alertApp = { log, get rule() { return rule; } };   // PC 자동 시험에서 읽으려고
+
+renderAlerts();
+try {
+  log.device = await readDevice();
+  await loadModel();
+  $('bars').innerHTML = classes.map((c, i) =>
+    `<div class="bar"><span class="name">${INFO[c].name}</span><span class="track"><span class="fill" id="fill${i}"></span></span><span class="val" id="val${i}">-</span></div>`).join('');
+  $('startBtn').textContent = '듣기 시작'; $('startBtn').disabled = false;
+  if (log.selfCheck && !log.selfCheck.pass) showError('모델 확인 실패: PC와 다른 값이 나옵니다. 알려 주세요.');
+} catch (e) {
+  showError('모델을 불러오지 못했습니다: ' + (e && e.message ? e.message : e));
+  $('startBtn').textContent = '시작할 수 없음';
+}
+renderInfo();
+</script>
+</body>
+</html>

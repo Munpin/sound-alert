@@ -78,7 +78,7 @@
   },
 
   "meta": {
-    "train_cap": {"other": 2400, "siren": 600, "horn": 600, "baby_cry": 600},
+    "train_cap": {"other": 2705, "siren": 700, "horn": 700, "baby_cry": 705},
     "own_other_guard_after_sec": 1.0,
     "own_other_guard_before_sec": 0.3,
     "audioset_exclude_low_band": ["K8On7nUJuP8", "PVSHN_arz2k", "QhUa5vXLlCI", "StO32FBBIH4", "y6jT3Q3gyvs", "ypmfbwrqL4s"],

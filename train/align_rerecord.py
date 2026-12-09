@@ -21,6 +21,8 @@
   가운데값으로 잰다. 첫 구간은 시작 신호음 위치를 그대로 쓴다(샘플 단위). 단, 첫 구간부터 20 ms 넘게
   어긋나 있으면(시작 신호음 도중에 소리가 빠진 경우, horn_1127_s02) 맞춰 본 위치를 그대로 쓴다.
   창 음량이 무음 구간보다 10 dB 미만이거나 일치도가 0.6 미만이면 그 창은 쓰지 않는다(다시 녹음하지 않음).
+  단 '그 외'(other)는 빼지 않는다(12/10, step4_2): 작게 들리는 생활 소리도 라벨은 '그 외'가 맞고,
+  빼면 스피커를 거친 소리 중 알림만 남아 '스피커 소리 = 알림' 지름길이 생긴다.
   창 안에서 빠졌는지(drop_in_window, 2026-11-27 사용자 요청: 나중에 빼고도 채점할 수 있게):
   빠진 곳 앞뒤 창의 앞 끝[−0.5, 0.25초]과 뒤 끝[1.75, 2.5초]을 따로 맞춘다.
   뒤 끝이 앞 끝보다 20 ms 넘게 당겨져 있으면 창 안에서 빠진 것(1). 빠진 곳 바로 앞뒤 창인데 확실하지 않으면
@@ -298,12 +300,16 @@ def align(recording, playlist, write=True):
         snr = 10 * np.log10(np.mean(y[i:i + int(WIN * SR)] ** 2) / (noise + 1e-12) + 1e-12)   # 무음 구간 가운데값 대비
         snrs.append(snr)
         fname = f"{Path(rec_name).stem}_{int(p['idx']):03d}.wav"
-        bad = snr < 10 or corr < 0.6
+        weak = snr < 10 or corr < 0.6
+        # '그 외'는 빼지 않는다 (12/10, step4_2 3절): 조용한 생활 소리가 작게 들리는 것도 '그 외'가 맞고,
+        # 빼면 알림만 스피커를 거친 것이 남아 '스피커 소리 = 알림' 지름길이 생긴다
+        bad = weak and p["cls"] != "other"
         if bad:
             dropped.append(int(p["idx"]))
         elif write:
             write_wav16(RR / fname, y[i:i + int(WIN * SR)])
-        flag = f"  ← 뺌 (무음 대비 {snr:.1f} dB, 일치도 {corr:.2f})" if bad else ""
+        flag = (f"  ← 뺌 (무음 대비 {snr:.1f} dB, 일치도 {corr:.2f})" if bad
+                else "  ← 약함, '그 외'라 남김" if weak else "")
         print(f"  [{int(p['idx']):3d}] {st:9.4f}초 무음 대비 {snr:5.1f} dB, 일치도 {corr:.2f} {p['source']} {Path(p['meta_file']).name}{flag}")
         if bad:
             continue

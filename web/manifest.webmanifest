@@ -1,0 +1,17 @@
+{
+  "name": "소리 알림",
+  "short_name": "소리 알림",
+  "description": "초인종, 노크, 아기 울음, 사이렌, 경적을 듣고 화면과 진동으로 알립니다.",
+  "start_url": "./alert.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1f5fbf",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

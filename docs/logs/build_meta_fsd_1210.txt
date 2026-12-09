@@ -1,0 +1,44 @@
+﻿  [own] doorbell_1126_s01_desk_phone.wav: doorbell 10개, other 0개(벨만 넣는 회차), split test
+  [own] knock_1126_s02_desk_phone.wav: knock 10개, other 53개, split train
+  [own] 건너뜀(파일 또는 구간 목록 없음): siren_1127_s01_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): horn_1127_s02_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): baby_cry_1127_s03_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): siren_1127_s04_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): horn_1127_s05_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): baby_cry_1127_s06_desk_phone.wav
+  [own] knock_1128_s08_entrance_phone.wav: knock 10개, other 39개, split train
+  [own] knock_1128_s09_desk_phone.wav: knock 10개, other 45개, split train
+  [own] knock_1128_s12_bath_phone.wav: knock 10개, other 45개, split val
+  [own] knock_1128_s16_bed_phone.wav: knock 11개, other 45개, split test
+  [own] knock_1128_s17_entrance_phone.wav: knock 10개, other 40개, split test
+  [own] knock_1128_s18_entrance_phone.wav: knock 10개, other 43개, split test
+  [own] other_1128_s19_entrance_phone.wav: other 0개, other 61개, split train
+  [own] other_1128_s20_bath_phone.wav: other 0개, other 62개, split train
+  [own] other_1128_s21_bed_phone.wav: other 0개, other 61개, split train
+  [own] other_1128_s22_desk_phone.wav: other 0개, other 61개, split train
+  [own] 건너뜀(파일 또는 구간 목록 없음): other_1210_s02_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): other_1210_s03_desk_phone_t2.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): other_1210_s04_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): other_1210_s05_desk_phone.wav
+  [own] 건너뜀(파일 또는 구간 목록 없음): other_1210_s06_desk_phone.wav
+  [audioset] 뺀 것: {'저음질(대역폭 7 kHz 미만)': 6}
+  own         636줄
+  esc50      1998줄
+  aihub      3431줄
+  audioset     27줄
+  cryceleb    900줄
+  fsd50k      239줄
+  old          52줄
+  mix         120줄
+  rerecord    843줄
+학습 other 상한 2705: 공개 데이터 459개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 siren 상한 745: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 horn 상한 700: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+학습 baby_cry 상한 705: 공개 데이터 24개를 뺌 (직접 녹음·재녹음·ESC-50은 모두 넣고 나머지를 묶음별로 고르게)
+저장: data/meta.csv (7715줄)
+줄 수: v3 7652 → 새 7715
+[train] v3 줄 모두 남음 True, 새 줄 45: {('siren', 'fsd50k'): 45}
+[val] v3 줄 모두 남음 True, 새 줄 9: {('siren', 'fsd50k'): 9}
+[test] v3 줄 모두 남음 True, 새 줄 9: {('siren', 'fsd50k'): 9}
+[test_synth] v3 줄 모두 남음 True, 새 줄 0: {}
+학습 클래스 수: {'baby_cry': 705, 'doorbell': 70, 'horn': 700, 'knock': 173, 'other': 2705, 'siren': 745}

@@ -1,0 +1,5 @@
+﻿# 사이렌 출처별 맞힘 (시드 3개 합, scratchpad siren_miss.py, 12/10)
+[val] v2/A4+A1: aihub 401/450 (틀림 {'other': 47, 'baby_cry': 2}); esc50 16/24 (틀림 {'other': 8}); 재녹음 aihub 46/51 (틀림 {'other': 5}); 재녹음 esc50 16/24 (틀림 {'horn': 3, 'other': 5})
+[val] v2/A4+A1_rrb: aihub 396/450 (틀림 {'other': 51, 'baby_cry': 2, 'horn': 1}); esc50 8/24 (틀림 {'other': 16}); 재녹음 aihub 41/51 (틀림 {'other': 10}); 재녹음 esc50 10/24 (틀림 {'other': 9, 'horn': 5})
+[test] v2/A4+A1: aihub 152/171 (틀림 {'horn': 6, 'other': 13}); esc50 12/24 (틀림 {'other': 8, 'baby_cry': 1, 'horn': 3}); 재녹음 aihub 59/66 (틀림 {'other': 7}); 재녹음 esc50 13/24 (틀림 {'other': 11})
+[test] v2/A4+A1_rrb: aihub 152/171 (틀림 {'other': 17, 'horn': 2}); esc50 8/24 (틀림 {'other': 9, 'baby_cry': 1, 'horn': 6}); 재녹음 aihub 59/66 (틀림 {'other': 7}); 재녹음 esc50 7/24 (틀림 {'other': 14, 'horn': 3})

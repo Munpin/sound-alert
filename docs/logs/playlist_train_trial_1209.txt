@@ -1,0 +1,1 @@
+﻿재생 파일: data/raw/rerecord/playlists/train_trial.wav (83.0초, 창 20개, 출처 {'aihub': 9, 'cryceleb': 3, 'esc50': 8}, 묶음 18개)

@@ -1,0 +1,7 @@
+﻿Siren 74개 → 창 70개, 뺀 것 {'2초 미만': 4} (다른 클래스 줄 176개 그대로)
+분할: train 49개(올린 사람 25명), val 11개(올린 사람 11명), test 10개(올린 사람 10명)
+라이선스: {'CC0': 34, 'Sampling+': 1, 'CC BY': 29, 'CC BY-NC': 6}
+Counter({('knock', 'train'): 119, ('siren', 'train'): 49, ('knock', 'test'): 30, ('knock', 'val'): 27, ('siren', 'val'): 11, ('siren', 'test'): 10})
+노크 줄 그대로: True
+뺌 [('fsd50k_88121.wav', 'test'), ('fsd50k_319751.wav', 'train'), ('fsd50k_162719.wav', 'train'), ('fsd50k_168258.wav', 'val'), ('fsd50k_202418.wav', 'train'), ('fsd50k_324275.wav', 'val'), ('fsd50k_410825.wav', 'train')]
+Counter({('knock', 'train'): 119, ('siren', 'train'): 45, ('knock', 'test'): 30, ('knock', 'val'): 27, ('siren', 'test'): 9, ('siren', 'val'): 9})
