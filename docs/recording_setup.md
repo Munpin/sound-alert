@@ -1,4 +1,4 @@
-# 녹음 설정 (recording_setup)
+﻿# 녹음 설정 (recording_setup)
 
 앞으로 모든 직접 녹음과 앱 시험은 이 설정을 따른다. 기기, 브라우저 버전, 마이크 설정이 바뀌면 여기에 새 줄을 더하고 날짜를 적는다.
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 휴대폰 | 갤럭시 S24 Ultra (SM-S928N) | 녹음 페이지 '기종' 칸 |
 | 안드로이드 | 16.0.0 | 녹음 페이지 'OS' 칸 |
-| 크롬 | 158.0.8127.42 | 녹음 페이지 'Chrome' 칸 |
+| 크롬 | 158.0.8127.42 (12/10 알림 앱 기록에서 159.0.8154.58로 바뀐 것 확인, `docs/logs/phone_alert_v3_1210.json`) | 녹음 페이지 'Chrome' 칸 |
 | 페이지 주소 | https://munpin.github.io/sound-alert/ | 저장소 https://github.com/Munpin/sound-alert |
 
 ## 2. 마이크 설정

@@ -1,0 +1,5 @@
+﻿판단 29번, 평균 21.06 ms, 중앙값 21.50, p95 25.7, 최소 9.2, 최대 25.9
+'그 외'가 1위 29/29, 알림 클래스 최대 확률 0.035, 알림 0번
+듣기 16.5초, 모델 불러오기 1905.5 ms, 자기 확인 {'fixtures': 4, 'maxAbsDiff': 5.631893873214722e-05, 'pass': True}
+소리 빠짐: {'gapCount': 0, 'gapMs': 0, 'emptyCount': 0, 'emptyMs': 0, 'zeroCount': 2, 'zeroMs': 80, 'wallMinusSamplesMs': -0.1, 'ctxMinusSamplesMs': 0, 'trackStatsAvailable': True, 'trackDroppedFramesDelta': 0}
+기기: SM-S928N Android 16.0.0 Chrome 159.0.8154.58

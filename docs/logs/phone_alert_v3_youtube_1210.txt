@@ -1,0 +1,64 @@
+﻿2번째 실행: 280.2초, 판단 516번, 멈춤 36번, 평균 22.94 ms, 최대 83.8
+소리 빠짐: {'gapCount': 0, 'gapMs': 0, 'emptyCount': 0, 'emptyMs': 0, 'zeroCount': 1, 'zeroMs': 40, 'wallMinusSamplesMs': 188.9, 'ctxMinusSamplesMs': 0, 'trackStatsAvailable': True, 'trackDroppedFramesDelta': 0}
+화면 상태: [{'perf': 436804.2999999523, 'received': 4353600, 'visibility': 'hidden'}, {'perf': 441233.2000000477, 'received': 4424000, 'visibility': 'visible'}]
+--- 알림 클래스 확률 0.2 이상인 판단 (실행 시작부터 초)
+    5.5  knock 1.000
+    6.0  knock 0.999  << 알림 knock
+   12.0  siren 0.818
+   12.5  siren 0.993  << 알림 siren
+   19.5  knock 0.434
+   35.0  knock 0.990
+   35.5  knock 1.000  << 알림 knock
+   38.0  knock 0.278
+   38.5  knock 0.346
+   40.0  baby_cry 0.848
+   42.5  knock 0.408
+   50.5  knock 0.860
+   73.0  horn 0.412
+   73.5  horn 0.843
+   74.0  horn 0.556
+   74.5  horn 0.840
+   75.0  siren 0.571, horn 0.398
+   75.5  siren 0.871
+   76.0  siren 0.733, horn 0.230  << 알림 siren
+   82.0  siren 0.951
+   82.5  siren 0.991
+   83.0  siren 0.852
+   83.5  siren 0.999
+   84.0  siren 1.000
+   84.5  siren 1.000
+   85.0  siren 0.998
+   85.5  siren 1.000
+   86.0  siren 0.999
+   86.5  siren 1.000
+   89.0  siren 0.999
+   89.5  siren 1.000
+   90.0  siren 0.277
+   90.5  siren 0.925
+   91.0  siren 1.000
+   91.5  siren 1.000
+   92.0  siren 1.000
+   92.5  siren 0.589
+  115.5  siren 0.628
+  116.0  siren 0.996
+  116.5  siren 1.000  << 알림 siren
+  122.5  knock 0.818
+  123.0  knock 0.962  << 알림 knock
+  150.5  baby_cry 0.572
+  151.0  baby_cry 0.307
+  152.0  horn 0.239
+  163.0  knock 0.617
+  172.0  doorbell 0.245
+  172.5  horn 0.273
+  184.0  baby_cry 0.202
+  184.5  baby_cry 0.900
+  185.0  baby_cry 0.923  << 알림 baby_cry
+  187.0  baby_cry 0.614
+  207.5  baby_cry 0.929
+  208.0  baby_cry 0.791  << 알림 baby_cry
+  210.0  baby_cry 0.249
+  210.5  horn 0.539
+  211.0  horn 0.314
+  211.5  horn 0.953
+  212.0  horn 0.985  << 알림 horn
+  242.5  baby_cry 0.601

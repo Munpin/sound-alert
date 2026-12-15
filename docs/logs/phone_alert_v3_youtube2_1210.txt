@@ -1,0 +1,43 @@
+# 휴대폰 알림 앱 v3, 사용자 유튜브 시험 2 (12/10 10:55 KST, 노트북 스피커 → 휴대폰, 영상 내용 미확인). 1~3번째 실행은 phone_alert_v3_youtube_1210 과 같은 기록
+1번째 실행 (2026-12-09T22:59:04.529Z): 16.5초, 판단 29번, 멈춤 0번, 평균 21.06 ms, 최대 25.9, 소리 빠짐 0번
+2번째 실행 (2026-12-09T23:01:27.205Z): 280.2초, 판단 516번, 멈춤 36번, 평균 22.94 ms, 최대 83.8, 소리 빠짐 0번
+   알림    6.0초 knock 0.999 vibrate=True
+   알림   12.5초 siren 0.993 vibrate=True
+   알림   35.5초 knock 1.000 vibrate=True
+   알림   76.0초 siren 0.733 vibrate=True
+   알림  116.5초 siren 1.000 vibrate=True
+   알림  123.0초 knock 0.962 vibrate=True
+   알림  185.0초 baby_cry 0.923 vibrate=True
+   알림  208.0초 baby_cry 0.791 vibrate=True
+   알림  212.0초 horn 0.985 vibrate=True
+3번째 실행 (2026-12-09T23:14:54.127Z): 9.0초, 판단 11번, 멈춤 2번, 평균 24.54 ms, 최대 47.4, 소리 빠짐 0번
+   알림    3.0초 knock 0.990 vibrate=True
+4번째 실행 (2026-12-10T01:55:20.446Z): 113.5초, 판단 205번, 멈춤 17번, 평균 21.80 ms, 최대 54.9, 소리 빠짐 0번
+   알림    3.0초 knock 1.000 vibrate=True
+   알림   19.0초 knock 0.998 vibrate=True
+   알림   36.0초 horn 0.868 vibrate=True
+   알림   73.5초 siren 0.866 vibrate=True
+   알림   85.0초 baby_cry 0.998 vibrate=True
+   --- 알림 클래스 확률 0.5 이상인 판단 (실행 시작부터 초)
+      2.5  knock 0.996
+      3.0  knock 1.000  << 알림 knock
+      8.0  knock 1.000
+      8.5  knock 0.998
+      9.0  knock 0.968
+     12.5  knock 0.558
+     13.5  knock 0.624
+     14.0  knock 0.596
+     18.0  knock 0.622
+     18.5  knock 0.943
+     19.0  knock 0.998  << 알림 knock
+     35.5  horn 0.947
+     36.0  horn 0.868  << 알림 horn
+     43.0  baby_cry 0.526
+     43.5  baby_cry 0.774
+     73.0  siren 0.744
+     73.5  siren 0.866  << 알림 siren
+     78.5  knock 0.696
+     84.5  baby_cry 0.977
+     85.0  baby_cry 0.998  << 알림 baby_cry
+     87.0  baby_cry 1.000
+    100.5  siren 0.973

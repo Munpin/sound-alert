@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4차 발표 — 생활·위험 소리 실시간 분류</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", sans-serif; color: #1c2733; background: #fff; }
+  .s { width: 1280px; height: 720px; padding: 52px 72px 40px; position: relative; overflow: hidden;
+       page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .s:last-child { page-break-after: auto; break-after: auto; }
+  .eyebrow { font-size: 17px; font-weight: bold; color: #c0661a; margin-bottom: 6px; }
+  h1 { font-size: 36px; margin: 0 0 26px; color: #16283a; }
+  .no { position: absolute; right: 48px; bottom: 26px; font-size: 15px; color: #98a3ae; }
+  .row { display: flex; gap: 36px; flex: 1; min-height: 0; }
+  .c { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .mid { justify-content: center; }
+  table { border-collapse: collapse; width: 100%; font-size: 20px; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #dde3e9; text-align: left; }
+  th { background: #f1f4f7; color: #16283a; }
+  .r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.tot td { font-weight: bold; border-top: 2px solid #16283a; }
+  .note { font-size: 16px; color: #66727e; }
+  img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .img { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .card { border-radius: 14px; background: #f4f7fa; padding: 18px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 21px; color: #16283a; }
+  .card p { margin: 0; font-size: 18px; color: #3e4b58; line-height: 1.55; }
+  .card.bad { background: #fdeeea; } .card.bad h3 { color: #a33a22; }
+  .card.blue { background: #eaf2fa; }
+  .flow { display: flex; align-items: stretch; gap: 10px; }
+  .flow .b { flex: 1; border: 2px solid #2d6cad; border-radius: 12px; padding: 12px 6px; text-align: center;
+             font-size: 18px; line-height: 1.4; background: #f2f7fc; display: flex; align-items: center; justify-content: center; }
+  .flow .b.hot { border-color: #c0661a; background: #fff4e8; }
+  .flow .a { align-self: center; font-size: 24px; color: #2d6cad; }
+  .kpi { display: flex; gap: 16px; }
+  .kpi .k { flex: 1; border-radius: 14px; background: #f4f7fa; padding: 14px 18px; }
+  .kpi .v { font-size: 34px; font-weight: bold; color: #1f5f9e; font-variant-numeric: tabular-nums; }
+  .kpi .v small { font-size: 22px; color: #55626f; }
+  .kpi .l { font-size: 16px; color: #55626f; margin-top: 4px; line-height: 1.4; }
+  .kpi .k.bad { background: #fdeeea; } .kpi .k.bad .v { color: #b8452e; }
+  pre { margin: 0; background: #1e2832; color: #e8eef4; border-radius: 12px; padding: 14px 18px;
+        font-size: 16.5px; line-height: 1.6; font-family: Consolas, monospace; white-space: pre; }
+  pre .m { color: #8fc78d; }
+  .cap { font-size: 15px; color: #66727e; margin-bottom: -8px; }
+  .strip { border-radius: 12px; background: #fff4e8; padding: 11px 18px; font-size: 17px; color: #4a3a28; }
+  .keep { color: #1f5f9e; font-weight: bold; }
+  .down { color: #b8452e; font-weight: bold; }
+  .drop { color: #98a3ae; }
+  .ok { color: #1a7f37; font-weight: bold; }
+  .phone { height: 100%; border: 1px solid #d5dce3; border-radius: 18px; }
+  .cover { justify-content: center; padding-left: 100px; background: #16283a; color: #fff; }
+  .cover .eyebrow { color: #f0a35e; }
+  .cover h1 { color: #fff; font-size: 52px; margin-bottom: 16px; line-height: 1.25; }
+  .cover .who { font-size: 21px; color: #c4d0dc; }
+</style>
+</head>
+<body>
+
+<section class="s cover">
+  <div class="eyebrow">4차 진행 발표</div>
+  <h1>청각 보조를 위한<br>생활·위험 소리 실시간 분류</h1>
+  <div class="who">문진우 (2289014) · 2026-12-10</div>
+</section>
+
+<!-- 1 -->
+<section class="s">
+  <div class="eyebrow">개요</div>
+  <h1>이번 주 한 일</h1>
+  <table>
+    <tr><th style="width:330px">한 일</th><th>내용</th></tr>
+    <tr><td>학습 데이터 재녹음 → v3</td><td>알림 소리 · '그 외' 학습 원본을 휴대폰으로 재녹음 (약 40분)</td></tr>
+    <tr><td>알림 앱 1차 구현</td><td>휴대폰 크롬 웹앱 · 감지하면 진동 + 화면</td></tr>
+  </table>
+  <div class="kpi" style="margin-top:26px">
+    <div class="k"><div class="v">+305</div><div class="l">학습에 더한 휴대폰 경로 알림 소리<br>(사이렌 100 · 경적 100 · 아기 울음 105)</div></div>
+    <div class="k"><div class="v">0.54 <small>→</small> 0.78</div><div class="l">아기 울음 F1<br>(휴대폰 시험, v2 → v3)</div></div>
+    <div class="k"><div class="v">21~23 <small>ms</small></div><div class="l">알림 앱 1회 판단<br>(휴대폰, 0.5초마다)</div></div>
+  </div>
+  <div class="no">1</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="eyebrow">01 원인</div>
+  <h1>v2가 휴대폰에서 낮았던 이유</h1>
+  <div class="row">
+    <div class="c" style="flex:0.95">
+      <div class="kpi">
+        <div class="k"><div class="v">0.893</div><div class="l">v2 검증 전체</div></div>
+        <div class="k bad"><div class="v">0.832</div><div class="l">v2 검증 중<br>휴대폰 경로만</div></div>
+      </div>
+      <div class="card"><h3>놓친 소리 대부분 → '그 외'</h3><p>휴대폰으로 들은 알림 소리를<br>알림 소리로 못 알아봄</p></div>
+      <table style="font-size:18px">
+        <tr><th>휴대폰 경로 데이터 (v2)</th><th>학습</th><th>검증 · 시험</th></tr>
+        <tr><td>노크 · '그 외'</td><td class="ok">있음</td><td class="ok">있음</td></tr>
+        <tr><td>사이렌 · 경적 · 아기 울음</td><td>공개 원본 + 증강</td><td class="ok">있음</td></tr>
+      </table>
+      <div class="note">휴대폰 경로 = 휴대폰 마이크 → 크롬으로 들어온 소리<br>증강 = 배경 섞기 · 방 울림으로 휴대폰 소리를 흉내</div>
+    </div>
+    <div class="c" style="flex:1.05">
+      <div class="img"><img src="../figures/v2_confusion_1201.png" alt="v2 혼동 행렬"></div>
+      <div class="note" style="text-align:center; margin-top:-6px">v2 휴대폰 시험 혼동 행렬 (지난주) · 오른쪽 '그 외' 칸에 놓친 소리가 몰림</div>
+    </div>
+  </div>
+  <div class="no">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="eyebrow">02 해결</div>
+  <h1>학습 데이터를 휴대폰으로 재녹음 → v3</h1>
+  <div class="flow">
+    <div class="b">학습용 원본<br>(공개 데이터)</div><div class="a">→</div>
+    <div class="b">노트북 스피커</div><div class="a">→</div>
+    <div class="b">휴대폰 크롬<br>녹음 페이지</div><div class="a">→</div>
+    <div class="b">2초 조각<br>품질 확인</div><div class="a">→</div>
+    <div class="b hot">학습에 추가</div>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <div class="c">
+      <table style="font-size:18px">
+        <tr><th>재녹음 (학습용 약 40분)</th><th class="r">개수</th></tr>
+        <tr><td>사이렌 · 경적 · 아기 울음</td><td class="r">100 · 100 · 105</td></tr>
+        <tr><td>'그 외' (같은 스피커)</td><td class="r">305</td></tr>
+        <tr><td>검증 '그 외' (지름길 확인용)</td><td class="r">50</td></tr>
+      </table>
+      <div class="card" style="padding:14px 18px"><p style="font-size:17px">'그 외'도 스피커로 → "스피커 소리 = 알림" 지름길 방지</p></div>
+    </div>
+    <div class="c">
+      <table style="font-size:18px">
+        <tr><th>검증 기준 (학습 전에 정함)</th><th class="r">v2</th><th class="r">v3</th></tr>
+        <tr><td>① 휴대폰 경로 macro-F1 ↑</td><td class="r">0.832</td><td class="r keep">0.866</td></tr>
+        <tr><td>② 검증 전체 유지</td><td class="r">0.893</td><td class="r keep">0.896</td></tr>
+        <tr><td>③ 스피커 '그 외' → 알림 (v2 이하)</td><td class="r">17/150</td><td class="r keep">17/150</td></tr>
+      </table>
+      <div class="strip">세 기준 모두 통과 → <b>v3 확정</b></div>
+      <div class="note">공개 원본은 그대로 두고 재녹음을 더함 (학습 4,443 → 5,053)</div>
+    </div>
+  </div>
+  <div class="no">3</div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="eyebrow">03 결과</div>
+  <h1>v3 휴대폰 시험 결과</h1>
+  <div class="row">
+    <div class="c" style="flex:0.9">
+      <div class="note">휴대폰 시험 329개 · 같은 설정 3번 학습 평균<br>F1: 놓치지 않는 정도(재현율)와 잘못 알리지 않는 정도(정밀도)를 합친 점수<br>macro-F1: 6종 F1 평균</div>
+      <div class="kpi">
+        <div class="k"><div class="v">0.54 <small>→</small> 0.78</div><div class="l">아기 울음 F1</div></div>
+        <div class="k"><div class="v">0.73 <small>→</small> 0.78</div><div class="l">6종 macro-F1</div></div>
+      </div>
+      <div class="card"><p>가장 크게 좋아진 것: 아기 울음 (+0.24)<br>경적 · 사이렌 · 그 외도 상승</p></div>
+    </div>
+    <div class="c" style="flex:1.1">
+      <table>
+        <tr><th>F1</th><th class="r">v2</th><th class="r">v3</th></tr>
+        <tr><td>아기 울음</td><td class="r">0.537</td><td class="r keep">0.776</td></tr>
+        <tr><td>경적</td><td class="r">0.752</td><td class="r">0.799</td></tr>
+        <tr><td>사이렌</td><td class="r">0.690</td><td class="r">0.743</td></tr>
+        <tr><td>그 외</td><td class="r">0.855</td><td class="r">0.876</td></tr>
+        <tr><td>노크</td><td class="r">0.893</td><td class="r">0.889</td></tr>
+        <tr><td>초인종</td><td class="r">0.666</td><td class="r">0.575</td></tr>
+        <tr class="tot"><td>6종 macro-F1</td><td class="r">0.732</td><td class="r">0.776</td></tr>
+      </table>
+      <div class="note">공개 원본 시험: 0.733 → 0.733 (그대로)</div>
+    </div>
+  </div>
+  <div class="no">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="eyebrow">03 결과</div>
+  <h1>남은 문제</h1>
+  <div class="row" style="flex:0 0 auto">
+    <div class="c"><div class="card" style="padding:22px 26px"><h3>사이렌: 한 출처에 치우침</h3><p>학습 사이렌 700개 중 AI Hub 653개<br><br>시도: FSD50K 사이렌 추가<br>재현율 0.68 → 0.80<br>오경보 17 → 23 / 150<br>→ 기준 ③ 불통과, 채택 안 함</p></div></div>
+    <div class="c"><div class="card" style="padding:22px 26px"><h3>경적: 처음 듣는 종류에 약함</h3><p>유튜브 경적 모음을 휴대폰 앱에<br>→ 경적 확률 대부분 0.2 미만<br><br>학습 경적 대부분 한 출처 (AI Hub)<br>→ 다른 출처 추가 검토</p></div></div>
+    <div class="c"><div class="card" style="padding:22px 26px"><h3>초인종: 점수 하락 · 흔들림</h3><p>F1 0.666 → 0.575<br>같은 설정 3번 학습<br>→ 30번 중 4 ~ 21번 맞힘<br><br>검증에 진짜 벨 소리 없음<br>→ 진짜 벨 데이터 필요</p></div></div>
+  </div>
+  <div class="strip" style="margin-top:22px; font-size:19px">공통 원인: 데이터 부족 (출처 · 종류가 적음) → 다음 주 가능한 선에서 개선</div>
+  <div class="no">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="eyebrow">04 알림 앱</div>
+  <h1>웹앱: 휴대폰 브라우저 안에서 판단</h1>
+  <div class="flow">
+    <div class="b">휴대폰<br>마이크</div><div class="a">→</div>
+    <div class="b">크롬<br>16 kHz · 최근 2초</div><div class="a">→</div>
+    <div class="b hot">v3 모델 (ONNX)<br>ONNX Runtime Web</div><div class="a">→</div>
+    <div class="b">알림 규칙<br>0.5초마다</div><div class="a">→</div>
+    <div class="b">화면 · 진동</div>
+  </div>
+  <div class="row" style="margin-top:20px">
+    <div class="c" style="flex:1.15">
+      <div class="cap">web/alert.html · alert-rule.js 요약</div>
+<pre>setInterval(async () => {              <span class="m">// 0.5초마다</span>
+  const x = lastTwoSeconds();          <span class="m">// 최근 2초 = 32,000개</span>
+  const out = await session.run({
+    waveform: new ort.Tensor('float32', x, [1, 32000]) });
+  const r = rule.step(out.probs.data, now);  <span class="m">// 알림 규칙</span>
+  if (r.alert) fireAlert(r.alert.cls);       <span class="m">// 화면 + 진동</span>
+}, HOP_MS);</pre>
+      <div class="note">ONNX Runtime Web: ONNX 모델 파일을 브라우저에서 실행하는 라이브러리 (WebAssembly)</div>
+    </div>
+    <div class="c" style="flex:0.85">
+      <div class="kpi">
+        <div class="k"><div class="v">21~23 <small>ms</small></div><div class="l">1회 판단 (S24 Ultra)</div></div>
+        <div class="k"><div class="v">0.00006</div><div class="l">PC와 출력 차이<br>(기준 0.001)</div></div>
+      </div>
+      <div class="card" style="padding:14px 18px"><p style="font-size:17px">모델 파일 6.8 MB: 처음 열 때 한 번 내려받음<br>판단은 휴대폰 안에서 · 소리를 밖으로 보내지 않음</p></div>
+    </div>
+  </div>
+  <div class="no">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="eyebrow">04 알림 앱</div>
+  <h1>소리를 감지하면: 진동 + 화면</h1>
+  <div class="row">
+    <div class="c" style="flex:0.62; flex-direction:row; gap:14px">
+      <div class="img"><img class="phone" src="../figures/alert_app_siren_1210.png" alt="사이렌 알림 화면"></div>
+      <div class="img"><img class="phone" src="../figures/alert_app_main_1210.png" alt="앱 첫 화면"></div>
+    </div>
+    <div class="c mid" style="flex:1; gap:20px">
+      <table style="font-size:21px">
+        <tr><th style="width:130px">알림 규칙</th><td>확률 0.7 이상이 <b>2번 연속</b> → 알림<br>같은 소리는 5초 조용한 뒤 다시</td></tr>
+        <tr><th>알림 방법</th><td>화면 전체 색 · 3초 깜빡임 · 클래스별 진동<br>사이렌 · 경적은 빨강 · 알림음 선택</td></tr>
+      </table>
+      <div class="note">화면: 휴대폰 크기로 PC 크롬에서 캡처<br>웹앱 주소: munpin.github.io/sound-alert/alert.html</div>
+    </div>
+  </div>
+  <div class="no">7</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="eyebrow">다음 단계</div>
+  <h1>다음 주: 마무리 (최종 12/17)</h1>
+  <div class="flow">
+    <div class="b">① 성능 개선<br>(가능한 선에서)</div><div class="a">→</div>
+    <div class="b">② 모델 확정</div><div class="a">→</div>
+    <div class="b hot">③ 앱 동작 시험</div><div class="a">→</div>
+    <div class="b">④ 측정 결과로<br>알림 규칙 조정</div><div class="a">→</div>
+    <div class="b">⑤ 최종 보고서<br>· 발표</div>
+  </div>
+  <div class="card" style="margin-top:26px; padding:22px 26px"><h3>③ 앱 동작 시험 (설계 때 정한 성공 기준)</h3><p>클래스마다 10번 · 거리 · 소음<br>오경보: 생활 30분 (집 안 · 바깥)<br>반응 속도: 소리 → 알림 3초 이내<br>비행기 모드 동작</p></div>
+  <div class="no">8</div>
+</section>
+
+</body>
+</html>
