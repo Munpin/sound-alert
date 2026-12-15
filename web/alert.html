@@ -9,33 +9,52 @@
 <title>소리 알림</title>
 <style>
   :root {
-    --bg: #f6f7f9; --card: #fff; --text: #1b1f24; --muted: #5d6670; --line: #dde1e6;
-    --ok: #1a7f37; --bad: #c62828; --accent: #1f5fbf;
+    --bg: #f3f5f8; --card: #fff; --text: #1b1f24; --muted: #5d6670; --line: #e3e7ec;
+    --ok: #1a7f37; --bad: #c62828; --accent: #1f5fbf; --soft: #eef1f5;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Noto Sans KR", sans-serif; }
-  main { max-width: 560px; margin: 0 auto; padding: 12px 12px 48px; }
-  header { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0 12px; }
-  h1 { font-size: 1.4rem; margin: 0; }
-  h2 { font-size: 1rem; margin: 0 0 10px; }
-  a { color: var(--accent); font-size: .9rem; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-  button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 14px 16px; background: var(--accent); color: #fff; cursor: pointer; width: 100%; }
-  button.secondary { background: #e8ecf1; color: var(--text); font-weight: 600; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Noto Sans KR", sans-serif; word-break: keep-all; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 14px 32px; }
+  header { display: flex; align-items: center; gap: 12px; margin: 4px 2px 16px; }
+  header img { width: 44px; height: 44px; border-radius: 12px; }
+  h1 { font-size: 1.45rem; margin: 0; line-height: 1.2; }
+  .sub { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  h2 { font-size: 1rem; margin: 0; }
+  a { color: var(--accent); }
+  section { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(20,30,45,.08); }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 14px; padding: 14px 16px; background: var(--accent); color: #fff; cursor: pointer; width: 100%; }
+  button.secondary { background: var(--soft); color: var(--text); font-weight: 600; }
+  button.link { width: auto; background: none; color: var(--muted); font-size: .88rem; font-weight: 600; padding: 4px 6px; }
   button.stop { background: #5d6670; }
   button:disabled { opacity: .4; cursor: default; }
   .start { font-size: 1.35rem; padding: 22px; }
-  .state { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
-  .dot { width: 16px; height: 16px; border-radius: 50%; background: #b8bec6; flex: 0 0 16px; }
+  .state { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; margin-bottom: 14px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #b8bec6; flex: 0 0 14px; }
   .dot.on { background: var(--ok); animation: pulse 1.6s infinite; }
   .dot.wait { background: #b26a00; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(26,127,55,.5); } 70% { box-shadow: 0 0 0 12px rgba(26,127,55,0); } 100% { box-shadow: 0 0 0 0 rgba(26,127,55,0); } }
-  .muted { color: var(--muted); font-size: .9rem; }
-  .meter { position: relative; height: 18px; background: #e8ecf1; border-radius: 6px; overflow: hidden; margin: 10px 0 2px; }
-  .meter .rms { position: absolute; left: 0; top: 0; bottom: 0; background: #3b8f5a; width: 0; }
-  .now { font-size: 1.05rem; margin-top: 8px; }
-  .toggle { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
-  .toggle input { width: 26px; height: 26px; }
+  .muted { color: var(--muted); font-size: .88rem; }
+  .meterRow { display: flex; justify-content: space-between; margin-top: 14px; }
+  .meter { position: relative; height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; margin: 6px 0 0; }
+  .meter .rms { position: absolute; left: 0; top: 0; bottom: 0; background: #3b8f5a; width: 0; border-radius: 4px; }
+  .now { font-size: 1.05rem; margin-top: 12px; min-height: 1.5em; }
+  /* 알리는 소리 5가지: 지금 들리는 소리는 색이 켜진다 */
+  .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+  .chip { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 12px; background: var(--soft);
+          font-size: .78rem; color: var(--muted); font-weight: 600; transition: background .2s, color .2s; }
+  .chip .e { font-size: 1.45rem; line-height: 1.2; }
+  .chip.on { color: #fff; }
+  .note { display: flex; gap: 8px; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--soft); }
+  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .toggle input { appearance: none; -webkit-appearance: none; flex: 0 0 52px; width: 52px; height: 30px; border-radius: 15px; background: #c9d0d8;
+                  position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+  .toggle input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff;
+                         box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
+  .toggle input:checked { background: var(--accent); }
+  .toggle input:checked::after { left: 25px; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 18px; line-height: 1.7; }
+  footer a { color: var(--muted); }
   .banner { border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-weight: 600; }
   .banner.bad { background: #fdecea; color: var(--bad); }
   .banner.warn { background: #fff4e0; color: #8a5200; }
@@ -72,44 +91,53 @@
 <body>
 <main>
   <header>
-    <h1>소리 알림</h1>
-    <a href="./">녹음 모드 →</a>
+    <img src="icons/icon-192.png" alt="">
+    <div>
+      <h1>소리 알림</h1>
+      <div class="sub">주변 소리를 듣고 화면과 진동으로 알려 드립니다</div>
+    </div>
   </header>
 
   <section>
     <div class="state"><span id="dot" class="dot"></span><span id="stateText">꺼짐</span></div>
     <button id="startBtn" class="start" disabled>모델 불러오는 중…</button>
-    <div id="meter" class="meter"><div class="rms"></div></div>
-    <div class="muted" id="levelText">소리 크기</div>
+    <div id="chips" class="chips"></div>
     <div class="now" id="nowText"></div>
+    <div class="meterRow muted"><span>마이크 입력</span><span id="levelText"></span></div>
+    <div id="meter" class="meter"><div class="rms"></div></div>
     <div id="errBanner" class="banner bad hidden"></div>
     <div id="warnBanner" class="banner warn hidden"></div>
-    <div class="muted" style="margin-top:8px">화면을 켜 둔 채로 쓰세요. 화면이 꺼지거나 다른 앱으로 가면 듣지 못합니다.</div>
+    <div class="note muted"><span>ℹ️</span><span>화면을 켜 둔 채로 쓰세요. 화면이 꺼지거나 다른 앱으로 가면 듣지 못합니다.</span></div>
   </section>
 
   <section>
-    <label class="toggle"><span>알림음 (소리도 함께 알림)</span><input type="checkbox" id="soundToggle"></label>
-    <div class="muted">진동은 항상 켜져 있습니다. 위험 소리(사이렌, 경적)는 빨간 화면입니다.</div>
-  </section>
-
-  <section>
-    <h2>최근 알림</h2>
+    <div class="head"><h2>최근 알림</h2><button id="clearBtn" class="link">지우기</button></div>
     <ul id="alertList" class="alerts"></ul>
     <div id="noAlerts" class="muted">아직 알림이 없습니다.</div>
-    <div class="row"><button id="clearBtn" class="secondary">목록 지우기</button></div>
+  </section>
+
+  <section>
+    <label class="toggle"><span>알림음도 함께 울리기</span><input type="checkbox" id="soundToggle"></label>
+    <div class="muted" style="margin-top:6px">진동은 항상 켜져 있습니다. 사이렌·경적은 빨간 화면으로 알립니다.</div>
   </section>
 
   <section>
     <details>
-      <summary>자세히 (확인·시험용)</summary>
-      <div id="bars" style="margin-top:10px"></div>
+      <summary>모델 판단 자세히 보기</summary>
+      <div class="muted" style="margin-top:8px">0.5초마다 최근 2초 소리를 듣고 계산한 6종 확률입니다.</div>
+      <div id="bars" style="margin-top:8px"></div>
       <table id="infoTable"></table>
       <div class="row">
-        <button id="logBtn" class="secondary">진단 기록 내려받기 (json)</button>
+        <button id="logBtn" class="secondary">진단 기록 저장 (json)</button>
       </div>
-      <div class="muted" style="margin-top:6px">오경보 시험 뒤 이 파일을 PC의 data/raw/로 옮겨 주세요. 알림 시각과 소리 빠짐 기록이 같은 시계로 들어 있습니다.</div>
+      <div class="muted" style="margin-top:6px">판단·알림·소리 빠짐 기록을 한 파일로 저장합니다.</div>
     </details>
   </section>
+
+  <footer>
+    판단은 이 휴대폰 안에서만 합니다. 소리를 밖으로 보내지 않습니다.<br>
+    <a href="./">녹음 모드 (데이터 수집용)</a>
+  </footer>
 </main>
 
 <div id="overlay" class="hidden" role="alert">
@@ -124,7 +152,7 @@ import { openMicrophone, measureLevel, toDb, TARGET_RATE } from './audio-input.j
 import { ScreenWakeLock, downloadBlob } from './recorder.js';
 import { AlertRule, RULE } from './alert-rule.js';
 
-const APP_VERSION = 'alert-1210a';
+const APP_VERSION = 'alert-1216a';   // 12/16: 화면 정리 (규칙·모델 그대로)
 const params = new URLSearchParams(location.search);
 const MODEL_NAME = params.get('model') || 'v3';   // 12/10: v3 (학습 재녹음 추가, A4+A1_rrb 시드 0)
 const MODEL_URL = `./models/${MODEL_NAME}.onnx`;
@@ -302,6 +330,7 @@ async function tick() {
     $('nowText').innerHTML = r.heard
       ? `지금: <b>${info.name}</b> ${r.prob.toFixed(2)}`
       : `지금: 알림 소리 없음 <span class="muted">(${info.name} ${r.prob.toFixed(2)})</span>`;
+    lightChip(r.heard ? r.top : null);
     probs.forEach((p, i) => { const f = $(`fill${i}`); if (f) { f.style.width = (p * 100).toFixed(1) + '%'; $(`val${i}`).textContent = p.toFixed(3); } });
     if (r.alert) fireAlert(r.alert.cls, r.alert.prob, probs.map((v) => +v.toFixed(4)), now);
     renderInfo();
@@ -343,8 +372,24 @@ async function stop() {
   if (mic) { await mic.stop(); mic = null; }
   await wake.off();
   $('startBtn').textContent = '듣기 시작'; $('startBtn').classList.remove('stop');
-  $('nowText').textContent = ''; setState('off', '꺼짐');
+  $('nowText').textContent = ''; $('levelText').textContent = ''; lightChip(null); setState('off', '꺼짐');
 }
+
+// 알리는 소리 5가지 표시. 지금 '들림'인 소리(확률 0.7 이상)만 색이 켜진다
+const ALERT_CLASSES = ['siren', 'horn', 'baby_cry', 'doorbell', 'knock'];
+function renderChips() {
+  $('chips').innerHTML = ALERT_CLASSES.map((c) =>
+    `<div class="chip" id="chip_${c}"><span class="e">${INFO[c].icon}</span>${INFO[c].name}</div>`).join('');
+}
+function lightChip(cls) {
+  for (const c of ALERT_CLASSES) {
+    const el = $(`chip_${c}`); if (!el) continue;
+    const on = c === cls;
+    el.classList.toggle('on', on);
+    el.style.background = on ? INFO[c].color : '';
+  }
+}
+renderChips();
 
 $('startBtn').onclick = async () => {
   $('startBtn').disabled = true;
@@ -375,7 +420,7 @@ function draw() {
   if (mic) {
     const db = toDb(lastLevel.rms);
     $('meter').querySelector('.rms').style.width = (((db + 60) / 60) * 100).toFixed(1) + '%';
-    $('levelText').textContent = `소리 크기 ${db.toFixed(0)} dB`;
+    $('levelText').textContent = `${db.toFixed(0)} dB`;
   }
   requestAnimationFrame(draw);
 }

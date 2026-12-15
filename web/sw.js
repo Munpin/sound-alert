@@ -5,7 +5,7 @@
 //   모델을 바꿀 때는 파일 이름을 바꾼다(v3.onnx → v4.onnx).
 // - 페이지와 js: 인터넷이 되면 새로 받고(고친 내용이 바로 보이게), 안 되면 저장해 둔 것을 쓴다.
 
-const CACHE = 'sound-alert-1210a';
+const CACHE = 'sound-alert-1216a';
 const PRECACHE = [
   './alert.html', './alert-rule.js', './audio-input.js', './recorder.js', './manifest.webmanifest',
   './vendor/ort.wasm.min.mjs', './vendor/ort-wasm-simd-threaded.mjs', './vendor/ort-wasm-simd-threaded.wasm',
