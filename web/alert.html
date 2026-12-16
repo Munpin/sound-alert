@@ -107,22 +107,10 @@
     <div id="meter" class="meter"><div class="rms"></div></div>
     <div id="errBanner" class="banner bad hidden"></div>
     <div id="warnBanner" class="banner warn hidden"></div>
-    <div class="note muted"><span>ℹ️</span><span>화면을 켜 둔 채로 쓰세요. 화면이 꺼지거나 다른 앱으로 가면 듣지 못합니다.</span></div>
   </section>
 
   <section>
-    <div class="head"><h2>최근 알림</h2><button id="clearBtn" class="link">지우기</button></div>
-    <ul id="alertList" class="alerts"></ul>
-    <div id="noAlerts" class="muted">아직 알림이 없습니다.</div>
-  </section>
-
-  <section>
-    <label class="toggle"><span>알림음도 함께 울리기</span><input type="checkbox" id="soundToggle"></label>
-    <div class="muted" style="margin-top:6px">진동은 항상 켜져 있습니다. 사이렌·경적은 빨간 화면으로 알립니다.</div>
-  </section>
-
-  <section>
-    <details>
+    <details id="modelBox" open>
       <summary>모델 판단 자세히 보기</summary>
       <div class="muted" style="margin-top:8px">0.5초마다 최근 2초 소리를 듣고 계산한 6종 확률입니다.</div>
       <div id="bars" style="margin-top:8px"></div>
@@ -131,6 +119,20 @@
         <button id="logBtn" class="secondary">진단 기록 저장 (json)</button>
       </div>
       <div class="muted" style="margin-top:6px">판단·알림·소리 빠짐 기록을 한 파일로 저장합니다.</div>
+    </details>
+  </section>
+
+  <section>
+    <label class="toggle"><span>알림음도 함께 울리기</span><input type="checkbox" id="soundToggle"></label>
+    <div class="muted" style="margin-top:6px">진동은 항상 켜져 있습니다. 사이렌·경적은 빨간 화면으로 알립니다.</div>
+  </section>
+
+  <section>
+    <details id="alertBox">
+      <summary>최근 알림 <span id="alertCount" class="muted"></span></summary>
+      <div class="head" style="justify-content:flex-end; margin:4px 0 0"><button id="clearBtn" class="link">지우기</button></div>
+      <ul id="alertList" class="alerts"></ul>
+      <div id="noAlerts" class="muted">아직 알림이 없습니다.</div>
     </details>
   </section>
 
@@ -152,7 +154,7 @@ import { openMicrophone, measureLevel, toDb, TARGET_RATE } from './audio-input.j
 import { ScreenWakeLock, downloadBlob } from './recorder.js';
 import { AlertRule, RULE } from './alert-rule.js';
 
-const APP_VERSION = 'alert-1216a';   // 12/16: 화면 정리 (규칙·모델 그대로)
+const APP_VERSION = 'alert-1216b';   // 12/16: 화면 배치 (모델 확률 막대를 첫 카드 아래, 최근 알림 접기·맨 아래, 안내 문구 뺌; 규칙·모델 그대로)
 const params = new URLSearchParams(location.search);
 const MODEL_NAME = params.get('model') || 'v3';   // 12/10: v3 (학습 재녹음 추가, A4+A1_rrb 시드 0)
 const MODEL_URL = `./models/${MODEL_NAME}.onnx`;
@@ -299,6 +301,7 @@ $('overlay').onclick = () => $('overlay').classList.add('hidden');
 function renderAlerts() {
   const hist = store.get('alerts', []);
   $('noAlerts').classList.toggle('hidden', hist.length > 0);
+  $('alertCount').textContent = hist.length ? `(${hist.length})` : '';
   $('alertList').innerHTML = hist.slice(0, 30).map((a) => {
     const info = INFO[a.cls] || INFO.other, d = new Date(a.time);
     const day = d.toDateString() === new Date().toDateString() ? '' : `${d.getMonth() + 1}/${d.getDate()} `;
