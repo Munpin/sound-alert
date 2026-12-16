@@ -110,7 +110,7 @@
   </section>
 
   <section>
-    <details id="modelBox" open>
+    <details id="modelBox">
       <summary>모델 판단 자세히 보기</summary>
       <div class="muted" style="margin-top:8px">0.5초마다 최근 2초 소리를 듣고 계산한 6종 확률입니다.</div>
       <div id="bars" style="margin-top:8px"></div>
@@ -154,7 +154,7 @@ import { openMicrophone, measureLevel, toDb, TARGET_RATE } from './audio-input.j
 import { ScreenWakeLock, downloadBlob } from './recorder.js';
 import { AlertRule, RULE } from './alert-rule.js';
 
-const APP_VERSION = 'alert-1216b';   // 12/16: 화면 배치 (모델 확률 막대를 첫 카드 아래, 최근 알림 접기·맨 아래, 안내 문구 뺌; 규칙·모델 그대로)
+const APP_VERSION = 'alert-1216c';   // 12/16: 화면 배치 (모델 확률 막대를 첫 카드 아래, 최근 알림 접기·맨 아래, 안내 문구 뺌; 규칙·모델 그대로). 1216c: '모델 판단 자세히 보기' 기본 접힘
 const params = new URLSearchParams(location.search);
 const MODEL_NAME = params.get('model') || 'v3';   // 12/10: v3 (학습 재녹음 추가, A4+A1_rrb 시드 0)
 const MODEL_URL = `./models/${MODEL_NAME}.onnx`;
